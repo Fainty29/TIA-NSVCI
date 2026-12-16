@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="TiaNsvci.Cli/TiaNsvci.Cli.csproj" />
+  <Project Path="TiaNsvci.CliLauncher/TiaNsvci.CliLauncher.csproj" />
+  <Project Path="TiaNsvci.Core/TiaNsvci.Core.csproj" />
+  <Project Path="TiaNsvci.Core.Tests/TiaNsvci.Core.Tests.csproj" />
+  <Project Path="TiaNsvci.Launcher/TiaNsvci.Launcher.csproj" />
+  <Project Path="TiaNsvci/TiaNsvci.csproj" Id="219b381f-fffe-4ea4-a73d-7eb1c69e6e7d" />
+</Solution>

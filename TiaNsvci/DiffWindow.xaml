@@ -1,0 +1,211 @@
+﻿<Window x:Class="TiaNsvci.DiffWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:TiaNsvci;assembly=TiaNsvci.Core"
+        xmlns:local="clr-namespace:TiaNsvci"
+        Title="Diff" Height="700" Width="1000"
+        Background="{DynamicResource BgBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header: file path, which side is which, jump preference -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="TxtFile" FontSize="14" FontWeight="Medium"
+                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="TxtSides" Margin="0,4,0,0" FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+            </StackPanel>
+            <CheckBox x:Name="ChkJumpFirst" HorizontalAlignment="Right"
+                      VerticalAlignment="Center" Margin="16,0,0,0"
+                      Content="{x:Static loc:Strings.Diff_JumpFirst}"
+                      Visibility="Collapsed"
+                      Checked="ChkJumpFirst_Changed"
+                      Unchecked="ChkJumpFirst_Changed"
+                      ToolTip="{x:Static loc:Strings.Diff_JumpFirstTip}"/>
+        </Grid>
+
+        <!-- Open-file buttons: shown only for binary files like .xlsx -->
+        <StackPanel Grid.Row="1" x:Name="PnlOpenButtons"
+                    Orientation="Horizontal" Margin="0,0,0,12"
+                    Visibility="Collapsed">
+            <Button x:Name="BtnOpenLeft" Content="{x:Static loc:Strings.Diff_OpenMaster}"
+                    Click="BtnOpenLeft_Click"/>
+            <Button x:Name="BtnOpenRight" Content="{x:Static loc:Strings.Diff_OpenProject}"
+                    Margin="8,0,0,0" Click="BtnOpenRight_Click"/>
+        </StackPanel>
+
+        <!-- Diff card: virtualized diff list + change-overview minimap -->
+        <Border Grid.Row="2" Style="{DynamicResource CardBorder}" Padding="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Virtualized diff list. One ListBox item per diff row; only
+                     the rows on screen are ever materialized, so memory stays
+                     constant even for files with tens of thousands of lines. -->
+                <ListBox Grid.Column="0" x:Name="DiffList"
+                         FontFamily="Consolas" FontSize="12"
+                         Background="Transparent" BorderThickness="0"
+                         Padding="4,8,0,0"
+                         HorizontalContentAlignment="Stretch"
+                         VirtualizingStackPanel.IsVirtualizing="True"
+                         VirtualizingStackPanel.VirtualizationMode="Recycling"
+                         VirtualizingStackPanel.ScrollUnit="Pixel"
+                         ScrollViewer.CanContentScroll="True"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                    <ListBox.ItemContainerStyle>
+                        <!-- Strip selection visuals, mouse-over highlight and
+                             padding: the diff rows carry their own colours. -->
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Focusable" Value="False"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <ContentPresenter/>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.Resources>
+                        <!-- Code line: gutter + coloured text, full-width bg. -->
+                        <DataTemplate DataType="{x:Type local:DiffCodeRow}">
+                            <Border Background="{Binding Background}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Gutter}"
+                                               Foreground="{Binding GutterBrush}"
+                                               FontFamily="Consolas" FontSize="12"/>
+                                    <TextBlock local:DiffInlines.Segments="{Binding Segments}"
+                                               FontFamily="Consolas" FontSize="12"
+                                               TextWrapping="NoWrap"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                        <!-- Hunk header: a checkbox feeding the block selection. -->
+                        <DataTemplate DataType="{x:Type local:DiffHunkHeaderRow}">
+                            <CheckBox Content="{Binding Label}"
+                                      IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                      Foreground="{DynamicResource TextSecondaryBrush}"
+                                      FontFamily="Segoe UI" FontSize="12"
+                                      Margin="0,6,0,2"/>
+                        </DataTemplate>
+                    </ListBox.Resources>
+                </ListBox>
+
+                <!-- Plain message for non-diffable cases (.zap, Excel read
+                     errors): shown instead of the list. -->
+                <TextBlock Grid.Column="0" x:Name="TxtNote"
+                           Visibility="Collapsed"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextBrush}"
+                           Margin="12"/>
+
+                <!-- Minimap: one colored marker per change, click to jump -->
+                <Border Grid.Column="1" BorderThickness="1,0,0,0"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        Background="{DynamicResource BgPanelBrush}"
+                        CornerRadius="0,12,12,0">
+                    <Canvas x:Name="MinimapCanvas" Background="Transparent"
+                            Margin="0,4"
+                            SizeChanged="MinimapCanvas_SizeChanged"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Take-over: marked blocks (text files with changes) -->
+        <Grid Grid.Row="3" x:Name="PnlHunkBar" Margin="0,12,0,0"
+              Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="128"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static loc:Strings.Diff_MarkedBlocks}" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+            <TextBlock Grid.Column="1" x:Name="TxtHunkInfo"
+                       VerticalAlignment="Center" Margin="0,0,16,0"
+                       TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button x:Name="BtnHunksToMaster" Click="BtnHunksToMaster_Click"
+                        ToolTip="{x:Static loc:Strings.Diff_BlocksToMasterTip}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static loc:Strings.Main_Project}" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="&#xE72A;" FontFamily="{DynamicResource IconFont}"
+                                   FontSize="12" VerticalAlignment="Center" Margin="8,0"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{x:Static loc:Strings.Main_Master}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnHunksToProject" Margin="8,0,0,0"
+                        Click="BtnHunksToProject_Click"
+                        ToolTip="{x:Static loc:Strings.Diff_BlocksToProjectTip}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static loc:Strings.Main_Master}" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="&#xE72A;" FontFamily="{DynamicResource IconFont}"
+                                   FontSize="12" VerticalAlignment="Center" Margin="8,0"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{x:Static loc:Strings.Main_Project}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Take-over: whole file -->
+        <Grid Grid.Row="4" x:Name="PnlWholeFileBar" Margin="0,8,0,0"
+              Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="128"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static loc:Strings.Diff_WholeFile}" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+            <TextBlock Grid.Column="1" x:Name="TxtWholeFileInfo"
+                       VerticalAlignment="Center" Margin="0,0,16,0"
+                       TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button x:Name="BtnWholeFileToMaster" Click="BtnWholeFileToMaster_Click"
+                        ToolTip="{x:Static loc:Strings.Diff_WholeToMasterTip}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static loc:Strings.Main_Project}" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="&#xE72A;" FontFamily="{DynamicResource IconFont}"
+                                   FontSize="12" VerticalAlignment="Center" Margin="8,0"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{x:Static loc:Strings.Main_Master}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnWholeFileToProject" Margin="8,0,0,0"
+                        Click="BtnWholeFileToProject_Click"
+                        ToolTip="{x:Static loc:Strings.Diff_WholeToProjectTip}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static loc:Strings.Main_Master}" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="&#xE72A;" FontFamily="{DynamicResource IconFont}"
+                                   FontSize="12" VerticalAlignment="Center" Margin="8,0"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{x:Static loc:Strings.Main_Project}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1013">
+<title>TIA NSVCI — Git version control for Siemens TIA Portal (TIA VCI alternative)</title>
+<meta name="description" content="TIA NSVCI — a no-nonsense alternative to TIA Portal's integrated Version Control Interface (TIA VCI). Git-based version control via TIA Openness: pull PLC blocks and HMI out as text in one step, diff against a Git master, import back. V20 & V21.">
+<meta name="keywords" content="TIA VCI, TIA version control, TIA Portal Git, Siemens TIA Portal, TIA Openness, PLC version control, STEP 7, WinCC, SCL, S7">
+<link rel="canonical" href="https://fainty29.github.io/TIA-NSVCI/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TIA NSVCI — Version Control Interface for Siemens TIA Portal">
+<meta property="og:description" content="Git-based version control for Siemens TIA Portal (V20 & V21) via TIA Openness.">
+<meta property="og:url" content="https://fainty29.github.io/TIA-NSVCI/">
+<meta property="og:image" content="https://fainty29.github.io/TIA-NSVCI/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TIA NSVCI — Git-based version control for Siemens TIA Portal, showing a PLC block diff">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TIA NSVCI — Version Control Interface for Siemens TIA Portal">
+<meta name="twitter:description" content="Git-based version control for Siemens TIA Portal (V20 & V21) via TIA Openness.">
+<meta name="twitter:image" content="https://fainty29.github.io/TIA-NSVCI/og-image.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-wrap">
+  <nav class="nav container" aria-label="Main">
+    <div class="nav__pill">
+      <a class="wordmark" href="#top" aria-label="TIA NSVCI, back to top">TIA NSVCI</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#needs">Requirements</a></li>
+        <li><a href="#diff">The diff</a></li>
+        <li><a href="#moments">How it works</a></li>
+        <li><a href="#cli">Command line</a></li>
+      </ul>
+      <a class="btn btn--quiet btn--nav" href="https://github.com/Fainty29/TIA-NSVCI">GitHub</a>
+      <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="17" y2="6"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="14" x2="17" y2="14"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero__inner">
+      <h1>Your TIA project, finally under Git.</h1>
+      <p class="lead hero__line">Export PLC blocks and HMI screens, read the diff, import it back.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="https://github.com/Fainty29/TIA-NSVCI/releases/latest">Download latest release</a>
+        <a class="btn btn--quiet" href="#cli">See the command line</a>
+      </div>
+    </div>
+    <div class="container">
+      <figure class="trace panels" data-slot="hero-trace" data-kind="product" data-alt="One changed line from a sample commit: block, old and new value, author, time and message">
+        <div class="trace__cell">
+          <span class="trace__label">Block</span>
+          <span class="measured">FB_Conveyor</span>
+          <span class="trace__sub">Network 3</span>
+        </div>
+        <div class="trace__cell trace__cell--lead">
+          <span class="trace__label">Changed</span>
+          <code class="measured"><del>PT := T#2S</del> <ins>PT := T#3S</ins></code>
+        </div>
+        <div class="trace__cell">
+          <span class="trace__label">Who</span>
+          <span class="who">Commissioning</span>
+        </div>
+        <div class="trace__cell">
+          <span class="trace__label">When</span>
+          <time class="measured when" datetime="2026-11-18T14:02">2026-11-18 14:02</time>
+        </div>
+        <div class="trace__cell trace__cell--why">
+          <span class="trace__label">Why</span>
+          <span>“Belt overran the sensor at full load.”</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="needs" id="needs" aria-labelledby="needs-h">
+    <div class="container needs__grid">
+      <h2 id="needs-h">What your engineering PC needs</h2>
+      <dl class="rows">
+        <div class="rows__row">
+          <dt>Windows and .NET Framework 4.8</dt>
+          <dd>The same engineering PC as TIA Portal.</dd>
+        </div>
+        <div class="rows__row">
+          <dt>TIA Portal V20 or V21</dt>
+          <dd>Both tested. The matching build starts by itself.</dd>
+        </div>
+        <div class="rows__row">
+          <dt>TIA Openness</dt>
+          <dd>Your Windows user in the local group <q>Siemens TIA Openness</q>.</dd>
+        </div>
+        <div class="rows__row">
+          <dt>Git on <code class="measured">PATH</code></dt>
+          <dd>The master folder is a plain Git repository.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="diff band" id="diff" aria-labelledby="diff-h">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="diff-h">Stop naming archives final2</h2>
+        <p class="lead">Every block is a text file. Git keeps the why.</p>
+      </div>
+      <div class="ba panels" data-slot="diff" data-kind="product" data-alt="Left: a folder of numbered .zap archives. Right: the TIA NSVCI diff window on one PLC block">
+        <div class="ba__side">
+          <p class="ba__title">Before</p>
+          <ul class="files" aria-label="Archive folder">
+            <li><span class="measured">Line4_2026-10-02.zap20</span></li>
+            <li><span class="measured">Line4_2026-10-02_final.zap20</span></li>
+            <li><span class="measured">Line4_2026-10-09_final2.zap20</span></li>
+            <li><span class="measured">Line4_2026-11-18_site.zap20</span></li>
+            <li><span class="measured">Line4_2026-11-18_site_DONT_USE.zap20</span></li>
+          </ul>
+          <p class="ba__note">Which one has the new timer?</p>
+        </div>
+        <div class="ba__side ba__side--after">
+          <p class="ba__title">After <span class="measured ba__path">Program blocks/FB_Conveyor.xml</span></p>
+          <table class="code-diff">
+            <caption class="visually-hidden">Diff of FB_Conveyor, network 3</caption>
+            <tbody>
+              <tr><td class="g"></td><td class="measured">IF #StartBelt THEN</td></tr>
+              <tr><td class="g"></td><td class="measured">&nbsp;&nbsp;#tonRun(IN := #SensorFree,</td></tr>
+              <tr class="row--minus"><td class="g">-</td><td class="measured">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PT := T#2S);</td></tr>
+              <tr class="row--plus"><td class="g">+</td><td class="measured">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PT := T#3S);</td></tr>
+              <tr><td class="g"></td><td class="measured">&nbsp;&nbsp;#Motor := #tonRun.Q;</td></tr>
+              <tr><td class="g"></td><td class="measured">END_IF;</td></tr>
+            </tbody>
+          </table>
+          <dl class="commit">
+            <div><dt>Commit</dt><dd class="measured when">4e1c9a2</dd></div>
+            <div><dt>Who</dt><dd class="who">Commissioning</dd></div>
+            <div><dt>Message</dt><dd>Belt overran the sensor at full load.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="moments" id="moments" aria-labelledby="moments-h">
+    <div class="container">
+      <h2 id="moments-h">Four windows, one round trip</h2>
+      <div class="switch" data-switch>
+        <div class="tabs" role="tablist" aria-label="Steps">
+          <button type="button" role="tab" id="t-export" aria-controls="p-export" aria-selected="true">Export</button>
+          <button type="button" role="tab" id="t-compare" aria-controls="p-compare" aria-selected="false">Compare</button>
+          <button type="button" role="tab" id="t-apply" aria-controls="p-apply" aria-selected="false">Apply</button>
+          <button type="button" role="tab" id="t-used" aria-controls="p-used" aria-selected="false">Where used</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="p-export" aria-labelledby="t-export">
+          <p class="tabpanel__line">PLC blocks as SimaticML or SIMATIC SD, plus every HMI object type.</p>
+          <div class="screen panels" data-slot="export" data-kind="product" data-alt="The export window with the scope list and the export log">
+            <ul class="scopes" aria-label="Export scope">
+              <li class="on">Software</li><li class="on">Text lists</li><li class="on">HMI tags</li><li class="on">Screens</li>
+              <li class="on">Popups</li><li>Templates</li><li>Slide-ins</li><li>Faceplates</li>
+            </ul>
+            <ol class="log" aria-label="Export log">
+              <li><span class="measured when">14:02:11</span><span class="measured">Program blocks/FB_Conveyor.xml</span><span class="chip chip--ok">written</span></li>
+              <li><span class="measured when">14:02:11</span><span class="measured">Program blocks/DB_Line4.xml</span><span class="chip">unchanged</span></li>
+              <li><span class="measured when">14:02:12</span><span class="measured">HMI/Screens/Line4_Overview.xml</span><span class="chip chip--ok">written</span></li>
+              <li><span class="measured when">14:02:12</span><span class="measured">Program blocks/FC_Diagnostics.xml</span><span class="chip chip--ok">written</span></li>
+              <li><span class="measured when">14:02:12</span><span class="measured">PLC data types/UDT_Motor.xml</span><span class="chip">unchanged</span></li>
+              <li><span class="measured when">14:02:13</span><span class="measured">HMI/Tags/HMI_Line4.xml</span><span class="chip">unchanged</span></li>
+              <li><span class="measured when">14:02:13</span><span class="measured">HMI/Popups/Pop_Motor.xml</span><span class="chip chip--ok">written</span></li>
+              <li><span class="measured when">14:02:14</span><span class="measured">HMI/Text lists/Alarms.xml</span><span class="chip">unchanged</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="p-compare" aria-labelledby="t-compare">
+          <p class="tabpanel__line">Project against master, file by file.</p>
+          <div class="screen panels" data-slot="compare" data-kind="product" data-alt="The compare list with modified and only-in-project rows">
+            <table class="cmp">
+              <thead><tr><th scope="col">File</th><th scope="col">Status</th><th scope="col">Changed in</th></tr></thead>
+              <tbody>
+                <tr><td class="measured">Program blocks/FB_Conveyor.xml</td><td><span class="chip chip--cool">modified</span></td><td>Project</td></tr>
+                <tr><td class="measured">Program blocks/FC_Diagnostics.xml</td><td><span class="chip chip--cool">only in project</span></td><td>Project</td></tr>
+                <tr><td class="measured">HMI/Screens/Line4_Overview.xml</td><td><span class="chip chip--cool">modified</span></td><td>Master</td></tr>
+                <tr><td class="measured">HMI/Tags/HMI_Line4.xml</td><td><span class="chip">identical</span></td><td class="muted">None</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="p-apply" aria-labelledby="t-apply">
+          <p class="tabpanel__line">Both directions, in dependency order, then compile.</p>
+          <div class="screen panels screen--apply" data-slot="apply" data-kind="product" data-alt="The apply window with the import order and the compile result">
+            <ol class="plan" aria-label="Import order">
+              <li><span class="measured">1</span><span class="measured">PLC data types/UDT_Motor.xml</span></li>
+              <li><span class="measured">2</span><span class="measured">Program blocks/DB_Line4.xml</span></li>
+              <li><span class="measured">3</span><span class="measured">Program blocks/FB_Conveyor.xml</span></li>
+            </ol>
+            <div class="compile">
+              <span class="trace__label">Compile after import</span>
+              <span class="chip chip--ok">no errors</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="p-used" aria-labelledby="t-used">
+          <p class="tabpanel__line">Every block and screen one tag touches.</p>
+          <div class="screen panels" data-slot="used" data-kind="product" data-alt="The dependency view for one DB variable">
+            <ul class="tree" aria-label="Where DB_Line4.BeltSpeed is used">
+              <li><span class="measured">DB_Line4.BeltSpeed</span>
+                <ul>
+                  <li><span class="measured">FB_Conveyor</span> <span class="muted">network 3, read</span></li>
+                  <li><span class="measured">FB_Conveyor</span> <span class="muted">network 5, write</span></li>
+                  <li><span class="measured">Line4_Overview</span> <span class="muted">HMI screen, I/O field</span></li>
+                  <li><span class="measured">HMI_Line4</span> <span class="muted">HMI tag table</span></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cli" id="cli" aria-labelledby="cli-h">
+    <div class="container cli__grid">
+      <div class="cli__text">
+        <h2 id="cli-h">Same engine, JSON on stdout</h2>
+        <p class="lead"><code class="measured">nsvci</code> attaches to the running portal. Script it.</p>
+        <table class="exit">
+          <caption class="visually-hidden">Exit codes</caption>
+          <thead><tr><th scope="col">Exit code</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><td class="measured">0</td><td>OK</td></tr>
+            <tr><td class="measured">1</td><td>Errors</td></tr>
+            <tr><td class="measured">2</td><td>Refused or locked</td></tr>
+            <tr><td class="measured">3</td><td>No TIA Portal or project found</td></tr>
+            <tr><td class="measured">4</td><td>Usage error</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="term" data-slot="cli" data-kind="product" data-alt="A real nsvci compare run in a terminal">
+        <figcaption class="term__file">nsvci compare --scope software</figcaption>
+<pre class="measured"><code>{
+  <span class="k">"command"</span>: "compare",
+  <span class="k">"counts"</span>: {
+    <span class="k">"modified"</span>: <span class="n">1</span>,
+    <span class="k">"onlyInMaster"</span>: <span class="n">0</span>,
+    <span class="k">"onlyInProject"</span>: <span class="n">1</span>
+  },
+  <span class="k">"rows"</span>: [
+    { <span class="k">"path"</span>: "Program blocks/FB_Conveyor.xml",
+      <span class="k">"status"</span>: "modified",
+      <span class="k">"origin"</span>: "Project" },
+    { <span class="k">"path"</span>: "Program blocks/FC_Diagnostics.xml",
+      <span class="k">"status"</span>: "onlyInProject",
+      <span class="k">"origin"</span>: "Project" }
+  ]
+}</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section class="close band" aria-labelledby="close-h">
+    <div class="container close__grid">
+      <div class="close__text">
+        <h2 id="close-h">Prefer to build it yourself?</h2>
+        <p class="lead">A prebuilt setup and portable ZIP are on the <a href="https://github.com/Fainty29/TIA-NSVCI/releases/latest">Releases</a> page. Or build from source with one msbuild. MIT licensed.</p>
+        <div class="cmd">
+          <code class="measured" id="build-cmd">msbuild TiaNsvci.slnx -restore -p:RestorePackagesConfig=true -t:Build -p:Configuration=Release</code>
+          <button type="button" class="btn btn--quiet btn--copy" data-copy="#build-cmd">Copy</button>
+        </div>
+        <a class="btn btn--primary" href="https://github.com/Fainty29/TIA-NSVCI">Get the source on GitHub</a>
+      </div>
+      <div class="screen panels close__screen" data-slot="commit" data-kind="product" data-alt="The commit window with the staged files and the message">
+        <div class="commit-win">
+          <span class="trace__label">Commit to master</span>
+          <p class="commit-win__msg">Belt overran the sensor at full load.</p>
+          <ul class="files" aria-label="Staged files">
+            <li><span class="chip chip--cool">M</span><span class="measured">Program blocks/FB_Conveyor.xml</span></li>
+            <li><span class="chip chip--cool">A</span><span class="measured">Program blocks/FC_Diagnostics.xml</span></li>
+            <li><span class="chip chip--cool">M</span><span class="measured">HMI/Screens/Line4_Overview.xml</span></li>
+          </ul>
+          <span class="measured when">3 files staged</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__grid">
+    <p class="foot__mark">TIA NSVCI</p>
+    <nav class="foot__col" aria-label="Project">
+      <p class="foot__head">Project</p>
+      <a href="https://github.com/Fainty29/TIA-NSVCI">Source on GitHub</a>
+      <a href="https://github.com/Fainty29/TIA-NSVCI/issues">Issues</a>
+      <a href="https://github.com/Fainty29/TIA-NSVCI/blob/main/LICENSE">MIT License</a>
+    </nav>
+    <nav class="foot__col" aria-label="On this page">
+      <p class="foot__head">On this page</p>
+      <a href="#needs">Requirements</a>
+      <a href="#diff">The diff</a>
+      <a href="#moments">How it works</a>
+      <a href="#cli">Command line</a>
+    </nav>
+    <p class="foot__legal">Not affiliated with Siemens. SIMATIC and TIA Portal are trademarks of Siemens AG. Back up before you import.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-switch]').forEach((sw) => {
+  const tabs = [...sw.querySelectorAll('[role="tab"]')];
+  const show = (t, focus) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  show(tabs[0]);
+});
+document.querySelectorAll('[data-copy]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const text = document.querySelector(b.dataset.copy).textContent;
+    navigator.clipboard.writeText(text).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }, () => { b.textContent = 'Select and copy'; });
+  });
+});
+document.querySelectorAll('[data-nav-toggle]').forEach((btn) => {
+  const pill = btn.closest('.nav__pill');
+  const close = () => { pill.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = pill.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  pill.querySelectorAll('.nav__links a').forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  document.addEventListener('click', (e) => { if (!pill.contains(e.target)) close(); });
+});
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

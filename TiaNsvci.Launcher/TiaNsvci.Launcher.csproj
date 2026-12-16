@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Version launcher. Shipped at {app} as TiaNsvci.exe; nsvci.exe is the same
+    source built as a console program (see TiaNsvci.CliLauncher). It
+    detects the installed/running TIA portal and starts the matching build
+    from {app}\V20 or {app}\V21, forwarding its own exe name and args. It must
+    stay Siemens-free (it runs before any Openness assembly is chosen), so it
+    only links the pure TiaApiLocator and does its own registry/process probe.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>TiaNsvci.Launcher</RootNamespace>
+    <AssemblyName>TiaNsvci.Launcher</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Version comes from Version.cs, like the other projects. -->
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+    <!-- The launcher never references Openness; keep the TiaApi matrix off it. -->
+    <TiaApi>V20</TiaApi>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pure, Siemens-free folder logic (AutomationRootFromPath etc.). -->
+    <Compile Include="..\TiaNsvci.Core\TiaApiLocator.cs" Link="TiaApiLocator.cs" />
+    <Compile Include="..\Version.cs" Link="Version.cs" />
+  </ItemGroup>
+
+</Project>

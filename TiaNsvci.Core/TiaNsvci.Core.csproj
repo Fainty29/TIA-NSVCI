@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- UI-free core of TiaNsvci: Openness access, export/import, compare,
+       git, HMI handlers. Used by the WPF app and by the nsvci CLI. No WPF here. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>TiaNsvci</RootNamespace>
+    <AssemblyName>TiaNsvci.Core</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Version.cs" Link="Version.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Same version as the WPF project's packages.config. -->
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Not copied: resolved at runtime from the TIA install (TiaApiResolver). -->
+    <!-- V20 build (default): the monolithic API. V21 build (-p:TiaApi=V21):
+         the split assemblies from the net48 reference folder (Directory.Build.props). -->
+    <Reference Include="Siemens.Engineering" Condition="'$(TiaApi)' != 'V21'">
+      <HintPath>C:\Program Files\Siemens\Automation\Portal V20\PublicAPI\V20\Siemens.Engineering.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="$(V21RefDir)\Siemens.Engineering*.dll" Exclude="$(V21RefDir)\Siemens.Engineering.AddIn*.dll" Condition="'$(TiaApi)' == 'V21'">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Strongly typed Strings class generated at build time (public, so XAML
+         in the GUI can use {x:Static}). Strings.de.resx becomes the de satellite. -->
+    <EmbeddedResource Update="Strings.resx"
+                      StronglyTypedLanguage="CSharp"
+                      StronglyTypedClassName="Strings"
+                      StronglyTypedNamespace="TiaNsvci"
+                      StronglyTypedFileName="$(IntermediateOutputPath)Strings.Designer.cs"
+                      PublicClass="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TiaNsvci" />
+    <InternalsVisibleTo Include="nsvci" />
+    <InternalsVisibleTo Include="TiaNsvci.Core.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,48 @@
+<Window x:Class="TiaNsvci.ImportLogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Import-Protokoll" Height="600" Width="980"
+        Background="{DynamicResource BgBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Margin="0,0,0,12"
+                   Text="Neueste zuerst – wer hat was aus welchem Chat nach TIA importiert."
+                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+
+        <Border Grid.Row="1" Style="{DynamicResource CardBorder}" Padding="0">
+            <Grid>
+                <ListView x:Name="LstEntries" BorderThickness="0" Background="Transparent">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Zeit" DisplayMemberBinding="{Binding Time}" Width="130"/>
+                            <GridViewColumn Header="Akteur" DisplayMemberBinding="{Binding Actor}" Width="160"/>
+                            <GridViewColumn Header="Ursprung" DisplayMemberBinding="{Binding Origin}" Width="240"/>
+                            <GridViewColumn Header="Projekt / PLC" DisplayMemberBinding="{Binding Scope}" Width="150"/>
+                            <GridViewColumn Header="Dateien" DisplayMemberBinding="{Binding FilesText}" Width="170"/>
+                            <GridViewColumn Header="Übersetzen" DisplayMemberBinding="{Binding CompileText}" Width="90"/>
+                            <GridViewColumn Header="Chat">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Transkript" Padding="6,1"
+                                                Click="BtnOpenTranscript_Click"
+                                                IsEnabled="{Binding HasTranscript}"
+                                                ToolTip="{Binding Transcript}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <TextBlock x:Name="TxtEmpty" Visibility="Collapsed"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Text="Noch keine Importe protokolliert."/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

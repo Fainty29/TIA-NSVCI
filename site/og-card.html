@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200, initial-scale=1">
+<style>
+@import url("./tokens.css");
+@import url("./fonts.css");
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  width: 1200px; height: 630px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 0 56px;
+  padding: 64px 72px;
+}
+.mark {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 14px;
+  font-size: 30px; font-weight: 500; letter-spacing: -0.01em;
+}
+.mark .dot { width: 12px; height: 12px; border-radius: 3px; background: var(--color-accent); }
+.mark .tag { margin-left: 10px; font-family: var(--font-outlier); font-size: 17px; color: var(--color-muted); letter-spacing: 0; }
+
+.copy { grid-column: 1; align-self: center; display: grid; gap: 22px; }
+h1 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: 82px; line-height: 0.95; letter-spacing: -0.03em;
+  text-wrap: balance; max-width: 14ch;
+}
+.sub { font-size: 24px; line-height: 1.35; color: var(--color-ink-2); max-width: 32ch; }
+
+.diff {
+  grid-column: 2; align-self: center;
+  display: grid; gap: 1px;
+  background: var(--color-rule);
+  border: 1px solid var(--color-rule);
+  border-radius: 12px; overflow: hidden;
+}
+.diff > div { background: var(--color-paper-2); padding: 22px 26px; display: grid; gap: 10px; }
+.diff .lead-cell { background: var(--color-paper-3); align-content: center; gap: 6px; }
+.label { font-size: 15px; font-weight: 500; color: var(--color-muted); }
+.measured { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
+del { color: var(--color-bad); text-decoration-thickness: 2px; font-size: 24px; display: block; letter-spacing: -0.02em; }
+ins { color: var(--color-ok); text-decoration: none; font-size: 44px; display: block; letter-spacing: -0.03em; }
+.meta { display: grid; grid-template-columns: auto auto; gap: 8px 32px; font-size: 18px; }
+.meta .k { color: var(--color-muted); }
+.meta .who { color: var(--color-accent); font-weight: 500; }
+
+.foot {
+  grid-column: 1 / -1; align-self: end;
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 20px; border-top: 1px solid var(--color-rule);
+}
+.foot .url { font-family: var(--font-outlier); font-size: 19px; color: var(--color-muted); }
+.foot .plat { font-size: 18px; color: var(--color-ink-2); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="mark"><span class="dot"></span>TIA NSVCI<span class="tag">the TIA VCI alternative</span></div>
+
+  <div class="copy">
+    <h1>Siemens TIA Portal, finally under Git.</h1>
+    <p class="sub">Git-based version control via TIA Openness. Export PLC blocks and HMI screens, read the diff, import it back.</p>
+  </div>
+
+  <div class="diff">
+    <div class="lead-cell">
+      <span class="label">Changed · FB_Conveyor</span>
+      <del class="measured">PT := T#2S</del>
+      <ins class="measured">PT := T#3S</ins>
+    </div>
+    <div>
+      <dl class="meta">
+        <span class="k">Who</span><span class="who">Commissioning</span>
+        <span class="k">Why</span><span class="measured" style="font-family:var(--font-display)">Belt overran the sensor</span>
+      </dl>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="url">fainty29.github.io/TIA-NSVCI</span>
+    <span class="plat">Windows · TIA Portal V20 &amp; V21 · MIT</span>
+  </div>
+</div>
+</body>
+</html>

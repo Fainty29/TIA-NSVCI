@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The version launcher (TiaNsvci.Launcher) built as a console program. Shipped
+    at {app} as nsvci.exe. Only the console subsystem passes stdin/stdout on to
+    the started V20\ or V21\ build, which scripts and MCP clients need.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>TiaNsvci.Launcher</RootNamespace>
+    <AssemblyName>TiaNsvci.CliLauncher</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Version comes from Version.cs, like the other projects. -->
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+    <TiaApi>V20</TiaApi>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\TiaNsvci.Launcher\Program.cs" Link="Program.cs" />
+    <Compile Include="..\TiaNsvci.Core\TiaApiLocator.cs" Link="TiaApiLocator.cs" />
+    <Compile Include="..\Version.cs" Link="Version.cs" />
+  </ItemGroup>
+
+</Project>

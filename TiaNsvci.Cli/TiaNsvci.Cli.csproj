@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- nsvci: headless TiaNsvci for agents and scripts. JSON on stdout.
+       Built into the GUI's bin folder so it shares
+       TiaNsvci.settings.json and TiaNsvci.machines.json. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>TiaNsvci.Cli</RootNamespace>
+    <AssemblyName>nsvci</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>..\TiaNsvci\bin\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Version.cs" Link="Version.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TiaNsvci.Core\TiaNsvci.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- V20 build (default): the monolithic API. V21 build (-p:TiaApi=V21):
+         the split assemblies from the net48 reference folder (Directory.Build.props). -->
+    <Reference Include="Siemens.Engineering" Condition="'$(TiaApi)' != 'V21'">
+      <HintPath>C:\Program Files\Siemens\Automation\Portal V20\PublicAPI\V20\Siemens.Engineering.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="$(V21RefDir)\Siemens.Engineering*.dll" Exclude="$(V21RefDir)\Siemens.Engineering.AddIn*.dll" Condition="'$(TiaApi)' == 'V21'">
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

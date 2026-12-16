@@ -1,0 +1,1065 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Name" xml:space="preserve"><value>TIA NSVCI</value></data>
+  <data name="Common_RestartRequired" xml:space="preserve"><value>Takes effect after restart.</value></data>
+  <data name="Tia_NoRunningTia" xml:space="preserve"><value>No running TIA Portal found.</value></data>
+  <data name="Tia_NoProcessForProject" xml:space="preserve"><value>No TIA process with project '{0}' found.</value></data>
+  <data name="Tia_MultipleProcessesMatch" xml:space="preserve"><value>Several TIA processes match '{0}'.</value></data>
+  <data name="Tia_MultipleProcessesSpecify" xml:space="preserve"><value>Several TIA processes are running; specify the project (--project).</value></data>
+  <data name="Tia_NoProjectOpen" xml:space="preserve"><value>No project open in TIA (PID {0}).</value></data>
+  <data name="Tia_NoPlcInProject" xml:space="preserve"><value>No PLC found in the project.</value></data>
+  <data name="Tia_PlcNotFound" xml:space="preserve"><value>PLC "{0}" not found in the project. Available: {1}</value></data>
+  <data name="Tia_MultiplePlcs" xml:space="preserve"><value>The project contains {0} PLCs ({1}). Choose one (CLI: --plc &lt;name&gt;, or store it for the machine).</value></data>
+  <data name="Main_Prompt_ChoosePlc" xml:space="preserve"><value>The project contains several PLCs. Which one should be used?</value></data>
+  <data name="Main_Prompt_ChoosePlcTitle" xml:space="preserve"><value>Choose PLC</value></data>
+  <data name="Main_Status_NoPlcChosen" xml:space="preserve"><value>No PLC chosen - connection not used.</value></data>
+  <data name="Tia_Diag_Loaded" xml:space="preserve"><value>Loaded Siemens.Engineering:</value></data>
+  <data name="Tia_Diag_Version" xml:space="preserve"><value>Version: {0}</value></data>
+  <data name="Tia_Diag_Path" xml:space="preserve"><value>Path: {0}</value></data>
+  <data name="Tia_Diag_NotLoaded" xml:space="preserve"><value>Siemens.Engineering is NOT loaded (the resolver did not find the DLL).</value></data>
+  <data name="Tia_Diag_AssemblyError" xml:space="preserve"><value>Assembly info error: {0}</value></data>
+  <data name="Tia_Diag_WinProcesses" xml:space="preserve"><value>TIA processes according to Windows: {0}</value></data>
+  <data name="Tia_Diag_VersionMismatch" xml:space="preserve"><value>(If GetProcesses() of the Openness API still reports 0, this points to a version mismatch between the DLL and the running TIA.)</value></data>
+  <data name="Tia_Diag_ProcessCheckError" xml:space="preserve"><value>Process check error: {0}</value></data>
+  <data name="Tia_Diag_VersionSetting" xml:space="preserve"><value>TiaVersion setting: {0}</value></data>
+  <data name="Tia_Diag_ApiFolder" xml:space="preserve"><value>API folder: {0}</value></data>
+  <data name="Tia_Diag_ApiFallback" xml:space="preserve"><value>  WARNING: this is not the API the tool is built for ({0}) - not supported, calls may fail (MissingMethodException).</value></data>
+  <data name="Tia_Diag_ApiFolderNone" xml:space="preserve"><value>No Siemens.Engineering.dll found in any candidate folder.</value></data>
+  <data name="Tia_Diag_TriedFolders" xml:space="preserve"><value>Folders tried:</value></data>
+  <data name="Compile_Summary" xml:space="preserve"><value>Status: {0}</value></data>
+  <data name="Compile_ShortSummary" xml:space="preserve"><value>{0} | Errors: {1} | Warnings: {2}</value></data>
+  <data name="Compile_NoPlcConnected" xml:space="preserve"><value>No PLC connected.</value></data>
+  <data name="Compile_ServiceUnavailable" xml:space="preserve"><value>Compile service not available.</value></data>
+  <data name="Compile_BlockNotFound" xml:space="preserve"><value>Block not found in the project.</value></data>
+  <data name="Compile_BlockServiceUnavailable" xml:space="preserve"><value>Compile service for {0} not available.</value></data>
+  <data name="Compile_Failed" xml:space="preserve"><value>Compile error: {0}</value></data>
+  <data name="CompileLog_Errors" xml:space="preserve"><value>ERRORS ({0})</value></data>
+  <data name="CompileLog_Warnings" xml:space="preserve"><value>WARNINGS ({0})</value></data>
+  <data name="CompileLog_OwnerLines" xml:space="preserve"><value>{0}: lines {1}</value></data>
+  <data name="ImportResult_HeadlineFailed" xml:space="preserve"><value>Import incomplete – {0} failed</value></data>
+  <data name="ImportResult_HeadlineCompileError" xml:space="preserve"><value>Project does NOT compile cleanly</value></data>
+  <data name="ImportResult_HeadlineNotCompiled" xml:space="preserve"><value>Applied · compile not checked</value></data>
+  <data name="ImportResult_HeadlineRefused" xml:space="preserve"><value>Apply finished · some files blocked</value></data>
+  <data name="ImportResult_HeadlineWarnings" xml:space="preserve"><value>Applied · compiled (with warnings)</value></data>
+  <data name="ImportResult_HeadlineOk" xml:space="preserve"><value>Applied · project compiles cleanly</value></data>
+  <data name="ImportResult_TitleFailed" xml:space="preserve"><value>Import incomplete</value></data>
+  <data name="ImportResult_TitleImported" xml:space="preserve"><value>Data imported</value></data>
+  <data name="ImportResult_TitleNotCompiled" xml:space="preserve"><value>Compile not checked</value></data>
+  <data name="ImportResult_TitleCompile" xml:space="preserve"><value>Compile: {0} errors · {1} warnings</value></data>
+  <data name="ImportResult_MoreErrors" xml:space="preserve"><value>… {0} more errors</value></data>
+  <data name="Kind_PlcTextLists" xml:space="preserve"><value>PLC text lists</value></data>
+  <data name="Kind_PlcBlocks" xml:space="preserve"><value>PLC blocks</value></data>
+  <data name="Kind_PlcTypes" xml:space="preserve"><value>PLC data types</value></data>
+  <data name="Kind_PlcTags" xml:space="preserve"><value>PLC tag tables</value></data>
+  <data name="Op_LogCancelled" xml:space="preserve"><value>Cancelled by the user - result incomplete.</value></data>
+  <data name="Import_LogCancelled" xml:space="preserve"><value>Import cancelled by the user: {0} file(s) not imported. Everything reported above was already imported.</value></data>
+  <data name="Worker_WrongThread" xml:space="preserve"><value>TIA object used on thread {0}; only thread {1} may use TIA objects.</value></data>
+  <data name="Op_Busy" xml:space="preserve"><value>"{0}" is still running. Please wait until it has finished.</value></data>
+  <data name="Op_Running" xml:space="preserve"><value>{0} …</value></data>
+  <data name="Op_RunningProgress" xml:space="preserve"><value>{0}: {1} – {2}</value></data>
+  <data name="Op_RunningProgressOf" xml:space="preserve"><value>{0}: {1} – {2} of {3}</value></data>
+  <data name="Op_Cancelling" xml:space="preserve"><value>{0}: stopping at the next safe point …</value></data>
+  <data name="Op_Connect" xml:space="preserve"><value>Connect to TIA</value></data>
+  <data name="Op_Compare" xml:space="preserve"><value>Compare project with master</value></data>
+  <data name="Op_Export" xml:space="preserve"><value>Export to master</value></data>
+  <data name="Op_HmiExport" xml:space="preserve"><value>HMI export</value></data>
+  <data name="Op_HmiImport" xml:space="preserve"><value>HMI import</value></data>
+  <data name="Op_ApplyToMaster" xml:space="preserve"><value>Apply to master</value></data>
+  <data name="Op_ApplyToProject" xml:space="preserve"><value>Apply to project</value></data>
+  <data name="Op_MergeImport" xml:space="preserve"><value>Import into project</value></data>
+  <data name="Op_VersionDb" xml:space="preserve"><value>Write version DB</value></data>
+  <data name="Op_Archive" xml:space="preserve"><value>Archive project</value></data>
+  <data name="Op_Diagnose" xml:space="preserve"><value>Diagnosis</value></data>
+  <data name="Op_Commit" xml:space="preserve"><value>Commit</value></data>
+  <data name="Main_Status_TiaProcessGone" xml:space="preserve"><value>The TIA instance (PID {0}) is no longer running.</value></data>
+  <data name="Op_Failed" xml:space="preserve"><value>{0} failed: {1}</value></data>
+  <data name="Main_Status_CompareCancelled" xml:space="preserve"><value>Compare cancelled - the previous result is still shown.</value></data>
+  <data name="Main_Status_ExportCancelledUnchanged" xml:space="preserve"><value>Export cancelled - the master is unchanged.</value></data>
+  <data name="Main_Status_ExportCancelledPartial" xml:space="preserve"><value>Export cancelled - the master is partly updated (last: {0}). Every file written is complete; git shows what changed.</value></data>
+  <data name="Main_Status_ProjectChangedBeforeExport" xml:space="preserve"><value>The project open in TIA changed during the question - export not run, the master is unchanged.</value></data>
+  <data name="Main_Status_HmiExportCancelledUnchanged" xml:space="preserve"><value>HMI export cancelled - the master is unchanged.</value></data>
+  <data name="Main_Status_HmiExportCancelledPartial" xml:space="preserve"><value>HMI export cancelled - the master is partly updated (last: {0}). Every file written is complete; git shows what changed.</value></data>
+  <data name="Op_ProgressPoint" xml:space="preserve"><value>{0} - {1}</value></data>
+  <data name="Op_ProgressPointOf" xml:space="preserve"><value>{0} - {1} of {2}</value></data>
+  <data name="Import_ExclusiveText" xml:space="preserve"><value>TIA NSVCI is importing into this project. Please wait.</value></data>
+  <data name="Import_TransactionText" xml:space="preserve"><value>TIA NSVCI import</value></data>
+  <data name="Import_LogRolledBackCancel" xml:space="preserve"><value>Import cancelled by the user: all PLC changes of this import were rolled back - the project is as before.</value></data>
+  <data name="Import_LogRolledBackError" xml:space="preserve"><value>Import failed ({0}): all PLC changes of this import were rolled back - the project is as before.</value></data>
+  <data name="Import_LogCancelTooLate" xml:space="preserve"><value>Cancel came after alarm texts/HMI had started writing - those cannot be rolled back, so the import ran to its end.</value></data>
+  <data name="Main_Status_ImportCancelledNothing" xml:space="preserve"><value>Import cancelled before it started - nothing was imported.</value></data>
+  <data name="Main_Status_ProjectChangedBeforeImport" xml:space="preserve"><value>The project open in TIA changed during the questions - import not run, the project is unchanged.</value></data>
+  <data name="Op_NoResponse" xml:space="preserve"><value> - no answer from TIA for {0} s (TIA may still be working, e.g. compiling; wait or check TIA)</value></data>
+  <data name="Main_Status_ConnectionLost" xml:space="preserve"><value>"{0}": the connection to TIA was lost (TIA closed or crashed). What was done before is in the log. The next action reconnects to the same project.</value></data>
+  <data name="Kind_HmiTextLists" xml:space="preserve"><value>HMI text lists</value></data>
+  <data name="Kind_HmiTagTables" xml:space="preserve"><value>HMI tag tables</value></data>
+  <data name="Kind_HmiScreens" xml:space="preserve"><value>HMI screens</value></data>
+  <data name="Kind_HmiPopups" xml:space="preserve"><value>HMI popups</value></data>
+  <data name="Kind_HmiTemplates" xml:space="preserve"><value>HMI templates</value></data>
+  <data name="Kind_HmiSlideins" xml:space="preserve"><value>HMI slide-ins</value></data>
+  <data name="Kind_HmiFaceplates" xml:space="preserve"><value>HMI faceplates</value></data>
+  <data name="Import_SummaryBlocks" xml:space="preserve"><value>• Blocks/types: {0} imported</value></data>
+  <data name="Import_SummaryKind" xml:space="preserve"><value>• {0}: {1} imported</value></data>
+  <data name="Import_SummaryFailedSuffix" xml:space="preserve"><value>, {0} failed</value></data>
+  <data name="Import_SummaryRefused" xml:space="preserve"><value>• Blocked (not imported): {0}</value></data>
+  <data name="Import_SdResourceSkipped" xml:space="preserve"><value>SD resource without .s7dcl skipped: {0}</value></data>
+  <data name="Import_MergePathInvalid" xml:space="preserve"><value>Invalid relative path for the merge import: '{0}'.</value></data>
+  <data name="Import_Refuse_DenyList" xml:space="preserve"><value>Deny list: extend in TIA only, never by import.</value></data>
+  <data name="Import_Refuse_SafetyBlock" xml:space="preserve"><value>F-block (safety program): edit in TIA only.</value></data>
+  <data name="Import_Refuse_InstanceDb" xml:space="preserve"><value>Instance DB: TIA regenerates it on compile.</value></data>
+  <data name="Import_Refuse_UdtDbExists" xml:space="preserve"><value>DB of a PLC data type already exists in the project: import could reset its retentive values. Change it in TIA.</value></data>
+  <data name="Import_Refuse_InstanceDbUnknown" xml:space="preserve"><value>Instance DB: its type, or whether it already exists in the project, cannot be determined. Not imported, to be safe.</value></data>
+  <data name="Import_Refuse_ProjectBlockSafety" xml:space="preserve"><value>Block in the project is an F-block ({0}).</value></data>
+  <data name="Import_Refuse_ProjectBlockProtected" xml:space="preserve"><value>Block in the project is know-how protected.</value></data>
+  <data name="Import_Note_FbAlarm" xml:space="preserve"><value>Note: import resets the alarm texts/classes of FB_Alarm.</value></data>
+  <data name="Import_Refuse_ChangedBoth" xml:space="preserve"><value>Changed in TIA AND in the master: import would overwrite the TIA change.</value></data>
+  <data name="Import_Refuse_ChangedProject" xml:space="preserve"><value>Changed only in TIA (not exported): import would overwrite the TIA change.</value></data>
+  <data name="Import_LogRefused" xml:space="preserve"><value>BLOCKED: {0} -&gt; {1}</value></data>
+  <data name="Import_LogLockBusy" xml:space="preserve"><value>ABORTED: Another TIA NSVCI process is currently writing to the project.</value></data>
+  <data name="Import_LogSkippedNoProject" xml:space="preserve"><value>{0} skipped: no project.</value></data>
+  <data name="Export_Title" xml:space="preserve"><value>Export → {0}</value></data>
+  <data name="ExportHmi_TextLists_Done" xml:space="preserve"><value>HMI text lists exported</value></data>
+  <data name="ExportHmi_TextLists_Skipped" xml:space="preserve"><value>HMI text list export skipped: {0}</value></data>
+  <data name="ExportHmi_Tags_Done" xml:space="preserve"><value>HMI tag tables exported</value></data>
+  <data name="ExportHmi_Tags_Skipped" xml:space="preserve"><value>HMI tag export skipped: {0}</value></data>
+  <data name="ExportHmi_Screens_Done" xml:space="preserve"><value>HMI screens exported</value></data>
+  <data name="ExportHmi_Screens_Skipped" xml:space="preserve"><value>HMI screen export skipped: {0}</value></data>
+  <data name="ExportHmi_Popups_Done" xml:space="preserve"><value>HMI popups exported</value></data>
+  <data name="ExportHmi_Popups_Skipped" xml:space="preserve"><value>HMI popup export skipped: {0}</value></data>
+  <data name="ExportHmi_Templates_Done" xml:space="preserve"><value>HMI templates exported</value></data>
+  <data name="ExportHmi_Templates_Skipped" xml:space="preserve"><value>HMI template export skipped: {0}</value></data>
+  <data name="ExportHmi_Slideins_Done" xml:space="preserve"><value>HMI slide-ins exported</value></data>
+  <data name="ExportHmi_Slideins_Skipped" xml:space="preserve"><value>HMI slide-in export skipped: {0}</value></data>
+  <data name="ExportHmi_Faceplates_Done" xml:space="preserve"><value>HMI faceplates exported</value></data>
+  <data name="ExportHmi_Faceplates_Skipped" xml:space="preserve"><value>HMI faceplate export skipped: {0}</value></data>
+  <data name="Severity_HmiBreaking" xml:space="preserve"><value>HMI-breaking</value></data>
+  <data name="Severity_Breaking" xml:space="preserve"><value>Breaking</value></data>
+  <data name="Severity_Additive" xml:space="preserve"><value>Additive</value></data>
+  <data name="Severity_Behavioral" xml:space="preserve"><value>Logic</value></data>
+  <data name="Severity_Cosmetic" xml:space="preserve"><value>Cosmetic</value></data>
+  <data name="Severity_MemberRenamed" xml:space="preserve"><value>Member renamed: {0}</value></data>
+  <data name="Severity_MemberRemoved" xml:space="preserve"><value>Member removed: {0}</value></data>
+  <data name="Severity_MemberAdded" xml:space="preserve"><value>Member added: {0}</value></data>
+  <data name="Severity_TypeChanged" xml:space="preserve"><value>Type changed: {0} ({1} -&gt; {2})</value></data>
+  <data name="Severity_HmiVisibleSuffix" xml:space="preserve"><value>(HMI-visible)</value></data>
+  <data name="Severity_NotOptimized" xml:space="preserve"><value>Block NOT optimized → offset shift</value></data>
+  <data name="Severity_OnlyCosmetic" xml:space="preserve"><value>Comments/whitespace/version header only</value></data>
+  <data name="Severity_BodyChanged" xml:space="preserve"><value>Body/logic change, interface unchanged</value></data>
+  <data name="Status_Identical" xml:space="preserve"><value>identical</value></data>
+  <data name="Status_ChangedMaster" xml:space="preserve"><value>changed (master)</value></data>
+  <data name="Status_ChangedProject" xml:space="preserve"><value>changed (project)</value></data>
+  <data name="Status_ChangedBoth" xml:space="preserve"><value>changed (both)</value></data>
+  <data name="Status_Changed" xml:space="preserve"><value>changed</value></data>
+  <data name="Status_OnlyInMaster" xml:space="preserve"><value>only in master</value></data>
+  <data name="Status_OnlyInProject" xml:space="preserve"><value>only in project</value></data>
+  <data name="ActionLog_Empty" xml:space="preserve"><value>(no actions logged yet)</value></data>
+  <data name="Exporter_Summary" xml:space="preserve"><value>Export finished. Exported: {0} | Reused: {1} | Skipped: {2}</value></data>
+  <data name="Exporter_SkippedHeader" xml:space="preserve"><value>Skipped blocks ({0}):</value></data>
+  <data name="Exporter_LogSkipProtected" xml:space="preserve"><value>SKIP (protected): {0}</value></data>
+  <data name="Exporter_ReasonProtected" xml:space="preserve"><value>{0}  -  know-how protected (cannot be exported)</value></data>
+  <data name="Exporter_LogError" xml:space="preserve"><value>ERROR: {0} -&gt; {1}</value></data>
+  <data name="Exporter_ReasonError" xml:space="preserve"><value>{0}  -  error: {1}</value></data>
+  <data name="Exporter_ReasonTagTableError" xml:space="preserve"><value>{0}  -  error (tag table): {1}</value></data>
+  <data name="Exporter_LogSdUnavailable" xml:space="preserve"><value>SD not available (ExportAsDocuments missing) for {0}.</value></data>
+  <data name="Exporter_LogSdNoDecl" xml:space="preserve"><value>SD returned no .s7dcl for {0}.</value></data>
+  <data name="Exporter_LogSdFailed" xml:space="preserve"><value>SD not possible for {0} ({1}).</value></data>
+  <data name="Exporter_LogSdKeptExisting" xml:space="preserve"><value>{0}: the master already holds this block in SD format - kept unchanged, no switch to XML.</value></data>
+  <data name="Exporter_ReasonSdKept" xml:space="preserve"><value>{0}  -  SD export failed, existing SD files kept unchanged</value></data>
+  <data name="StagedFile_NothingWritten" xml:space="preserve"><value>The export did not produce a file ({0}); the existing file was kept.</value></data>
+  <data name="Exporter_LogReuseFailed" xml:space="preserve"><value>REUSE failed for {0} ({1}) - exporting again.</value></data>
+  <data name="Exporter_LogReuse" xml:space="preserve"><value>REUSE: {0} (unchanged)</value></data>
+  <data name="Importer_LogSkipSdResource" xml:space="preserve"><value>SKIP (SD resource, via .s7dcl): {0}</value></data>
+  <data name="Importer_LogSkipUnknown" xml:space="preserve"><value>SKIP (unknown format): {0}</value></data>
+  <data name="Importer_LogError" xml:space="preserve"><value>ERROR: {0} -&gt; {1}</value></data>
+  <data name="Importer_LogTagsImported" xml:space="preserve"><value>TAGS imported: {0}</value></data>
+  <data name="Importer_LogUdtImported" xml:space="preserve"><value>UDT imported: {0}</value></data>
+  <data name="Importer_LogXmlImported" xml:space="preserve"><value>XML imported: {0}</value></data>
+  <data name="Importer_LogMoveFromRoot" xml:space="preserve"><value>Moving '{0}' from the root into the target group (old root copy removed).</value></data>
+  <data name="Importer_LogRootCopyNotRemoved" xml:space="preserve"><value>Note: could not remove the root copy ({0}).</value></data>
+  <data name="Importer_LogRootCopyNotBackedUp" xml:space="preserve"><value>Note: root copy '{0}' could not be backed up ({1}) - it is left in place.</value></data>
+  <data name="Importer_LogRootCopyRestored" xml:space="preserve"><value>Root copy '{0}' restored after the failed import.</value></data>
+  <data name="Importer_LogRootRestoreFailed" xml:space="preserve"><value>ERROR: root copy '{0}' could not be restored ({1}). Backup kept at: {2}</value></data>
+  <data name="Importer_LogSclGenerated" xml:space="preserve"><value>SCL generated: {0}</value></data>
+  <data name="Importer_LogSclGeneratedBatch" xml:space="preserve"><value>SCL generated (batch): {0}</value></data>
+  <data name="Importer_LogBatchFailed" xml:space="preserve"><value>Batch SCL import failed ({0}) - falling back to file by file.</value></data>
+  <data name="Importer_ResMissing" xml:space="preserve"><value>Matching .s7res file is missing: {0}</value></data>
+  <data name="Importer_SdFailed" xml:space="preserve"><value>SD import failed:{0}</value></data>
+  <data name="Importer_LogSdImported" xml:space="preserve"><value>SD imported: {0} (.s7dcl + .s7res)</value></data>
+  <data name="Importer_PartialSuffix" xml:space="preserve"><value>- partial only:{0}</value></data>
+  <data name="Git_StatusNew" xml:space="preserve"><value>new</value></data>
+  <data name="Git_StatusModified" xml:space="preserve"><value>modified</value></data>
+  <data name="Git_StatusDeleted" xml:space="preserve"><value>deleted</value></data>
+  <data name="Git_StatusRenamed" xml:space="preserve"><value>renamed</value></data>
+  <data name="Git_Failed" xml:space="preserve"><value>git {0} failed (exit code {1}).</value></data>
+  <data name="Git_NotFound" xml:space="preserve"><value>Git was not found. Open the system check (Settings) to install it.</value></data>
+  <data name="Git_TimedOut" xml:space="preserve"><value>git {0} was stopped after {1} s without finishing.</value></data>
+  <data name="Git_NothingToCommit" xml:space="preserve"><value>Nothing to commit – the master has no changes.</value></data>
+  <data name="Git_NoCommitYet" xml:space="preserve"><value>the master has no commit yet</value></data>
+  <data name="Compare_TempExportTitle" xml:space="preserve"><value>Project exported temporarily (for comparison)</value></data>
+  <data name="Diff_ChangeFallback" xml:space="preserve"><value>(change)</value></data>
+  <data name="Temp_CleanupSummary" xml:space="preserve"><value>Temp cleanup at startup: {0} folders, {1} files removed.</value></data>
+  <data name="Temp_CleanupKeptYoung" xml:space="preserve"><value>{0} folders younger than {1} h kept (possibly in use by a running nsvci or a second window).</value></data>
+  <data name="TextList_ExportNoProvider" xml:space="preserve"><value>Text list export: provider not available.</value></data>
+  <data name="TextList_Exported" xml:space="preserve"><value>Text lists exported to: {0}  (result: {1})</value></data>
+  <data name="TextList_ImportNoProvider" xml:space="preserve"><value>Text list import: provider not available.</value></data>
+  <data name="TextList_Imported" xml:space="preserve"><value>Text lists imported from: {0}  (result: {1})</value></data>
+  <data name="TextList_ImportedWithWarnings" xml:space="preserve"><value>Text lists imported from: {0} WITH WARNINGS (TIA: partially imported). Check the TIA log: {1}</value></data>
+  <data name="TextList_ImportFailed" xml:space="preserve"><value>Text list import from {0} FAILED (result: {1}). TIA log: {2}</value></data>
+  <data name="TextList_NoLogFile" xml:space="preserve"><value>no log file</value></data>
+  <data name="TextList_NoResult" xml:space="preserve"><value>no result</value></data>
+  <data name="VersionInfo_Written" xml:space="preserve"><value>{0} written: hash {1}, branch {2}</value></data>
+  <data name="VersionInfo_LockBusy" xml:space="preserve"><value>DB_VersionInfo not written: another TIA NSVCI process is currently writing to the project. Please try again later.</value></data>
+  <data name="Xlsx_Worksheet" xml:space="preserve"><value>======== Worksheet: {0} ========</value></data>
+  <data name="Xlsx_Empty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="Hmi_ObjScreen" xml:space="preserve"><value>HMI screen</value></data>
+  <data name="Hmi_ObjPopup" xml:space="preserve"><value>HMI popup</value></data>
+  <data name="Hmi_ObjTemplate" xml:space="preserve"><value>HMI template</value></data>
+  <data name="Hmi_ObjSlidein" xml:space="preserve"><value>HMI slide-in</value></data>
+  <data name="Hmi_ObjTagTable" xml:space="preserve"><value>HMI tag table</value></data>
+  <data name="Hmi_ObjTextList" xml:space="preserve"><value>HMI text list</value></data>
+  <data name="Hmi_UnifiedOnlyScreens" xml:space="preserve"><value>Only Unified HMI found - screen export is only implemented here for classic WinCC (Comfort/Advanced).</value></data>
+  <data name="Hmi_UnifiedOnlyPopups" xml:space="preserve"><value>Only Unified HMI found - popup export is only implemented here for classic WinCC (Comfort/Advanced).</value></data>
+  <data name="Hmi_UnifiedOnlyTemplates" xml:space="preserve"><value>Only Unified HMI found - template export is only implemented here for classic WinCC (Comfort/Advanced).</value></data>
+  <data name="Hmi_UnifiedOnlySlideins" xml:space="preserve"><value>Only Unified HMI found - slide-in export is only implemented here for classic WinCC (Comfort/Advanced).</value></data>
+  <data name="Hmi_UnifiedOnlyTagTables" xml:space="preserve"><value>Only Unified HMI found - HMI tag export is only implemented here for classic WinCC (Comfort/Advanced).</value></data>
+  <data name="Hmi_NoClassicDevices" xml:space="preserve"><value>No (classic) HMI devices found in the project.</value></data>
+  <data name="Hmi_NothingToExport" xml:space="preserve"><value>{0}: nothing to export.</value></data>
+  <data name="Hmi_ExportSummary" xml:space="preserve"><value>{0} exported: {1} | Errors: {2}</value></data>
+  <data name="Hmi_ImportSummary" xml:space="preserve"><value>{0} imported: {1} | Errors: {2}</value></data>
+  <data name="Hmi_LogExported" xml:space="preserve"><value>{0}: {1} / {2}</value></data>
+  <data name="Hmi_LogExportError" xml:space="preserve"><value>ERROR {0} {1}/{2} -&gt; {3}</value></data>
+  <data name="Hmi_PathNotRecognized" xml:space="preserve"><value>{0} path not recognized: {1}</value></data>
+  <data name="Hmi_ConnectionLostAborted" xml:space="preserve"><value>ERROR: Connection to TIA lost - import aborted: {0}</value></data>
+  <data name="Hmi_ConnectionLostDuringImport" xml:space="preserve"><value>ERROR: Connection to TIA lost during import - {0} not imported. Restart TIA and reconnect.</value></data>
+  <data name="Hmi_LogImported" xml:space="preserve"><value>{0} imported: {1} / {2}</value></data>
+  <data name="Hmi_LogImportError" xml:space="preserve"><value>ERROR importing {0} {1}/{2} -&gt; {3}</value></data>
+  <data name="Hmi_NoMatchingDevice" xml:space="preserve"><value>No matching classic HMI device '{0}' in the project - skipped: {1}</value></data>
+  <data name="TextListHmi_NoDevices" xml:space="preserve"><value>No HMI devices found in the project.</value></data>
+  <data name="TextListHmi_NoDeviceSummary" xml:space="preserve"><value>HMI text lists: no HMI device.</value></data>
+  <data name="TextListHmi_LogClassicExported" xml:space="preserve"><value>HMI text list (classic): {0} / {1}</value></data>
+  <data name="TextListHmi_LogUnifiedExported" xml:space="preserve"><value>HMI text lists (Unified) exported: {0}</value></data>
+  <data name="TextListHmi_LogUnifiedExportError" xml:space="preserve"><value>ERROR HMI text lists (Unified) {0} -&gt; {1}</value></data>
+  <data name="TextListHmi_NoMasterLists" xml:space="preserve"><value>No master text lists for HMI {0} ({1}) - skipped.</value></data>
+  <data name="TextListHmi_LogClassicImported" xml:space="preserve"><value>HMI text list imported (classic): {0} / {1}</value></data>
+  <data name="TextListHmi_NoUnifiedMasterLists" xml:space="preserve"><value>No Unified master text lists for HMI {0} ({1}) - skipped.</value></data>
+  <data name="TextListHmi_LogUnifiedImported" xml:space="preserve"><value>HMI text lists (Unified) imported: {0}</value></data>
+  <data name="TextListHmi_LogUnifiedImportReportedFailure" xml:space="preserve"><value>HMI text lists (Unified) import reported failure: {0}</value></data>
+  <data name="TextListHmi_LogUnifiedImportError" xml:space="preserve"><value>ERROR importing HMI text lists (Unified) {0} -&gt; {1}</value></data>
+  <data name="TextListHmi_PathNotRecognized" xml:space="preserve"><value>HMI path not recognized (not &lt;HMI&gt;/&lt;device&gt;/…): {0}</value></data>
+  <data name="TextListHmi_ConnectionLostUnified" xml:space="preserve"><value>ERROR: Connection to TIA lost during import - aborted. Restart TIA and reconnect.</value></data>
+  <data name="TextListHmi_NoMatchingUnifiedDevice" xml:space="preserve"><value>No matching Unified HMI device '{0}' in the project - skipped.</value></data>
+  <data name="Probe_Time" xml:space="preserve"><value>Time: {0}</value></data>
+  <data name="Probe_Conclusion" xml:space="preserve"><value>=== Conclusion ===</value></data>
+  <data name="Probe_ErrorDetail" xml:space="preserve"><value>ERROR - {0}</value></data>
+  <data name="ToProbe_Title" xml:space="preserve"><value>=== Technology object export probe ===</value></data>
+  <data name="ToProbe_Purpose" xml:space="preserve"><value>Purpose: determine whether the Openness API of this TIA version
+       can export technology objects or their technology DBs.</value></data>
+  <data name="ToProbe_NoPlc" xml:space="preserve"><value>ERROR: No PlcSoftware passed (connect to TIA first).</value></data>
+  <data name="ToProbe_ConclusionNone" xml:space="preserve"><value>No technology DB candidates were found in the program block tree.
+In TIA, technology objects live in their own node
+("Technology objects") that PlcSoftware.BlockGroup does NOT iterate.
+Check the PlcSoftware member dump above: if no TO collection shows up
+there, this DLL version does not expose the TOs through the public API at all.</value></data>
+  <data name="ToProbe_ConclusionFound" xml:space="preserve"><value>See the export results above: 'OK' = this technology DB can be
+exported (as XML/SD, not as .scl); 'ERROR' = the API
+refuses the export for this object type.</value></data>
+  <data name="ToProbe_AssemblyHeader" xml:space="preserve"><value>--- Openness assembly ---</value></data>
+  <data name="ToProbe_AssemblyName" xml:space="preserve"><value>Assembly : {0} v{1}</value></data>
+  <data name="ToProbe_AssemblyPath" xml:space="preserve"><value>Path     : {0}</value></data>
+  <data name="ToProbe_VersionUnknown" xml:space="preserve"><value>(version cannot be determined: {0})</value></data>
+  <data name="ToProbe_MembersHeader" xml:space="preserve"><value>--- PlcSoftware: public properties ---</value></data>
+  <data name="ToProbe_MembersSearch" xml:space="preserve"><value>(looking for: anything with 'Technolog' / 'Object' / '...Group')</value></data>
+  <data name="ToProbe_Candidate" xml:space="preserve"><value>&lt;== CANDIDATE</value></data>
+  <data name="ToProbe_PropertiesUnreadable" xml:space="preserve"><value>(properties not readable: {0})</value></data>
+  <data name="ToProbe_ModifiedHeader" xml:space="preserve"><value>--- ModifiedDate availability (for quick compare) ---</value></data>
+  <data name="ToProbe_NotDateTime" xml:space="preserve"><value>(not a DateTime: {0})</value></data>
+  <data name="ToProbe_SampleFailed" xml:space="preserve"><value>(sampling not possible: {0})</value></data>
+  <data name="ToProbe_NoBlocksToCheck" xml:space="preserve"><value>(no blocks to check)</value></data>
+  <data name="ToProbe_ModifiedOk" xml:space="preserve"><value>&gt;&gt; ModifiedDate is maintained - quick compare can be relied on.</value></data>
+  <data name="ToProbe_ModifiedPartial" xml:space="preserve"><value>&gt;&gt; ModifiedDate partly/not available - quick compare
+   automatically falls back to a full export for the affected blocks.</value></data>
+  <data name="ToProbe_ScanHeader" xml:space="preserve"><value>--- Scan program block tree (PlcSoftware.BlockGroup) ---</value></data>
+  <data name="ToProbe_ScanAborted" xml:space="preserve"><value>(scan aborted: {0})</value></data>
+  <data name="ToProbe_BlocksTotal" xml:space="preserve"><value>Blocks in total: {0}</value></data>
+  <data name="ToProbe_CandidateCount" xml:space="preserve"><value>Technology DB candidates: {0}</value></data>
+  <data name="ToProbe_CandidateLine" xml:space="preserve"><value>[CANDIDATE] {0}  (type {1}, InstanceOf={2})</value></data>
+  <data name="ToProbe_ExportHeader" xml:space="preserve"><value>--- Test export behavior ---</value></data>
+  <data name="ToProbe_NoCandidates" xml:space="preserve"><value>(no candidates to test)</value></data>
+  <data name="ToProbe_CandidateName" xml:space="preserve"><value>Candidate: {0} ({1})</value></data>
+  <data name="ToProbe_ExportXmlOk" xml:space="preserve"><value>Export()-&gt;XML : OK ({0} bytes)</value></data>
+  <data name="ToProbe_ExportXmlFailed" xml:space="preserve"><value>Export()-&gt;XML : ERROR - {0}</value></data>
+  <data name="ToProbe_GenerateSclOk" xml:space="preserve"><value>GenerateSource()-&gt;SCL : OK ({0} bytes)</value></data>
+  <data name="ToProbe_GenerateSclFailed" xml:space="preserve"><value>GenerateSource()-&gt;SCL : ERROR - {0}</value></data>
+  <data name="ToProbe_MoreCandidates" xml:space="preserve"><value>({0} more candidates not tested - the sample is enough)</value></data>
+  <data name="HmiProbe_Title" xml:space="preserve"><value>=== HMI text list probe ===</value></data>
+  <data name="HmiProbe_NoProject" xml:space="preserve"><value>ERROR: No project open.</value></data>
+  <data name="HmiProbe_DeviceScanError" xml:space="preserve"><value>ERROR while scanning the devices: {0}</value></data>
+  <data name="HmiProbe_Found" xml:space="preserve"><value>HMI found: classic={0}  Unified={1}</value></data>
+  <data name="HmiProbe_ClassicHeader" xml:space="preserve"><value>--- CLASSIC (WinCC Comfort/Advanced): {0} ---</value></data>
+  <data name="HmiProbe_TextList" xml:space="preserve"><value>Text list: {0}   [Export: TextList.Export -&gt; XML]</value></data>
+  <data name="HmiProbe_NoTextLists" xml:space="preserve"><value>(no text lists)</value></data>
+  <data name="HmiProbe_SumClassic" xml:space="preserve"><value>Total: {0} text list(s)</value></data>
+  <data name="HmiProbe_TextListsReadError" xml:space="preserve"><value>ERROR while reading the text lists: {0}</value></data>
+  <data name="HmiProbe_Screens" xml:space="preserve"><value>Screens: {0}   [Export: Screen.Export -&gt; XML]</value></data>
+  <data name="HmiProbe_ScreensReadError" xml:space="preserve"><value>ERROR while reading the screens: {0}</value></data>
+  <data name="HmiProbe_UnifiedHeader" xml:space="preserve"><value>--- UNIFIED: {0} ---</value></data>
+  <data name="HmiProbe_UserTextList" xml:space="preserve"><value>Text list (user): {0}</value></data>
+  <data name="HmiProbe_SumUnified" xml:space="preserve"><value>Total: {0} user text list(s), {1} system text list(s)</value></data>
+  <data name="HmiProbe_UnifiedExport" xml:space="preserve"><value>[Export: HmiTextLists.Export(DirectoryInfo, name)]</value></data>
+  <data name="HmiProbe_NoHmi" xml:space="preserve"><value>No HMI device in the project - nothing to export.</value></data>
+  <data name="HmiProbe_ConclusionOk" xml:space="preserve"><value>HMI text lists are reachable through Openness and can be
+exported/imported (classic per list as XML,
+Unified at composition level).</value></data>
+  <data name="Faceplate_NoLibrary" xml:space="preserve"><value>No project library - nothing to export.</value></data>
+  <data name="Faceplate_NothingToExport" xml:space="preserve"><value>HMI faceplates: nothing to export.</value></data>
+  <data name="Faceplate_NoneFound" xml:space="preserve"><value>No faceplates (screen blocks) found in the project library.</value></data>
+  <data name="Faceplate_LogNoVersion" xml:space="preserve"><value>ERROR faceplate {0} -&gt; no version found.</value></data>
+  <data name="Faceplate_LogExported" xml:space="preserve"><value>HMI faceplate: {0} (V{1})</value></data>
+  <data name="Faceplate_LogError" xml:space="preserve"><value>ERROR faceplate {0} -&gt; {1}</value></data>
+  <data name="Faceplate_ImportUnsupported" xml:space="preserve"><value>HMI faceplates: re-import via Openness is not supported (library types) - {0} file(s) skipped. Please take faceplate changes over directly in TIA.</value></data>
+  <data name="Gen_RepeatFragment" xml:space="preserve"><value>RepeatFragment: {0} instance(s) created, new IDs from {1}.</value></data>
+  <data name="Gen_NoScreenInTemplate" xml:space="preserve"><value>WARN: no &lt;Hmi.Screen.Screen&gt; found in the template.</value></data>
+  <data name="Gen_ScreenCreated" xml:space="preserve"><value>Screen created: {0}</value></data>
+  <data name="Gen_ScreenNumberSuffix" xml:space="preserve"><value>(no. {0})</value></data>
+  <data name="Cli_Usage" xml:space="preserve"><value>nsvci - TIA NSVCI headless (TIA Portal V20/V21, JSON on stdout)
+
+  nsvci status   [--project &lt;hint&gt;] [--plc &lt;name&gt;]
+  nsvci compare  [--project &lt;hint&gt;] [--master &lt;dir&gt;] [--scope &lt;list&gt;] [--all]
+  nsvci import   &lt;file&gt;... [--apply] [--force-origin] [--compile plc|blocks|none]
+               [--project &lt;hint&gt;] [--master &lt;dir&gt;]
+  nsvci compile  [--blocks &lt;A,B,...&gt;] [--project &lt;hint&gt;]
+  nsvci export   [--check] [--force-origin] [--scope &lt;list&gt;] [--project &lt;hint&gt;] [--master &lt;dir&gt;]
+  nsvci where-used &lt;name&gt; [--master &lt;dir&gt;]
+  nsvci check
+  nsvci mcp
+  nsvci --version
+
+  import without --apply is a dry run (route, order, guards; nothing written).
+  export refuses (exit 2) when master files hold edits TIA does not have;
+  --check only runs that guard, --force-origin exports anyway.
+  mcp: MCP server on stdin/stdout for AI assistants (JSON-RPC only on stdout, log on stderr).
+  --plc: PLC name when the project holds several PLCs (else the PLC stored for the machine).
+  --scope: software (incl. plctypes),blocks,plctypes,textlists,tags,screens,popups,templates,slideins,faceplates,hmi,all
+  Exit: 0 ok, 1 errors, 2 refused/locked, 3 no TIA/project, 4 usage.</value></data>
+  <data name="Cli_UnknownCommand" xml:space="preserve"><value>Unknown command: {0}</value></data>
+  <data name="Cli_NoMasterFolder" xml:space="preserve"><value>No master folder (specify --master).</value></data>
+  <data name="Cli_ImportNeedsFiles" xml:space="preserve"><value>import: specify files.</value></data>
+  <data name="Cli_CompileModeInvalid" xml:space="preserve"><value>--compile must be plc, blocks or none.</value></data>
+  <data name="Cli_FileNotFound" xml:space="preserve"><value>File not found: {0}</value></data>
+  <data name="Cli_FileNotInMaster" xml:space="preserve"><value>File is not in the master: {0}</value></data>
+  <data name="Cli_NothingToImport" xml:space="preserve"><value>Nothing to import - all files blocked.</value></data>
+  <data name="Cli_ExportAtRisk" xml:space="preserve"><value>{0} file(s) in the master have changes TIA does not know about. Import them first (or discard); otherwise export overwrites them. Override: --force-origin.</value></data>
+  <data name="Cli_WhereUsedNeedsName" xml:space="preserve"><value>where-used: specify exactly one name.</value></data>
+  <data name="Cli_SymbolNotFound" xml:space="preserve"><value>Symbol not found in the master: {0}</value></data>
+  <data name="Cli_ValueMissing" xml:space="preserve"><value>Value missing for {0}</value></data>
+  <data name="Cli_OriginNonPlcSkipped" xml:space="preserve"><value>{0} non-PLC file(s) (HMI/text lists): origin not checked.</value></data>
+  <data name="Cli_OriginNotGitRepo" xml:space="preserve"><value>Master is not a git repo: origin cannot be checked.</value></data>
+  <data name="Cli_OriginCheckSkipped" xml:space="preserve"><value>Origin check skipped (--force-origin).</value></data>
+  <data name="Cli_ProjectWriteLocked" xml:space="preserve"><value>Project is currently locked by another write operation.</value></data>
+  <data name="TextList_ImportFileNotFound" xml:space="preserve"><value>Text list import: file not found: {0}</value></data>
+  <data name="Cli_OriginUnknownFormat" xml:space="preserve"><value>{0}: TIA export in a different format, origin unknown.</value></data>
+  <data name="Scope_Unknown" xml:space="preserve"><value>Unknown scope: {0} (software, blocks, plctypes, textlists, tags, screens, popups, templates, slideins, faceplates, hmi, all)</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Minimize</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Maximize</value></data>
+  <data name="Main_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Main_ConnectTia" xml:space="preserve"><value>Connect to TIA</value></data>
+  <data name="Main_NotConnected" xml:space="preserve"><value>Not connected</value></data>
+  <data name="Main_ToggleTheme" xml:space="preserve"><value>Switch theme (light/dark)</value></data>
+  <data name="Main_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Main_TabCompare" xml:space="preserve"><value>Compare</value></data>
+  <data name="Main_CompareProjectVsMasterTip" xml:space="preserve"><value>Exports the project and compares it with the master. The first time, you choose the master folder. F5 repeats the comparison.</value></data>
+  <data name="Main_CompareProjectVsMaster" xml:space="preserve"><value>Compare project with master</value></data>
+  <data name="Main_ScopeTip" xml:space="preserve"><value>Which object types are exported and compared. Deselected types are skipped (faster) and not shown.</value></data>
+  <data name="Main_ScopeAll" xml:space="preserve"><value>Scope: all</value></data>
+  <data name="Main_ScopeSoftware" xml:space="preserve"><value>Software</value></data>
+  <data name="Main_ScopeSoftwareTip" xml:space="preserve"><value>PLC blocks, tag tables and alarm text lists</value></data>
+  <data name="Main_ScopePlcTypes" xml:space="preserve"><value>PLC data types</value></data>
+  <data name="Main_ScopePlcTypesTip" xml:space="preserve"><value>PLC data types (UDTs), folder PlcDataTypes</value></data>
+  <data name="Main_ScopeTextLists" xml:space="preserve"><value>HMI text lists</value></data>
+  <data name="Main_ScopeTags" xml:space="preserve"><value>HMI tags</value></data>
+  <data name="Main_ScopeTagsTip" xml:space="preserve"><value>Classic WinCC tag tables (with limits)</value></data>
+  <data name="Main_ScopeScreens" xml:space="preserve"><value>Screens</value></data>
+  <data name="Main_ScopePopups" xml:space="preserve"><value>Popups</value></data>
+  <data name="Main_ScopeTemplates" xml:space="preserve"><value>Templates</value></data>
+  <data name="Main_ScopeSlideins" xml:space="preserve"><value>Slide-ins</value></data>
+  <data name="Main_ScopeFaceplates" xml:space="preserve"><value>Faceplates</value></data>
+  <data name="Main_HideIdentical" xml:space="preserve"><value>Hide identical</value></data>
+  <data name="Main_HideIdenticalTip" xml:space="preserve"><value>Hides rows with status 'identical'. Remembered.</value></data>
+  <data name="Main_More" xml:space="preserve"><value>More</value></data>
+  <data name="Main_Refresh" xml:space="preserve"><value>Refresh (F5)</value></data>
+  <data name="Main_RefreshTip" xml:space="preserve"><value>Repeats the current comparison without choosing a folder again</value></data>
+  <data name="Main_FullCompare" xml:space="preserve"><value>Full re-compare</value></data>
+  <data name="Main_FullCompareTip" xml:space="preserve"><value>Re-exports all blocks and bypasses the quick cache. Use this if a difference is not detected.</value></data>
+  <data name="Main_CompareTwoFolders" xml:space="preserve"><value>Compare two folders…</value></data>
+  <data name="Main_ExportAll" xml:space="preserve"><value>Export whole project to master</value></data>
+  <data name="Main_HmiExportTextLists" xml:space="preserve"><value>HMI text lists to master</value></data>
+  <data name="Main_HmiExportTextListsTip" xml:space="preserve"><value>Bulk export of all HMI text lists (already part of the comparison)</value></data>
+  <data name="Main_HmiExportScreens" xml:space="preserve"><value>HMI screens to master</value></data>
+  <data name="Main_HmiExportScreensTip" xml:space="preserve"><value>Bulk export of all HMI screens (classic WinCC)</value></data>
+  <data name="Main_HmiImportTextLists" xml:space="preserve"><value>HMI text lists to project</value></data>
+  <data name="Main_HmiImportTextListsTip" xml:space="preserve"><value>Imports all HMI text lists from the master into the project (overwrites those with the same name)</value></data>
+  <data name="Main_WriteVersionDb" xml:space="preserve"><value>Write version DB to project</value></data>
+  <data name="Main_WriteVersionDbTip" xml:space="preserve"><value>Writes DB_VersionInfo with the current commit hash into the project and compiles</value></data>
+  <data name="Main_Archive" xml:space="preserve"><value>Archive project (.zap)</value></data>
+  <data name="Main_OpenDiff" xml:space="preserve"><value>Open diff</value></data>
+  <data name="Main_ExplainChangeMenu" xml:space="preserve"><value>Explain change…</value></data>
+  <data name="Main_ColStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="Main_ColChanges" xml:space="preserve"><value>Changes</value></data>
+  <data name="Main_ColFile" xml:space="preserve"><value>File</value></data>
+  <data name="Main_SelectAllTip" xml:space="preserve"><value>Tick/untick all visible. Space ticks the highlighted rows, Enter opens the diff.</value></data>
+  <data name="Main_NothingSelected" xml:space="preserve"><value>Nothing selected</value></data>
+  <data name="Main_TakeToMasterTip" xml:space="preserve"><value>Copies the selected files from the project export into the master</value></data>
+  <data name="Main_Project" xml:space="preserve"><value>Project</value></data>
+  <data name="Main_Master" xml:space="preserve"><value>Master</value></data>
+  <data name="Main_TakeToProjectTip" xml:space="preserve"><value>Imports the selected files from the master into the TIA project and compiles</value></data>
+  <data name="Main_Branch" xml:space="preserve"><value>Branch</value></data>
+  <data name="Main_PendingChanges" xml:space="preserve"><value>Pending changes</value></data>
+  <data name="Main_PendingChangesTip" xml:space="preserve"><value>Shows all files captured by the next commit, with a diff per file</value></data>
+  <data name="Main_BackupNow" xml:space="preserve"><value>Back up now</value></data>
+  <data name="Main_Admin" xml:space="preserve"><value>Manage</value></data>
+  <data name="Main_GitPickRepo" xml:space="preserve"><value>Choose master folder…</value></data>
+  <data name="Main_GitInit" xml:space="preserve"><value>Initialize repo</value></data>
+  <data name="Main_GitReloadHistory" xml:space="preserve"><value>Reload history</value></data>
+  <data name="Main_BackupSetup" xml:space="preserve"><value>Set up backup…</value></data>
+  <data name="Main_BranchNew" xml:space="preserve"><value>New branch…</value></data>
+  <data name="Main_BranchMerge" xml:space="preserve"><value>Merge main here</value></data>
+  <data name="Main_BranchMergeTip" xml:space="preserve"><value>Brings shared fixes from main into the current plant branch</value></data>
+  <data name="Main_AssignBranch" xml:space="preserve"><value>Assign project to this branch…</value></data>
+  <data name="Main_AssignBranchTip" xml:space="preserve"><value>Assigns the open TIA project to the active branch</value></data>
+  <data name="Main_BranchArchivePath" xml:space="preserve"><value>Archive path for this branch…</value></data>
+  <data name="Main_BranchArchivePathTip" xml:space="preserve"><value>Sets the .zap archive folder for the active branch</value></data>
+  <data name="Main_History" xml:space="preserve"><value>History</value></data>
+  <data name="Main_ColDate" xml:space="preserve"><value>Date</value></data>
+  <data name="Main_ColAuthor" xml:space="preserve"><value>Author</value></data>
+  <data name="Main_ColMessage" xml:space="preserve"><value>Message</value></data>
+  <data name="Main_Set_MasterFolder" xml:space="preserve"><value>Master folder</value></data>
+  <data name="Main_Set_MasterPathHint" xml:space="preserve"><value>Fixed master path (fallback – masters remembered per project take precedence; empty = ask):</value></data>
+  <data name="Main_Browse" xml:space="preserve"><value>Browse</value></data>
+  <data name="Main_Set_AssignMaster" xml:space="preserve"><value>Assign master to current project…</value></data>
+  <data name="Main_Set_AssignMasterTip" xml:space="preserve"><value>Assigns a dedicated master folder to the currently connected TIA project (for independent plants)</value></data>
+  <data name="Main_Set_ArchivePathHint" xml:space="preserve"><value>Fixed archive path for .zap (empty = ask every time):</value></data>
+  <data name="Main_Set_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Main_Set_Theme" xml:space="preserve"><value>Theme:</value></data>
+  <data name="Main_Set_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Main_Set_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Main_Set_Connection" xml:space="preserve"><value>Connection</value></data>
+  <data name="Main_Set_AutoConnect" xml:space="preserve"><value>Connect to TIA Portal automatically on startup</value></data>
+  <data name="Main_Set_AutoConnectHint" xml:space="preserve"><value>Connects to a running TIA Portal at startup. If none is open, nothing happens (no error dialog) – then connect manually.</value></data>
+  <data name="Main_Set_SelectionDialog" xml:space="preserve"><value>Show a selection window when several TIA instances are running</value></data>
+  <data name="Main_Set_SelectionDialogHint" xml:space="preserve"><value>If only one instance is running, it connects without asking. With several, the first one is used unless this option is on.</value></data>
+  <data name="Main_Set_AutoCompare" xml:space="preserve"><value>Automatically compare project with master after loading</value></data>
+  <data name="Main_Set_AutoCompareHint" xml:space="preserve"><value>Uses the project's master or the fixed master path. If none is known, you are asked once.</value></data>
+  <data name="Main_Set_Export" xml:space="preserve"><value>Export</value></data>
+  <data name="Main_Set_UseSd" xml:space="preserve"><value>Export FBD/LAD blocks in SD format (.s7dcl/.s7res) instead of XML</value></data>
+  <data name="Main_Set_UseSdHint" xml:space="preserve"><value>SD is diffable but requires TIA V20 Update 4+. Without SD, FBD/LAD blocks are exported as XML.</value></data>
+  <data name="Main_Set_AutoCommit" xml:space="preserve"><value>Commit automatically after applying to the master</value></data>
+  <data name="Main_Set_AutoCommitHint" xml:space="preserve"><value>Off: the commit message is only prepared (in the Git tab); you click Commit yourself. On: commits immediately with the generated message.</value></data>
+  <data name="Main_Set_WriteVersionDb" xml:space="preserve"><value>Write version DB automatically after commit</value></data>
+  <data name="Main_Set_WriteVersionDbHint" xml:space="preserve"><value>On: after every successful commit, DB_VersionInfo (hash, branch) is written to the connected TIA project and compiled. The project still has to be downloaded to the CPU afterwards. Without a connected project nothing happens.</value></data>
+  <data name="Main_Set_AutoRefresh" xml:space="preserve"><value>Refresh automatically after saving in TIA Portal</value></data>
+  <data name="Main_Set_AutoRefreshHint" xml:space="preserve"><value>Watches the project folder and re-syncs after saving (re-exports the project). Only applies while a project ↔ master comparison is active.</value></data>
+  <data name="Main_Set_TakeoverCompile" xml:space="preserve"><value>Apply / compilation</value></data>
+  <data name="Main_Set_ReadErrors" xml:space="preserve"><value>Read compile errors</value></data>
+  <data name="Main_Set_ReadWarnings" xml:space="preserve"><value>Read compile warnings</value></data>
+  <data name="Main_Set_CompileHint" xml:space="preserve"><value>The project is compiled after applying. The counters (errors/warnings) always appear; reading the message texts via Openness is slow (~0.65 s per message). Warnings are usually the bulk – with this off, applying is much faster.</value></data>
+  <data name="Main_Set_IgnorePatterns" xml:space="preserve"><value>Ignore patterns (separated by semicolons):</value></data>
+  <data name="Main_Set_Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="Main_Set_ShowUsage" xml:space="preserve"><value>Show usage statistics…</value></data>
+  <data name="Main_Set_ShowUsageTip" xml:space="preserve"><value>Shows which functions were used how often (recorded locally only)</value></data>
+  <data name="Main_Set_ProbeTo" xml:space="preserve"><value>Check technology objects…</value></data>
+  <data name="Main_Set_ProbeToTip" xml:space="preserve"><value>Checks at runtime whether the Openness API of this TIA version can export technology objects or their technology DBs (diagnostics only, changes nothing)</value></data>
+  <data name="Main_Set_ProbeHmi" xml:space="preserve"><value>Check HMI text lists…</value></data>
+  <data name="Main_Set_ProbeHmiTip" xml:space="preserve"><value>Lists the project's HMI devices, whether classic (Comfort/Advanced) or Unified, and their text lists (diagnostics only, changes nothing)</value></data>
+  <data name="Main_Log_ConnectFailedDiag" xml:space="preserve"><value>Connection failed - diagnostics</value></data>
+  <data name="Main_Msg_NoTiaTitle" xml:space="preserve"><value>No TIA Portal found - diagnostics</value></data>
+  <data name="Main_Status_NoTiaPressConnect" xml:space="preserve"><value>No running TIA Portal found - press 'Connect to TIA' once TIA is open.</value></data>
+  <data name="Main_Status_ConnectCancelled" xml:space="preserve"><value>Connection cancelled (no TIA instance chosen).</value></data>
+  <data name="Main_Status_Connected" xml:space="preserve"><value>Connected to TIA Portal (PID {0}).</value></data>
+  <data name="Main_Status_ConnectError" xml:space="preserve"><value>Error connecting: {0}</value></data>
+  <data name="Main_Log_ConnectErrorDetails" xml:space="preserve"><value>Connection error (details)</value></data>
+  <data name="Main_Msg_ConnectErrorTitle" xml:space="preserve"><value>Connection error - details</value></data>
+  <data name="Main_Dlg_PickTiaTitle" xml:space="preserve"><value>Choose TIA instance</value></data>
+  <data name="Main_Dlg_PickTiaLabel" xml:space="preserve"><value>Several TIA instances are running. Which one should be connected?</value></data>
+  <data name="Main_Dlg_NoProjectOpen" xml:space="preserve"><value>(no project open)</value></data>
+  <data name="Main_Connect" xml:space="preserve"><value>Connect</value></data>
+  <data name="Main_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Main_Status_NoProjectOpen" xml:space="preserve"><value>No project open in TIA Portal.</value></data>
+  <data name="Main_Status_NoProjectInTia" xml:space="preserve"><value>No project open in TIA.</value></data>
+  <data name="Main_Status_ProjectLine" xml:space="preserve"><value>Project: {0} | PLC: {1} | Blocks: {2}</value></data>
+  <data name="Main_Reason_AfterLoad" xml:space="preserve"><value>automatically after loading</value></data>
+  <data name="Main_Status_AutoCompareSkipped" xml:space="preserve"><value>  |  Auto-compare skipped: no master folder chosen.</value></data>
+  <data name="Main_Status_LoadError" xml:space="preserve"><value>Error loading: {0}</value></data>
+  <data name="Main_Status_NoTiaConnection" xml:space="preserve"><value>No TIA connection. Please open TIA Portal and try again.</value></data>
+  <data name="Main_Log_ReconnectedStale" xml:space="preserve"><value>Connection was stale - reconnected automatically to project '{0}'.</value></data>
+  <data name="Main_Status_ReconnectFailed" xml:space="preserve"><value>Automatic reconnect failed: {0}</value></data>
+  <data name="Main_Msg_ReconnectRefused" xml:space="preserve"><value>The connection to TIA was stale and could not be restored to the same project. {0} The action was not carried out. Please reconnect.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_LoadFailed" xml:space="preserve"><value>The settings file {0} could not be read ({1}). The tool runs with default settings for this session. The file was NOT overwritten; a copy is at {2}. Fix or delete the file and restart.</value></data>
+  <data name="Settings_Empty" xml:space="preserve"><value>The file is empty or contains no settings</value></data>
+  <data name="Settings_Truncated" xml:space="preserve"><value>The file is incomplete, it ends too early</value></data>
+  <data name="Settings_NoBackup" xml:space="preserve"><value>(no copy: {0})</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Settings could not be saved to {0} ({1}). The previous file is unchanged; the last change is not stored.</value></data>
+  <data name="Main_Reconnect_Ambiguous" xml:space="preserve"><value>Several TIA instances are running and no project was loaded before.</value></data>
+  <data name="Main_Status_LoadFirstConnect" xml:space="preserve"><value>Load blocks / connect first.</value></data>
+  <data name="Main_Status_LoadFirst" xml:space="preserve"><value>Load blocks first.</value></data>
+  <data name="Main_Pick_ArchiveFolder" xml:space="preserve"><value>Choose folder for the project archive</value></data>
+  <data name="Main_Status_Archiving" xml:space="preserve"><value>Creating project archive (.zap) - this may take a moment ...</value></data>
+  <data name="Main_Log_ArchivedManual" xml:space="preserve"><value>Project archived (manual)</value></data>
+  <data name="Main_Log_ArchivePath" xml:space="preserve"><value>Archive: {0}</value></data>
+  <data name="Main_Status_ArchiveCreated" xml:space="preserve"><value>Archive created: {0}</value></data>
+  <data name="Main_Status_ArchiveError" xml:space="preserve"><value>Error archiving: {0}</value></data>
+  <data name="Main_Log_ArchiveFailed" xml:space="preserve"><value>Archiving failed</value></data>
+  <data name="Main_Pick_MasterFolder" xml:space="preserve"><value>Choose master folder</value></data>
+  <data name="Main_Status_Exporting" xml:space="preserve"><value>Exporting ...</value></data>
+  <data name="Main_Status_CheckingMaster" xml:space="preserve"><value>Checking master for changes not yet imported ...</value></data>
+  <data name="Main_Status_ExportCancelled" xml:space="preserve"><value>Export cancelled: {0} file(s) in the master have changes that TIA does not know.</value></data>
+  <data name="Main_Log_ExportCancelled" xml:space="preserve"><value>Export cancelled (overwrite protection)</value></data>
+  <data name="Main_Status_ExportDone" xml:space="preserve"><value>Export finished. Exported: {0} | Skipped: {1} | Scope respected | Target: {2}</value></data>
+  <data name="Main_Status_ExportError" xml:space="preserve"><value>Error during export: {0}</value></data>
+  <data name="Main_Msg_ExportAtRisk" xml:space="preserve"><value>{0} file(s) in the master have changes that are missing in the TIA project (not imported). The export would overwrite them with the TIA state:</value></data>
+  <data name="Main_Origin_Both" xml:space="preserve"><value>changed on both sides</value></data>
+  <data name="Main_Origin_Master" xml:space="preserve"><value>changed in master only</value></data>
+  <data name="Main_Origin_Uncommitted" xml:space="preserve"><value>not committed</value></data>
+  <data name="Main_Msg_MoreSeeLog" xml:space="preserve"><value>  … and {0} more (log)</value></data>
+  <data name="Main_Msg_ExportRecommendation" xml:space="preserve"><value>Recommendation: No - import the files first (compare → apply Master → Project), then export.</value></data>
+  <data name="Main_Msg_ExportAnyway" xml:space="preserve"><value>Export anyway and overwrite these changes?</value></data>
+  <data name="Main_Msg_ExportOverwriteTitle" xml:space="preserve"><value>Export would overwrite changes</value></data>
+  <data name="Main_Status_SkipWarning" xml:space="preserve"><value>   ⚠ {0} block(s) skipped (inconsistent?) – details in tooltip / log</value></data>
+  <data name="Main_Status_SkipLicense" xml:space="preserve"><value>   ⚠ {0} block(s) skipped – license missing: {1} – details in tooltip / log</value></data>
+  <data name="Main_Tip_SkippedOnExport" xml:space="preserve"><value>Skipped during export:
+
+{0}
+
+Compile the inconsistent blocks in TIA (right-click PLC → Compile → Software), then compare again.</value></data>
+  <data name="Main_Pick_MasterFolderCompare" xml:space="preserve"><value>Choose master folder to compare with</value></data>
+  <data name="Main_Trigger_Manual" xml:space="preserve"><value>manual</value></data>
+  <data name="Main_Trigger_AutoSave" xml:space="preserve"><value>automatically after saving</value></data>
+  <data name="Main_Trigger_Refresh" xml:space="preserve"><value>F5/Refresh</value></data>
+  <data name="Main_Trigger_Full" xml:space="preserve"><value>full (manual)</value></data>
+  <data name="Main_Status_InvalidMaster" xml:space="preserve"><value>No valid master folder for the comparison.</value></data>
+  <data name="Main_Status_ExportingCompare" xml:space="preserve"><value>Exporting project temporarily and comparing ...</value></data>
+  <data name="Main_Log_SoftwareSkippedScope" xml:space="preserve"><value>Software skipped (scope).</value></data>
+  <data name="Main_Log_CompareProjectMaster" xml:space="preserve"><value>Compare project ↔ master ({0})</value></data>
+  <data name="Main_Log_CompareCounts" xml:space="preserve"><value>Changed: {0}  |  only in master: {1}  |  only in project: {2}  |  identical: {3}</value></data>
+  <data name="Main_Status_ReuseHint" xml:space="preserve"><value> ({0} blocks reused unchanged)</value></data>
+  <data name="Main_Status_CompareDone" xml:space="preserve"><value>Comparison finished at {0}{1}</value></data>
+  <data name="Main_Status_CompareError" xml:space="preserve"><value>Error during comparison: {0}</value></data>
+  <data name="Main_Status_AutoRefreshActive" xml:space="preserve"><value>Auto-refresh active: watching project file ({0}).</value></data>
+  <data name="Main_Status_ProjectChanged" xml:space="preserve"><value>Project change detected - refreshing ...</value></data>
+  <data name="Main_Status_NoCompareYet" xml:space="preserve"><value>No comparison yet - run 'Compare project with master' first.</value></data>
+  <data name="Main_Status_RefreshedTwoFolders" xml:space="preserve"><value>Refreshed (two folders). Entries: {0}</value></data>
+  <data name="Main_Log_CompareTwoRefresh" xml:space="preserve"><value>Compare two folders (F5/Refresh)</value></data>
+  <data name="Main_Log_Entries" xml:space="preserve"><value>Entries: {0}</value></data>
+  <data name="Main_Log_Left" xml:space="preserve"><value>Left: {0}</value></data>
+  <data name="Main_Log_Right" xml:space="preserve"><value>Right: {0}</value></data>
+  <data name="Main_Status_RefreshError" xml:space="preserve"><value>Error refreshing: {0}</value></data>
+  <data name="Main_Pick_FirstFolder" xml:space="preserve"><value>Choose first folder (left)</value></data>
+  <data name="Main_Pick_SecondFolder" xml:space="preserve"><value>Choose second folder (right)</value></data>
+  <data name="Main_Status_CompareDoneTwoFolders" xml:space="preserve"><value>Comparison finished: two folders. Entries: {0}</value></data>
+  <data name="Main_Msg_ExplainTitle" xml:space="preserve"><value>Explain change</value></data>
+  <data name="Main_Msg_NoRowSelected" xml:space="preserve"><value>No row selected.</value></data>
+  <data name="Main_Msg_ExplainOnlyModified" xml:space="preserve"><value>Explanation is only available for changed blocks/types (status: {0}).</value></data>
+  <data name="Main_Msg_NoMasterForAnalysis" xml:space="preserve"><value>No master folder available for the analysis - run a project ↔ master comparison first.</value></data>
+  <data name="Main_Msg_AnalysisFailed" xml:space="preserve"><value>Analysis failed:
+{0}</value></data>
+  <data name="Main_Explain_NotInIndex" xml:space="preserve"><value>not in master index (new/outside)</value></data>
+  <data name="Main_Explain_Optimized" xml:space="preserve"><value>, optimized</value></data>
+  <data name="Main_Explain_NotOptimized" xml:space="preserve"><value>, NOT optimized</value></data>
+  <data name="Main_Explain_CoverageBasis" xml:space="preserve"><value>Analysis reads SCL declarations/bodies and UDT/DB XML from the master. Not visible: calls in graphical blocks (FBD/LAD), instance DBs (not exported) and HMI screens (not exportable). '0 known references' therefore does not mean 'safe to delete'.</value></data>
+  <data name="Main_Explain_Unresolved" xml:space="preserve"><value>This object cannot be resolved in the master index (new, renamed or outside the indexed folders) - so there is no dependency data. </value></data>
+  <data name="Main_Sum_InProject" xml:space="preserve"><value>{0} changed in project</value></data>
+  <data name="Main_Sum_InMaster" xml:space="preserve"><value>{0} changed in master</value></data>
+  <data name="Main_Sum_Both" xml:space="preserve"><value>{0} changed on both sides</value></data>
+  <data name="Main_Sum_Other" xml:space="preserve"><value>{0} changed</value></data>
+  <data name="Main_Sum_OnlyProject" xml:space="preserve"><value>{0} only in project</value></data>
+  <data name="Main_Sum_OnlyMaster" xml:space="preserve"><value>{0} only in master</value></data>
+  <data name="Main_Sum_AllIdentical" xml:space="preserve"><value>Project and master are identical ({0} files)</value></data>
+  <data name="Main_Sum_IdenticalCount" xml:space="preserve"><value>{0} identical</value></data>
+  <data name="Main_Sel_One" xml:space="preserve"><value>1 file selected</value></data>
+  <data name="Main_Sel_Many" xml:space="preserve"><value>{0} files selected</value></data>
+  <data name="Main_Status_ScopeChanged" xml:space="preserve"><value>Scope changed, press F5 to apply</value></data>
+  <data name="Main_ScopeNone" xml:space="preserve"><value>Scope: none</value></data>
+  <data name="Main_ScopeSome" xml:space="preserve"><value>Scope: {0} of {1}</value></data>
+  <data name="Main_Status_FileOnNeitherSide" xml:space="preserve"><value>File does not exist on either side (status: {0}).</value></data>
+  <data name="Main_Status_CompareFirst" xml:space="preserve"><value>Run a comparison first.</value></data>
+  <data name="Main_Status_NoFileSelected" xml:space="preserve"><value>No file selected (tick a checkbox).</value></data>
+  <data name="Main_Status_NothingTakeable" xml:space="preserve"><value>No files selected that can be applied or deleted.</value></data>
+  <data name="Main_Msg_TakeToMasterOverwrite" xml:space="preserve"><value>The following files will be overwritten/created in the MASTER with the PROJECT version:</value></data>
+  <data name="Main_Msg_TakeToMasterDelete" xml:space="preserve"><value>The following files no longer exist in the project and will be DELETED in the MASTER:</value></data>
+  <data name="Main_Msg_GitRestorable" xml:space="preserve"><value>(Deleted files remain recoverable via the Git history.)</value></data>
+  <data name="Main_Msg_BackupQuestion" xml:space="preserve"><value>IMPORTANT: Have you saved the current master state as a Git commit / backup?</value></data>
+  <data name="Main_Msg_Proceed" xml:space="preserve"><value>Proceed?</value></data>
+  <data name="Main_Msg_ConfirmToMasterTitle" xml:space="preserve"><value>Confirm apply Project → Master</value></data>
+  <data name="Main_Status_TakeoverCancelled" xml:space="preserve"><value>Apply cancelled.</value></data>
+  <data name="Main_Status_TakenToMaster" xml:space="preserve"><value>Applied to master: {0} file(s)</value></data>
+  <data name="Main_Status_TakenDeletedSuffix" xml:space="preserve"><value>, deleted: {0} file(s).</value></data>
+  <data name="Main_Status_ErrorsSuffix" xml:space="preserve"><value> Errors: {0}</value></data>
+  <data name="Main_Log_TakenOver" xml:space="preserve"><value>applied: {0} ({1})</value></data>
+  <data name="Main_Log_DeletedInProject" xml:space="preserve"><value>deleted: {0} (removed in project)</value></data>
+  <data name="Main_Log_ErrorLine" xml:space="preserve"><value>ERROR: {0}</value></data>
+  <data name="Main_Log_TakeoverToMaster" xml:space="preserve"><value>Apply Project → Master</value></data>
+  <data name="Main_Msg_LastCompareTwoFolders" xml:space="preserve"><value>The last comparison was a comparison of two folders, not project ↔ master.
+
+Applying to the TIA project is blocked here because it would write into the currently open project - which need not have anything to do with the compared folders.
+
+Run 'Compare project with master' first.</value></data>
+  <data name="Main_Msg_ToProjectBlockedTitle" xml:space="preserve"><value>Apply to project blocked</value></data>
+  <data name="Main_Status_FilesNotInMaster" xml:space="preserve"><value>The selected files do not exist in the master - nothing to apply.</value></data>
+  <data name="Main_Msg_ChoiceCancel" xml:space="preserve"><value>CANCEL = do nothing</value></data>
+  <data name="Main_Msg_TitleTakeoverToProject" xml:space="preserve"><value>Apply Master → Project</value></data>
+  <data name="Main_Pick_BackupFolder" xml:space="preserve"><value>Choose folder for project backup</value></data>
+  <data name="Main_Status_NoBackupFolder" xml:space="preserve"><value>No backup folder chosen - cancelled.</value></data>
+  <data name="Main_Status_CreatingArchive" xml:space="preserve"><value>Creating project archive ...</value></data>
+  <data name="Main_Status_BackupCreated" xml:space="preserve"><value>Backup created: {0}</value></data>
+  <data name="Main_Status_BackupErrorTakeover" xml:space="preserve"><value>Error during backup - apply cancelled: {0}</value></data>
+  <data name="Main_Title_TakeoverArrowProject" xml:space="preserve"><value>Apply → Project</value></data>
+  <data name="Main_Status_TakeoverCancelledLocked" xml:space="preserve"><value>Apply cancelled: project is currently locked by another write operation.</value></data>
+  <data name="Main_Log_CompileLine" xml:space="preserve"><value>Compilation: {0}</value></data>
+  <data name="Main_Log_ErrorsNotRead" xml:space="preserve"><value>  (Errors not read out – option "{0}" in the settings)</value></data>
+  <data name="Main_Log_WarningsNotRead" xml:space="preserve"><value>  (Warnings not read out – option "{0}" in the settings)</value></data>
+  <data name="Main_Log_Timing" xml:space="preserve"><value>⏱ Timing</value></data>
+  <data name="Main_Log_TimeImport" xml:space="preserve"><value>  Import:             {0} ms</value></data>
+  <data name="Main_Log_TimeCompileTotal" xml:space="preserve"><value>  Compile total:      {0} ms</value></data>
+  <data name="Main_Log_TimeTranslate" xml:space="preserve"><value>    of which compile: {0}</value></data>
+  <data name="Main_Log_TimeCollect" xml:space="preserve"><value>    of which readout: {0} ({1} messages)</value></data>
+  <data name="Main_Log_TakeoverToProject" xml:space="preserve"><value>Apply Master → Project</value></data>
+  <data name="Main_Status_TakeoverToProjectDone" xml:space="preserve"><value>Apply → Project finished. Imported: {0} | Errors: {1} | Blocked: {2} | Compilation: {3}</value></data>
+  <data name="Main_Msg_ForceHeader" xml:space="preserve"><value>These files were changed in TIA and not yet exported. An import OVERWRITES the TIA change:</value></data>
+  <data name="Main_Msg_ForceYes" xml:space="preserve"><value>YES        = overwrite anyway</value></data>
+  <data name="Main_Msg_ForceNo" xml:space="preserve"><value>NO      = skip these files</value></data>
+  <data name="Main_Msg_AllRefused" xml:space="preserve"><value>Nothing to import - all files are blocked:</value></data>
+  <data name="Main_Compile_ErrorPrefix" xml:space="preserve"><value>COMPILE ERROR: </value></data>
+  <data name="Main_Compile_WarningPrefix" xml:space="preserve"><value>COMPILE WARNING: </value></data>
+  <data name="Main_Compile_MoreMessages" xml:space="preserve"><value>... {0} more messages in the log window.</value></data>
+  <data name="Main_Ver_NoProject" xml:space="preserve"><value>Version DB not written: no TIA project connected.</value></data>
+  <data name="Main_Ver_OtherMaster" xml:space="preserve"><value>Version DB not written: the connected project belongs to a different master ({0}).</value></data>
+  <data name="Main_Status_WritingVersionDb" xml:space="preserve"><value>Writing version DB ...</value></data>
+  <data name="Main_Log_VersionDbAfterCommit" xml:space="preserve"><value>Version DB written (after commit)</value></data>
+  <data name="Main_Ver_WarnCompileErrors" xml:space="preserve"><value>WARNING: Version DB produced compile errors - please check!</value></data>
+  <data name="Main_Ver_NoteDownload" xml:space="preserve"><value>Note: the project still has to be downloaded to the CPU.</value></data>
+  <data name="Main_Log_VersionDbFailedAfterCommit" xml:space="preserve"><value>Version DB failed (after commit)</value></data>
+  <data name="Main_Status_VersionDbFailed" xml:space="preserve"><value>Version DB failed: {0}</value></data>
+  <data name="Main_Ver_CommitOkDbFailed" xml:space="preserve"><value>WARNING: The commit succeeded, but the version DB could not be written: {0}</value></data>
+  <data name="Main_Msg_NoGitRepoVersionDb" xml:space="preserve"><value>No Git repo chosen (Git tab) - without a repo there is no commit hash to write.</value></data>
+  <data name="Main_Msg_VersionDbTitle" xml:space="preserve"><value>Version DB</value></data>
+  <data name="Main_Status_HashFailed" xml:space="preserve"><value>Could not determine hash: {0}</value></data>
+  <data name="Main_Msg_VersionDbConfirm" xml:space="preserve"><value>Write "{0}" into the project?
+
+Commit hash: {1}
+Branch: {2}
+
+An existing {0} will be overwritten; the project is then compiled.</value></data>
+  <data name="Main_Msg_VersionDbWriteTitle" xml:space="preserve"><value>Write version DB</value></data>
+  <data name="Main_Log_VersionDbManual" xml:space="preserve"><value>Version DB written (manual)</value></data>
+  <data name="Main_Log_VersionDbFailed" xml:space="preserve"><value>Version DB failed</value></data>
+  <data name="Main_Action_WholeFile" xml:space="preserve"><value>Whole file Master → Project</value></data>
+  <data name="Main_Action_Hunk" xml:space="preserve"><value>Hunk apply Master → Project</value></data>
+  <data name="Main_Msg_ActionBlocked" xml:space="preserve"><value>{0} blocked</value></data>
+  <data name="Main_Status_TakeoverBlocked" xml:space="preserve"><value>Apply blocked: {0}</value></data>
+  <data name="Main_Msg_MergeRiskWhole" xml:space="preserve"><value>The existing block is overwritten completely - the subsequent compile shows any errors.</value></data>
+  <data name="Main_Msg_MergeRiskHunks" xml:space="preserve"><value>Merging line by line can damage a block - the subsequent compile shows any errors.</value></data>
+  <data name="Main_Status_BackupErrorAborted" xml:space="preserve"><value>Error during backup - cancelled: {0}</value></data>
+  <data name="Main_Msg_MergeResult" xml:space="preserve"><value>Imported: {0} | Errors: {1}
+
+Compilation: {2}</value></data>
+  <data name="Main_Msg_ResultTitle" xml:space="preserve"><value>Result {0}</value></data>
+  <data name="Main_Status_ActionDone" xml:space="preserve"><value>{0} finished. Compile: {1}</value></data>
+  <data name="Main_Status_TakeoverError" xml:space="preserve"><value>Error during apply: {0}</value></data>
+  <data name="Main_Pick_GitRepo" xml:space="preserve"><value>Choose master folder (Git repo)</value></data>
+  <data name="Main_Git_Folder" xml:space="preserve"><value>Folder: {0}</value></data>
+  <data name="Main_Git_IsRepo" xml:space="preserve"><value>Already a Git repository.</value></data>
+  <data name="Main_Git_NotRepo" xml:space="preserve"><value>Not a Git repository yet - please initialize.</value></data>
+  <data name="Main_Git_BranchInfoError" xml:space="preserve"><value>Branch info could not be loaded: {0}</value></data>
+  <data name="Main_Git_HistoryFailed" xml:space="preserve"><value>Could not read the history: {0}</value></data>
+  <data name="Main_MergeIntoMain" xml:space="preserve"><value>Merge branch into main</value></data>
+  <data name="Main_MergeIntoMainTip" xml:space="preserve"><value>Brings the changes of a plant into the shared base (main)</value></data>
+  <data name="Main_Msg_ProjectNoBranch" xml:space="preserve"><value>The open project "{0}" is not yet assigned to a branch.
+
+Current branch: {1}
+
+Remember this assignment?</value></data>
+  <data name="Main_Msg_AssignTitle" xml:space="preserve"><value>Assign project ↔ branch</value></data>
+  <data name="Main_Warn_BranchMismatch" xml:space="preserve"><value>Project "{0}" belongs to branch "{1}", but "{2}" is active</value></data>
+  <data name="Main_Msg_NoProjectAssign" xml:space="preserve"><value>No TIA project connected - connect first, then assign.</value></data>
+  <data name="Main_Msg_ChangeAssignTitle" xml:space="preserve"><value>Change assignment</value></data>
+  <data name="Main_Git_BranchUnknown" xml:space="preserve"><value>Could not determine branch: {0}</value></data>
+  <data name="Main_NoneF" xml:space="preserve"><value>(none)</value></data>
+  <data name="Main_NoneM" xml:space="preserve"><value>(none)</value></data>
+  <data name="Main_Msg_AssignConfirm" xml:space="preserve"><value>Assign project "{0}" to branch "{1}"?
+
+Previous assignment: {2}</value></data>
+  <data name="Main_Log_AssignChanged" xml:space="preserve"><value>Project-branch assignment changed</value></data>
+  <data name="Main_Status_AssignSaved" xml:space="preserve"><value>Assignment saved: {0} ↔ {1}</value></data>
+  <data name="Main_Git_NoBranchFound" xml:space="preserve"><value>No branch could be determined - choose a Git repo first.</value></data>
+  <data name="Main_Pick_BranchArchive" xml:space="preserve"><value>Choose archive folder (.zap) for branch "{0}"</value></data>
+  <data name="Main_Log_BranchArchiveSet" xml:space="preserve"><value>Branch archive path set</value></data>
+  <data name="Main_Status_BranchArchiveSaved" xml:space="preserve"><value>Archive path for branch "{0}" saved: {1}</value></data>
+  <data name="Main_Git_NoChanges" xml:space="preserve"><value>No changes (working directory clean).</value></data>
+  <data name="Main_Git_EnterCommitMessage" xml:space="preserve"><value>Please enter a commit message.</value></data>
+  <data name="Main_Git_NoRepoSelected" xml:space="preserve"><value>No Git repository selected.</value></data>
+  <data name="Main_Msg_UncommittedMaster" xml:space="preserve"><value>There are uncommitted changes in the master.
+
+Please commit (or discard) them before switching branches - otherwise they are lost or the switch fails.</value></data>
+  <data name="Main_Msg_SwitchImpossible" xml:space="preserve"><value>Switch not possible</value></data>
+  <data name="Main_Git_BranchSwitch" xml:space="preserve"><value>Switching to branch "{0}":</value></data>
+  <data name="Main_Log_BranchSwitched" xml:space="preserve"><value>Switched branch to {0}</value></data>
+  <data name="Main_Log_BranchSwitchFailed" xml:space="preserve"><value>Branch switch to {0} failed</value></data>
+  <data name="Main_Prompt_NewBranchName" xml:space="preserve"><value>Name of the new branch (e.g. plant-c):</value></data>
+  <data name="Main_Prompt_NewBranchTitle" xml:space="preserve"><value>New branch</value></data>
+  <data name="Main_Msg_UncommittedNewBranch" xml:space="preserve"><value>There are uncommitted changes. Please commit first, then create the new branch.</value></data>
+  <data name="Main_Msg_NotPossible" xml:space="preserve"><value>Not possible</value></data>
+  <data name="Main_Git_NewBranch" xml:space="preserve"><value>New branch "{0}":</value></data>
+  <data name="Main_Log_NewBranch" xml:space="preserve"><value>New branch {0}</value></data>
+  <data name="Main_Msg_NoOtherBranches" xml:space="preserve"><value>There are no other branches to merge.</value></data>
+  <data name="Main_Msg_Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Main_Prompt_WhichBranch" xml:space="preserve"><value>Merge which branch into "{0}"?
+
+(Brings the changes of this plant into the shared base.)</value></data>
+  <data name="Main_Prompt_MergeTitle" xml:space="preserve"><value>Merge branch into {0}</value></data>
+  <data name="Main_Msg_ConflictPreviewFailed" xml:space="preserve"><value>Conflict preview failed:
+{0}
+
+The merge is not performed, for safety.</value></data>
+  <data name="Main_Msg_CheckError" xml:space="preserve"><value>Error during check</value></data>
+  <data name="Main_Msg_ConflictWarnHeader" xml:space="preserve"><value>WARNING: {0} file(s) were changed on both "{1}" and "{2}":</value></data>
+  <data name="Main_Msg_ConflictWarnBody" xml:space="preserve"><value>This MAY lead to a conflict during the merge that Git cannot resolve automatically. Git then marks such files in the master folder; they would have to be cleaned up by hand (the tool currently has no view for this).</value></data>
+  <data name="Main_Msg_MergeAnyway" xml:space="preserve"><value>Merge anyway?</value></data>
+  <data name="Main_Msg_ConflictsTitle" xml:space="preserve"><value>Possible merge conflicts detected</value></data>
+  <data name="Main_Msg_MergeConfirm" xml:space="preserve"><value>Merge "{0}" into the current branch "{1}"?
+
+No overlapping changes found - should run through without conflict.</value></data>
+  <data name="Main_Msg_MergeConfirmTitle" xml:space="preserve"><value>Merge {0} -&gt; {1}</value></data>
+  <data name="Main_Git_MergeResult" xml:space="preserve"><value>Merge of {0} into "{1}":</value></data>
+  <data name="Main_Log_ConflictCandidates" xml:space="preserve"><value>Conflict candidates beforehand: {0}</value></data>
+  <data name="Main_Usage_Title" xml:space="preserve"><value>Usage statistics</value></data>
+  <data name="Main_Status_ConnectFirst" xml:space="preserve"><value>Connect to TIA first.</value></data>
+  <data name="Main_Probe_Aborted" xml:space="preserve"><value>Probe aborted (unexpected error):</value></data>
+  <data name="Main_Probe_ToTitle" xml:space="preserve"><value>Technology object export probe</value></data>
+  <data name="Main_Probe_ToLog" xml:space="preserve"><value>Technology object probe</value></data>
+  <data name="Main_Probe_HmiTitle" xml:space="preserve"><value>HMI text list probe</value></data>
+  <data name="Main_Probe_ReportSaved" xml:space="preserve"><value>Report saved: {0}</value></data>
+  <data name="Main_Probe_OpenReport" xml:space="preserve"><value>Open report</value></data>
+  <data name="Main_Pick_MasterHmiTextLists" xml:space="preserve"><value>Choose master folder for HMI text lists</value></data>
+  <data name="Main_Pick_MasterHmiScreens" xml:space="preserve"><value>Choose master folder for HMI screens</value></data>
+  <data name="Main_Pick_MasterWithHmiTextLists" xml:space="preserve"><value>Choose master folder containing HMI text lists</value></data>
+  <data name="Main_Status_TargetSuffix" xml:space="preserve"><value> | Target: {0}</value></data>
+  <data name="Main_Status_HmiExportError" xml:space="preserve"><value>Error exporting HMI: {0}</value></data>
+  <data name="Main_Status_HmiScreenExportError" xml:space="preserve"><value>Error exporting HMI screens: {0}</value></data>
+  <data name="Main_Status_HmiImportError" xml:space="preserve"><value>Error importing HMI: {0}</value></data>
+  <data name="Main_Msg_HmiImportConfirm" xml:space="preserve"><value>Import HMI text lists from the master into the running project?
+
+Existing text lists with the same name will be overwritten.</value></data>
+  <data name="Main_Title_HmiTextListsToProject" xml:space="preserve"><value>HMI text lists → Project</value></data>
+  <data name="Main_Msg_HmiImportResultTitle" xml:space="preserve"><value>Result of HMI text list import</value></data>
+  <data name="Main_Commit_Changed" xml:space="preserve"><value>{0} changed</value></data>
+  <data name="Main_Commit_New" xml:space="preserve"><value>{0} new</value></data>
+  <data name="Main_Commit_NoChanges" xml:space="preserve"><value>no changes</value></data>
+  <data name="Main_Commit_Prefix" xml:space="preserve"><value>Apply: {0}</value></data>
+  <data name="Main_Commit_ChangedList" xml:space="preserve"><value>Changed: {0}</value></data>
+  <data name="Main_Commit_NewList" xml:space="preserve"><value>New: {0}</value></data>
+  <data name="Main_Log_AutoCommit" xml:space="preserve"><value>Auto-commit after applying</value></data>
+  <data name="Main_Status_AutoCommitCreated" xml:space="preserve"><value>  |  Auto-commit created.</value></data>
+  <data name="Main_Status_AutoCommitFailed" xml:space="preserve"><value>  |  Auto-commit failed – see log.</value></data>
+  <data name="Main_Status_CommitPrepared" xml:space="preserve"><value>  |  Commit message prepared (Git tab).</value></data>
+  <data name="Main_Pick_BackupTarget" xml:space="preserve"><value>Choose backup target on server drive</value></data>
+  <data name="Main_Git_BackupSetUp" xml:space="preserve"><value>Backup set up at:</value></data>
+  <data name="Main_Git_BackupSetupError" xml:space="preserve"><value>Error setting up the backup: {0}</value></data>
+  <data name="Main_Git_NoBackupTarget" xml:space="preserve"><value>No backup target set up. Please use 'Set up backup' first.</value></data>
+  <data name="Main_Git_BackupDone" xml:space="preserve"><value>Backup performed to:</value></data>
+  <data name="Main_Git_BackupNoMessages" xml:space="preserve"><value>Successful (no messages).</value></data>
+  <data name="Main_Git_BackupError" xml:space="preserve"><value>Error during backup: {0}</value></data>
+  <data name="Main_Git_BackupRunning" xml:space="preserve"><value>Backup running... The window stays usable.</value></data>
+  <data name="Main_Git_BackupSetupRunning" xml:space="preserve"><value>Setting up the backup... The window stays usable.</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="Main_Connected" xml:space="preserve"><value>Connected</value></data>
+  <data name="Main_Log_CompileMessages" xml:space="preserve"><value>Compilation: messages</value></data>
+  <data name="Main_Status_AutoRefreshOn" xml:space="preserve"><value>Auto-refresh after saving: on.</value></data>
+  <data name="Main_Status_AutoRefreshOff" xml:space="preserve"><value>Auto-refresh after saving: off.</value></data>
+  <data name="Main_Status_AutoCommitOn" xml:space="preserve"><value>Auto-commit after applying is on.</value></data>
+  <data name="Main_Status_AutoCommitOff" xml:space="preserve"><value>The commit message is only prepared (no auto-commit).</value></data>
+  <data name="Main_Status_VersionDbOn" xml:space="preserve"><value>The version DB is written after every commit.</value></data>
+  <data name="Main_Status_VersionDbOff" xml:space="preserve"><value>The version DB is not written automatically after the commit.</value></data>
+  <data name="Main_Status_ReadErrorsOn" xml:space="preserve"><value>Compile errors are read out after applying.</value></data>
+  <data name="Main_Status_ReadErrorsOff" xml:space="preserve"><value>Compile errors are not read out (count only).</value></data>
+  <data name="Main_Status_ReadWarningsOn" xml:space="preserve"><value>Compile warnings are read out (slower with many warnings).</value></data>
+  <data name="Main_Status_ReadWarningsOff" xml:space="preserve"><value>Compile warnings are not read out (count only).</value></data>
+  <data name="Main_Status_SdOn" xml:space="preserve"><value>FBD/LAD will be exported as SD (from the next export).</value></data>
+  <data name="Main_Status_SdOff" xml:space="preserve"><value>FBD/LAD will be exported as XML (from the next export).</value></data>
+  <data name="Main_Status_AutoConnectOn" xml:space="preserve"><value>Connects to TIA Portal automatically at the next start.</value></data>
+  <data name="Main_Status_AutoConnectOff" xml:space="preserve"><value>Automatic connect at startup is off.</value></data>
+  <data name="Main_Status_SelectionDialogOn" xml:space="preserve"><value>A selection window is shown when several TIA instances are running.</value></data>
+  <data name="Main_Status_SelectionDialogOff" xml:space="preserve"><value>With several TIA instances, the first one is used.</value></data>
+  <data name="Main_Status_AutoCompareOn" xml:space="preserve"><value>The comparison runs automatically after loading.</value></data>
+  <data name="Main_Status_AutoCompareOff" xml:space="preserve"><value>Automatic comparison after loading is off.</value></data>
+  <data name="Main_Status_ThemeChanged" xml:space="preserve"><value>Theme changed to: {0}</value></data>
+  <data name="Main_Status_IgnoreSaved" xml:space="preserve"><value>Ignore patterns saved (active from the next comparison).</value></data>
+  <data name="Main_Pick_FixedMaster" xml:space="preserve"><value>Choose fixed master folder</value></data>
+  <data name="Main_Status_MasterPathCleared" xml:space="preserve"><value>Master path cleared - you will be asked every time again.</value></data>
+  <data name="Main_Status_MasterPathMissing" xml:space="preserve"><value>Master path saved, but note: the folder does not currently exist.</value></data>
+  <data name="Main_Status_MasterPathSaved" xml:space="preserve"><value>Master path saved: {0}</value></data>
+  <data name="Main_Msg_NoProjectAssignMaster" xml:space="preserve"><value>No TIA project connected - connect first, then assign.</value></data>
+  <data name="Main_Msg_AssignMasterTitle" xml:space="preserve"><value>Assign master</value></data>
+  <data name="Main_Pick_MasterForProject" xml:space="preserve"><value>Choose master folder for "{0}"</value></data>
+  <data name="Main_Msg_AssignMasterConfirm" xml:space="preserve"><value>Assign master for "{0}"?
+
+Before: {1}
+New:    {2}</value></data>
+  <data name="Main_Log_MasterAssignChanged" xml:space="preserve"><value>Project-master assignment changed</value></data>
+  <data name="Main_Status_MasterForProjectSaved" xml:space="preserve"><value>Master for "{0}" saved: {1}</value></data>
+  <data name="Main_Pick_FixedArchive" xml:space="preserve"><value>Choose fixed archive folder (.zap)</value></data>
+  <data name="Main_Status_ArchivePathCleared" xml:space="preserve"><value>Archive path cleared - you will be asked every time again.</value></data>
+  <data name="Main_Status_ArchivePathMissing" xml:space="preserve"><value>Archive path saved, but note: the folder does not currently exist.</value></data>
+  <data name="Main_Status_ArchivePathSaved" xml:space="preserve"><value>Archive path saved: {0}</value></data>
+  <data name="Main_Pick_TitleSuffix" xml:space="preserve"><value> (file name does not matter, only the folder counts)</value></data>
+  <data name="Main_Pick_DefaultFileName" xml:space="preserve"><value>select-here</value></data>
+  <data name="Main_Pick_Filter" xml:space="preserve"><value>Folder selection|*.*</value></data>
+  <data name="Main_Status_StoredMasterMissing" xml:space="preserve"><value>The stored master for "{0}" no longer exists - please choose again.</value></data>
+  <data name="Main_Status_FixedMasterMissing" xml:space="preserve"><value>The stored master path no longer exists: {0} - please choose.</value></data>
+  <data name="Main_Msg_RememberMaster" xml:space="preserve"><value>Remember this master folder for "{0}"?
+
+{1}
+
+It will then be used automatically next time.</value></data>
+  <data name="Main_Msg_RememberMasterTitle" xml:space="preserve"><value>Remember master folder</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Commit_Title" xml:space="preserve"><value>Commit details</value></data>
+  <data name="Commit_RestoreLabel" xml:space="preserve"><value>Go back:</value></data>
+  <data name="Commit_RestoreFile" xml:space="preserve"><value>Restore this file</value></data>
+  <data name="Commit_RestoreFileTip" xml:space="preserve"><value>Resets only the selected file to the state of this commit</value></data>
+  <data name="Commit_RestoreAll" xml:space="preserve"><value>Check out entire state (hard)</value></data>
+  <data name="Commit_RestoreAllTip" xml:space="preserve"><value>Resets the ENTIRE master folder to this commit - discards all newer changes</value></data>
+  <data name="Commit_FileCount" xml:space="preserve"><value>{0} file(s) in this commit</value></data>
+  <data name="Commit_LoadFilesFailed" xml:space="preserve"><value>Could not load the commit files:
+{0}</value></data>
+  <data name="Commit_NoTextDiff" xml:space="preserve"><value>(No text diff available - possibly a binary file.)</value></data>
+  <data name="Commit_RestoreFileConfirm" xml:space="preserve"><value>Reset the file
+
+{0}
+
+to the state of commit {1}?
+
+The current version in the master folder will be overwritten.</value></data>
+  <data name="Commit_RestoreFileTitle" xml:space="preserve"><value>Restore file</value></data>
+  <data name="Commit_LogFileRestored" xml:space="preserve"><value>File restored from {0}</value></data>
+  <data name="Commit_InfoFileRestored" xml:space="preserve"><value>File restored: {0}</value></data>
+  <data name="Commit_RestoreFileError" xml:space="preserve"><value>Error restoring:
+{0}</value></data>
+  <data name="Commit_RestoreAllConfirm" xml:space="preserve"><value>WARNING: The ENTIRE master folder will be reset to the state of commit {0}.
+
+All changes made in the master since then will be lost (git reset --hard).
+
+This affects ONLY the master folder, not your TIA project.
+
+Really continue?</value></data>
+  <data name="Commit_RestoreAllTitle" xml:space="preserve"><value>Check out entire state</value></data>
+  <data name="Commit_ResetFinalConfirm" xml:space="preserve"><value>Final confirmation: irrevocably reset the master folder to {0}?</value></data>
+  <data name="Commit_ResetFinalTitle" xml:space="preserve"><value>Really reset?</value></data>
+  <data name="Commit_LogHardReset" xml:space="preserve"><value>Hard reset of the master to {0}</value></data>
+  <data name="Commit_InfoReset" xml:space="preserve"><value>Master reset to {0}.</value></data>
+  <data name="Commit_ResetDone" xml:space="preserve"><value>Master folder was reset to {0}.
+
+Tip: compare Project ↔ Master to see what now differs from the project.</value></data>
+  <data name="Commit_ResetDoneTitle" xml:space="preserve"><value>Reset done</value></data>
+  <data name="Commit_ResetError" xml:space="preserve"><value>Error resetting:
+{0}</value></data>
+  <data name="Diff_LoadFailed" xml:space="preserve"><value>Could not load the diff:
+{0}</value></data>
+  <data name="Diff_JumpFirst" xml:space="preserve"><value>Jump to first change</value></data>
+  <data name="Diff_JumpFirstTip" xml:space="preserve"><value>Scroll straight to the first change on opening. Applies to all future diffs.</value></data>
+  <data name="Diff_OpenMaster" xml:space="preserve"><value>Open master version</value></data>
+  <data name="Diff_OpenProject" xml:space="preserve"><value>Open project version</value></data>
+  <data name="Diff_MarkedBlocks" xml:space="preserve"><value>Marked blocks</value></data>
+  <data name="Diff_BlocksToMasterTip" xml:space="preserve"><value>Takes the marked blocks from the project into the master</value></data>
+  <data name="Diff_BlocksToProjectTip" xml:space="preserve"><value>Takes the marked blocks from the master into the TIA project</value></data>
+  <data name="Diff_WholeFile" xml:space="preserve"><value>Whole file</value></data>
+  <data name="Diff_WholeToMasterTip" xml:space="preserve"><value>Replaces the master file with the project version</value></data>
+  <data name="Diff_WholeToProjectTip" xml:space="preserve"><value>Imports the master version of the whole file into the TIA project</value></data>
+  <data name="Diff_SideInfo" xml:space="preserve"><value>Line numbers: master on the left, project on the right  ·  red = only in master, green = only in project</value></data>
+  <data name="Diff_OnlyInMaster" xml:space="preserve"><value>Only in master, not present in project</value></data>
+  <data name="Diff_OnlyInProject" xml:space="preserve"><value>Only in project, not present in master</value></data>
+  <data name="Diff_Archive" xml:space="preserve"><value>This file is a project archive (.zap) and cannot be shown as a text diff.
+
+Status: {0}</value></data>
+  <data name="Diff_ExcelReadFailed" xml:space="preserve"><value>Could not read the Excel file:
+{0}
+
+Use the buttons above to open both versions in Excel.</value></data>
+  <data name="Diff_HunkOne" xml:space="preserve"><value>1 block with changes, tick the checkbox in the text</value></data>
+  <data name="Diff_HunkMany" xml:space="preserve"><value>{0} blocks with changes, tick the checkboxes in the text</value></data>
+  <data name="Diff_NoBlocksSelected" xml:space="preserve"><value>No blocks selected.</value></data>
+  <data name="Diff_LogHunkToMaster" xml:space="preserve"><value>Block apply Project → Master: {0}</value></data>
+  <data name="Diff_LogBlocksTaken" xml:space="preserve"><value>{0} block(s) applied.</value></data>
+  <data name="Diff_InfoBlocksToMaster" xml:space="preserve"><value>{0} block(s) applied to the master. Close the window and compare again.</value></data>
+  <data name="Diff_MasterWriteError" xml:space="preserve"><value>Error writing to the master:
+{0}</value></data>
+  <data name="Diff_NoProjectContext" xml:space="preserve"><value>Applying to the project is not available here (no project context).</value></data>
+  <data name="Diff_InfoBlocksToProject" xml:space="preserve"><value>{0} block(s) handed over for applying to the project (see main window).</value></data>
+  <data name="Diff_NoProjectVersion" xml:space="preserve"><value>There is no project version that could be applied to the master.</value></data>
+  <data name="Diff_WholeToMasterConfirm" xml:space="preserve"><value>Take the WHOLE file from the project into the master?
+
+{0}
+
+The master version will be overwritten completely.</value></data>
+  <data name="Diff_WholeToMasterTitle" xml:space="preserve"><value>Whole file → Master</value></data>
+  <data name="Diff_LogWholeToMaster" xml:space="preserve"><value>Whole file Project → Master: {0}</value></data>
+  <data name="Diff_LogWholeOverwritten" xml:space="preserve"><value>Complete file overwritten.</value></data>
+  <data name="Diff_InfoWholeToMaster" xml:space="preserve"><value>Whole file applied to the master. Close the window and compare again.</value></data>
+  <data name="Diff_NoMasterVersion" xml:space="preserve"><value>There is no master version that could be applied to the project.</value></data>
+  <data name="Diff_WholeToProjectConfirm" xml:space="preserve"><value>Take the WHOLE file from the master into the project?
+
+{0}
+
+The complete block will be replaced in the TIA project.
+Backup + compile run as with the block apply.</value></data>
+  <data name="Diff_WholeToProjectTitle" xml:space="preserve"><value>Whole file → Project</value></data>
+  <data name="Diff_InfoWholeToProject" xml:space="preserve"><value>Whole file handed over for applying to the project (see main window).</value></data>
+  <data name="Diff_FileNotFound" xml:space="preserve"><value>File not found:
+{0}</value></data>
+  <data name="Diff_PathEmpty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="Diff_OpenFileError" xml:space="preserve"><value>Could not open the file:
+{0}</value></data>
+  <data name="Explain_WhatChanged" xml:space="preserve"><value>What changed</value></data>
+  <data name="Explain_Coverage" xml:space="preserve"><value>Coverage</value></data>
+  <data name="Explain_NoInterfaceChange" xml:space="preserve"><value>no interface change detected</value></data>
+  <data name="Explain_ChangeBlocks" xml:space="preserve"><value>{0} change block(s) in the diff</value></data>
+  <data name="Explain_Direct" xml:space="preserve"><value>Directly affected ({0})</value></data>
+  <data name="Explain_NobodyDirect" xml:space="preserve"><value>— nothing references this object directly</value></data>
+  <data name="Explain_Indirect" xml:space="preserve"><value>Indirectly affected ({0})</value></data>
+  <data name="Log_Title" xml:space="preserve"><value>Log</value></data>
+  <data name="Log_NewestFirst" xml:space="preserve"><value>Newest entries on top</value></data>
+  <data name="Log_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Log_CopyTip" xml:space="preserve"><value>Whole log to the clipboard</value></data>
+  <data name="Log_OpenInEditor" xml:space="preserve"><value>Open in editor</value></data>
+  <data name="Log_EditorError" xml:space="preserve"><value>Could not open the editor: {0}</value></data>
+  <data name="Pending_Repo" xml:space="preserve"><value>Repo: {0}</value></data>
+  <data name="Pending_Refresh" xml:space="preserve"><value>↻ Refresh</value></data>
+  <data name="Pending_RefreshTip" xml:space="preserve"><value>Reload file list and diff</value></data>
+  <data name="Pending_None" xml:space="preserve"><value>No pending changes.</value></data>
+  <data name="Pending_Count" xml:space="preserve"><value>{0} file(s) for the next commit</value></data>
+  <data name="Pending_Clean" xml:space="preserve"><value>(Nothing to commit - working directory clean.)</value></data>
+  <data name="Pending_LoadFailed" xml:space="preserve"><value>Could not load the pending files:
+{0}</value></data>
+  <data name="Pending_NoTextDiff" xml:space="preserve"><value>(No text diff available - possibly a binary file or no content changes.)</value></data>
+  <data name="Result_Title" xml:space="preserve"><value>Result: apply → project</value></data>
+  <data name="Result_Errors" xml:space="preserve"><value>Errors</value></data>
+  <data name="Result_FooterNote" xml:space="preserve"><value>All messages including warnings are in the log.</value></data>
+  <data name="Result_OpenLog" xml:space="preserve"><value>Open log</value></data>
+  <data name="Usage_ReportTitle" xml:space="preserve"><value>USAGE STATISTICS (recorded locally only)</value></data>
+  <data name="Usage_Since" xml:space="preserve"><value>Recorded since: {0}</value></data>
+  <data name="Usage_UsedHeader" xml:space="preserve"><value>USED (most frequent first):</value></data>
+  <data name="Usage_LastUsed" xml:space="preserve"><value>(last {0})</value></data>
+  <data name="Usage_NeverHeader" xml:space="preserve"><value>NEVER USED (buttons in the main window - candidates for removal):</value></data>
+  <data name="Usage_NeverNone" xml:space="preserve"><value>(none - everything has been used at least once)</value></data>
+  <data name="Usage_File" xml:space="preserve"><value>File: {0}</value></data>
+  <data name="Main_Set_LanguageAuto" xml:space="preserve"><value>Automatic (system)</value></data>
+  <data name="Main_Settings_TiaVersion" xml:space="preserve"><value>TIA Portal version</value></data>
+  <data name="Diff_HunkTake" xml:space="preserve"><value>Apply block {0}</value></data>
+  <data name="Tia_NoApiTitle" xml:space="preserve"><value>TIA Openness API not found</value></data>
+  <data name="Tia_NoApiStatus" xml:space="preserve"><value>TIA Openness API not found - see the message and the log.</value></data>
+  <data name="Tia_ApiLoadFailed" xml:space="preserve"><value>The Siemens Openness library could not be loaded: {0}</value></data>
+  <data name="ImportConfirm_HeadlineOne" xml:space="preserve"><value>Import 1 file from the master into the TIA project?</value></data>
+  <data name="ImportConfirm_HeadlineMany" xml:space="preserve"><value>Import {0} files from the master into the TIA project?</value></data>
+  <data name="ImportConfirm_Body" xml:space="preserve"><value>The master version replaces what is in the project, then the PLC is compiled. Without a project archive this cannot be undone.</value></data>
+  <data name="ImportConfirm_Archive" xml:space="preserve"><value>Create a project archive (.zap) first</value></data>
+  <data name="ImportConfirm_ArchiveTarget" xml:space="preserve"><value>Saved to {0}</value></data>
+  <data name="ImportConfirm_ArchiveAsk" xml:space="preserve"><value>You choose the folder next.</value></data>
+  <data name="ImportConfirm_Import" xml:space="preserve"><value>Import</value></data>
+  <data name="ImportConfirm_ArchiveAndImport" xml:space="preserve"><value>Archive and import</value></data>
+  <data name="Main_Set_ArchiveBeforeImport" xml:space="preserve"><value>Create a project archive before applying to the project</value></data>
+  <data name="Main_Set_ArchiveBeforeImportHint" xml:space="preserve"><value>Pre-ticks the archive option in the confirmation. The archive goes to the branch or fixed archive path; otherwise you choose a folder.</value></data>
+  <data name="Main_Status_ArchiveBeforeImportOn" xml:space="preserve"><value>Archive before applying to the project is on.</value></data>
+  <data name="Main_Status_ArchiveBeforeImportOff" xml:space="preserve"><value>Archive before applying to the project is off.</value></data>
+  <data name="ImportConfirm_MergeWholeHeadline" xml:space="preserve"><value>Replace the whole block in the TIA project?</value></data>
+  <data name="ImportConfirm_MergeHunksHeadlineOne" xml:space="preserve"><value>Merge 1 change into the project block and import it?</value></data>
+  <data name="ImportConfirm_MergeHunksHeadlineMany" xml:space="preserve"><value>Merge {0} changes into the project block and import it?</value></data>
+  <data name="Main_MenuGrpCompare" xml:space="preserve"><value>Compare</value></data>
+  <data name="Main_MenuGrpToMaster" xml:space="preserve"><value>Write to the master</value></data>
+  <data name="Main_MenuGrpToProject" xml:space="preserve"><value>Write to the TIA project</value></data>
+  <data name="Main_LogLink" xml:space="preserve"><value>Log</value></data>
+  <data name="Main_Commit" xml:space="preserve"><value>Commit</value></data>
+  <data name="Main_ColHash" xml:space="preserve"><value>Hash</value></data>
+  <data name="Main_Status_Start" xml:space="preserve"><value>Connect to TIA to compare the project with the master.</value></data>
+  <data name="Main_Ctx_NoMaster" xml:space="preserve"><value>not set</value></data>
+  <data name="Main_ReconnectTip" xml:space="preserve"><value>Reconnect, or pick another TIA project</value></data>
+  <data name="Empty_NotConnectedTitle" xml:space="preserve"><value>Not connected to TIA</value></data>
+  <data name="Empty_ReadyTitle" xml:space="preserve"><value>Ready to compare</value></data>
+  <data name="Empty_ReadyBody" xml:space="preserve"><value>The compare exports the project and lists every file that differs from the master.</value></data>
+  <data name="Empty_IdenticalTitle" xml:space="preserve"><value>Project and master are identical</value></data>
+  <data name="Empty_IdenticalBody" xml:space="preserve"><value>{0} files compared. Identical files are hidden.</value></data>
+  <data name="Empty_ShowIdentical" xml:space="preserve"><value>Show identical files</value></data>
+  <data name="Empty_NoRepoTitle" xml:space="preserve"><value>No Git repository</value></data>
+  <data name="Empty_NoRepoBody" xml:space="preserve"><value>Choose the master folder to see its commit history.</value></data>
+  <data name="Empty_NotRepoTitle" xml:space="preserve"><value>This folder is not a Git repository</value></data>
+  <data name="Empty_NotRepoBody" xml:space="preserve"><value>Initialize a repository in the master folder to start versioning it.</value></data>
+  <data name="Empty_HistoryErrorTitle" xml:space="preserve"><value>The history could not be read</value></data>
+  <data name="Empty_HistoryErrorBody" xml:space="preserve"><value>Git's output above says why.</value></data>
+  <data name="Empty_NoCommitsTitle" xml:space="preserve"><value>No commits yet</value></data>
+  <data name="Empty_NoCommitsBody" xml:space="preserve"><value>Your first commit starts the history.</value></data>
+  <data name="Main_CommitTip" xml:space="preserve"><value>Commit (Ctrl+Enter)</value></data>
+  <data name="Main_TakeToMasterName" xml:space="preserve"><value>Project to master</value></data>
+  <data name="Main_TakeToProjectName" xml:space="preserve"><value>Master to project</value></data>
+  <data name="Main_SelectAllName" xml:space="preserve"><value>Tick all visible files</value></data>
+  <data name="Check_TiaInstalled_Ok" xml:space="preserve"><value>TIA Portal found: {0}.</value></data>
+  <data name="Check_TiaInstalled_Error" xml:space="preserve"><value>No TIA Portal installation found. The tool needs TIA Portal V20 or newer on this PC.</value></data>
+  <data name="Check_OpennessApi_Ok" xml:space="preserve"><value>The TIA Openness interface is installed.</value></data>
+  <data name="Check_OpennessApi_Error" xml:space="preserve"><value>The TIA Openness interface was not found. Add the Openness option to your TIA Portal installation.</value></data>
+  <data name="Check_OpennessGroup_Ok" xml:space="preserve"><value>You may use TIA Openness.</value></data>
+  <data name="Check_OpennessGroup_NotMember" xml:space="preserve"><value>Your Windows account is not in the group "Siemens TIA Openness". Without it TIA refuses the connection.</value></data>
+  <data name="Check_OpennessGroup_MemberNotEffective" xml:space="preserve"><value>You are in the Openness group, but Windows has not applied it yet. Sign out of Windows and sign in again.</value></data>
+  <data name="Check_OpennessGroup_GroupMissing" xml:space="preserve"><value>The group "Siemens TIA Openness" does not exist. It is created when the Openness option is installed with TIA Portal.</value></data>
+  <data name="Check_OpennessGroup_Unknown" xml:space="preserve"><value>Could not determine whether you may use TIA Openness. If connecting to TIA fails, check the group "Siemens TIA Openness".</value></data>
+  <data name="Check_DotNet_Ok" xml:space="preserve"><value>.NET Framework 4.8 is installed.</value></data>
+  <data name="Check_DotNet_Error" xml:space="preserve"><value>.NET Framework 4.8 is missing. Install it from Microsoft or via Windows Update.</value></data>
+  <data name="Check_Git_Ok" xml:space="preserve"><value>Git is installed.</value></data>
+  <data name="Check_Git_Error" xml:space="preserve"><value>Git was not found. Git stores the version history of your master projects and must be installed once.</value></data>
+  <data name="Check_GitIdentity_Ok" xml:space="preserve"><value>Commits are saved as {0} &lt;{1}&gt;.</value></data>
+  <data name="Check_GitIdentity_Warning" xml:space="preserve"><value>Your name for commits can be set once Git is installed.</value></data>
+  <data name="Check_GitIdentity_Error" xml:space="preserve"><value>Git does not know your name and e-mail yet. Both are stored with every commit so that others see who changed what.</value></data>
+  <data name="Check_DataDirWritable_Ok" xml:space="preserve"><value>Settings and logs can be saved.</value></data>
+  <data name="Check_DataDirWritable_Error" xml:space="preserve"><value>The data folder is not writable. Settings and logs cannot be saved.</value></data>
+  <data name="Check_TiaRunning_Ok" xml:space="preserve"><value>TIA Portal is running.</value></data>
+  <data name="Check_TiaRunning_Warning" xml:space="preserve"><value>TIA Portal is not running. That is fine; start it when you want to connect. On the first connect TIA shows an access dialog for Openness. Confirm it in TIA, otherwise the connection fails.</value></data>
+  <data name="Check_MasterRepo_Ok" xml:space="preserve"><value>The master folder is a Git repository.</value></data>
+  <data name="Check_MasterRepo_Warning" xml:space="preserve"><value>No master folder chosen yet, or it is not a Git repository. Choose the folder where your master projects should live.</value></data>
+  <data name="Check_ImportOldSettings_Warning" xml:space="preserve"><value>Settings from an earlier version can be imported (folder with TiaNsvci.exe or TiaMasterTool.exe).</value></data>
+  <data name="Check_ImportOldSettings_Ok" xml:space="preserve"><value>Settings from another installation can be imported at any time (folder with TiaNsvci.exe or TiaMasterTool.exe).</value></data>
+  <data name="Main_Settings_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Main_Set_RunSystemCheck" xml:space="preserve"><value>Run system check</value></data>
+  <data name="Main_Set_RunSystemCheckTip" xml:space="preserve"><value>Checks TIA Portal, Openness, Git and the master folder on this PC.</value></data>
+  <data name="SysCheck_Title" xml:space="preserve"><value>System check</value></data>
+  <data name="SysCheck_IntroFirst" xml:space="preserve"><value>Welcome to TIA NSVCI. This check shows what the tool needs on this PC and helps you fix what is missing.</value></data>
+  <data name="SysCheck_Intro" xml:space="preserve"><value>Shows what the tool needs on this PC.</value></data>
+  <data name="SysCheck_Checking" xml:space="preserve"><value>Checking ...</value></data>
+  <data name="SysCheck_Recheck" xml:space="preserve"><value>Re-check</value></data>
+  <data name="SysCheck_Continue" xml:space="preserve"><value>Continue</value></data>
+  <data name="SysCheck_Fix_AddToOpennessGroup" xml:space="preserve"><value>Add me to the group</value></data>
+  <data name="SysCheck_Fix_OpenGitDownload" xml:space="preserve"><value>Download Git</value></data>
+  <data name="SysCheck_Fix_SetGitIdentity" xml:space="preserve"><value>Enter name</value></data>
+  <data name="SysCheck_Fix_ChooseMasterFolder" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="SysCheck_Fix_ImportOldSettings" xml:space="preserve"><value>Import</value></data>
+  <data name="SysCheck_Identity_Header" xml:space="preserve"><value>Your name for commits</value></data>
+  <data name="SysCheck_Identity_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="SysCheck_Identity_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="SysCheck_Identity_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="SysCheck_Identity_Missing" xml:space="preserve"><value>Enter your name and your e-mail address.</value></data>
+  <data name="SysCheck_Identity_BadEmail" xml:space="preserve"><value>The e-mail address needs an @.</value></data>
+  <data name="SysCheck_Identity_Failed" xml:space="preserve"><value>Git could not save your name: {0}</value></data>
+  <data name="SysCheck_GroupAddFailed" xml:space="preserve"><value>You could not be added to the group "Siemens TIA Openness". Ask your IT to add your Windows account to this group.</value></data>
+  <data name="SysCheck_Pick_OldSettings" xml:space="preserve"><value>Choose the folder of the earlier version (with TiaNsvci.exe or TiaMasterTool.exe)</value></data>
+  <data name="SysCheck_Import_None" xml:space="preserve"><value>No settings to take over were found in this folder.</value></data>
+  <data name="SysCheck_Import_Confirm" xml:space="preserve"><value>Take over the settings from this folder and restart the tool?
+
+{0}
+
+Files to take over: {1}</value></data>
+  <data name="SysCheck_Import_RestartManually" xml:space="preserve"><value>The settings were taken over. Start the tool again to use them.</value></data>
+  <data name="SysCheck_DataDirFailed" xml:space="preserve"><value>The data folder could not be opened: {0}</value></data>
+  <data name="SysCheck_Master_CreateRepo" xml:space="preserve"><value>{0} is not a Git repository yet. Create one here?</value></data>
+  <data name="SysCheck_Master_InitFailed" xml:space="preserve"><value>The Git repository could not be created:
+
+{0}</value></data>
+</root>

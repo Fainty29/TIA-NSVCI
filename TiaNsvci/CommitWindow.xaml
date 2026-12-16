@@ -1,0 +1,78 @@
+﻿<Window x:Class="TiaNsvci.CommitWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:TiaNsvci;assembly=TiaNsvci.Core"
+        Title="{x:Static loc:Strings.Commit_Title}" Height="700" Width="1050"
+        Background="{DynamicResource BgBrush}">
+    <Grid Margin="8" Background="{DynamicResource BgBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Commit header -->
+        <TextBlock Grid.Row="0" x:Name="TxtCommitHeader"
+                   FontWeight="Bold" TextWrapping="Wrap"
+                   Margin="0,0,0,8"
+                   Foreground="{DynamicResource TextBrush}"/>
+
+        <!-- Files list (left) + diff (right) -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320" MinWidth="120"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*" MinWidth="200"/>
+            </Grid.ColumnDefinitions>
+
+            <ListView Grid.Column="0" x:Name="LstFiles"
+                      Margin="0,0,0,0"
+                      Background="{DynamicResource BgPanelBrush}"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      SelectionChanged="LstFiles_SelectionChanged">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="{x:Static loc:Strings.Main_ColStatus}" Width="80"
+                            DisplayMemberBinding="{Binding StatusText}"/>
+                        <GridViewColumn Header="{x:Static loc:Strings.Main_ColFile}" Width="210"
+                            DisplayMemberBinding="{Binding Path}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+            <!-- Draggable divider: lets the user widen the file list.
+                 Look (color, width, hover) comes from the global theme. -->
+            <GridSplitter Grid.Column="1"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          ResizeBehavior="PreviousAndNext"
+                          ResizeDirection="Columns"/>
+
+            <RichTextBox Grid.Column="2" x:Name="RtbDiff" IsReadOnly="True"
+                         FontFamily="Consolas" FontSize="12"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"
+                         Background="{DynamicResource BgPanelBrush}"
+                         Foreground="{DynamicResource TextBrush}"/>
+        </Grid>
+
+        <!-- Restore actions -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,0">
+            <TextBlock Text="{x:Static loc:Strings.Commit_RestoreLabel}" VerticalAlignment="Center"
+                       Margin="0,0,8,0"
+                       Foreground="{DynamicResource TextBrush}"/>
+            <Button x:Name="BtnRestoreFile"
+                    Content="{x:Static loc:Strings.Commit_RestoreFile}"
+                    Width="220" Height="30"
+                    Click="BtnRestoreFile_Click" IsEnabled="False"
+                    ToolTip="{x:Static loc:Strings.Commit_RestoreFileTip}"/>
+            <Button x:Name="BtnRestoreAll"
+                    Content="{x:Static loc:Strings.Commit_RestoreAll}"
+                    Width="240" Height="30" Margin="8,0,0,0"
+                    Click="BtnRestoreAll_Click"
+                    ToolTip="{x:Static loc:Strings.Commit_RestoreAllTip}"/>
+            <TextBlock x:Name="TxtRestoreInfo" VerticalAlignment="Center"
+                       Margin="16,0,0,0" Foreground="#FF999999"/>
+        </StackPanel>
+    </Grid>
+</Window>

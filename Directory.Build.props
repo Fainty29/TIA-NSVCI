@@ -1,0 +1,23 @@
+<Project>
+  <!--
+    TiaApi selects which Openness API the Siemens references point at:
+      V20 (default) - the monolithic Siemens.Engineering.dll from a V20 install.
+      V21           - the split assemblies (Siemens.Engineering.Base/Step7/
+                      WinCC/WinCCUnified/...) from a net48 reference folder.
+    The same source compiles against either (the namespaces are identical);
+    only the referenced assemblies differ. Build the V21 variant with:
+      msbuild ... -p:TiaApi=V21
+
+    The V21 split DLLs are Siemens binaries - they are NOT committed. Copy the
+    contents of  <TIA V21>\PublicAPI\V21\net48  from a V21 machine into
+    refs\v21net48 (git-ignored). Compiling against that metadata needs no V21
+    runtime, so the V21 variant builds on a V20 host.
+  -->
+  <PropertyGroup>
+    <TiaApi Condition="'$(TiaApi)' == ''">V20</TiaApi>
+    <V21RefDir Condition="'$(V21RefDir)' == ''">$(MSBuildThisFileDirectory)refs\v21net48</V21RefDir>
+    <!-- Lets TiaApiResolver.DetectCompiledApi report V21 for a V21 build (the
+         split references carry no "Siemens.Engineering" assembly to read). -->
+    <DefineConstants Condition="'$(TiaApi)' == 'V21'">$(DefineConstants);TIA_V21</DefineConstants>
+  </PropertyGroup>
+</Project>

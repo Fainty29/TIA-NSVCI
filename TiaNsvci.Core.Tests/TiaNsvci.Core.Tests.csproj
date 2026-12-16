@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Offline tests for TiaNsvci.Core (no running TIA needed). The
+       Siemens.Engineering.dll of the local V20 install must exist, because
+       ImportService signatures reference Openness types. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TiaNsvci.Core\TiaNsvci.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\TiaNsvci.Core\Strings.resx" Link="Strings.resx" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\TiaNsvci.Core\Strings.de.resx" Link="Strings.de.resx" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Portable marker: AppPaths.DataDir resolves to the test bin folder, so
+         tests that load settings or gather system facts never touch the real
+         %AppData%\TIA NSVCI. -->
+    <Content Include="portable.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- V20 build (default): the monolithic API. V21 build (-p:TiaApi=V21):
+         the split assemblies from the net48 reference folder (Directory.Build.props). -->
+    <Reference Include="Siemens.Engineering" Condition="'$(TiaApi)' != 'V21'">
+      <HintPath>C:\Program Files\Siemens\Automation\Portal V20\PublicAPI\V20\Siemens.Engineering.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="$(V21RefDir)\Siemens.Engineering*.dll" Exclude="$(V21RefDir)\Siemens.Engineering.AddIn*.dll" Condition="'$(TiaApi)' == 'V21'">
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
