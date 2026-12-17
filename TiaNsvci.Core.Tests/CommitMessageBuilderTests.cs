@@ -4,7 +4,8 @@ using Xunit;
 
 namespace TiaNsvci.Core.Tests
 {
-    // Commit message of a "-> Master" take-over, moved out of MainWindow without changes.
+    // Commit message of a "-> Master" take-over, moved out of MainWindow
+    // (audit F-08) without changes.
     public class CommitMessageBuilderTests : IDisposable
     {
         static CommitMessageBuilderTests()
@@ -31,14 +32,14 @@ namespace TiaNsvci.Core.Tests
         {
             string msg = CommitMessageBuilder.Build(new List<CompareResult>
             {
-                Row(@"PLC_1\ProgramBlocks\Conveyor2.scl", CompareStatus.Modified),
-                Row(@"PLC_1\ProgramBlocks\Axis.xml", CompareStatus.Modified),
-                Row(@"PLC_1\ProgramBlocks\Valve.scl", CompareStatus.OnlyInRight)
+                Row(@"PLC_1\ProgramBlocks\Station2.scl", CompareStatus.Modified),
+                Row(@"PLC_1\ProgramBlocks\Dosing.xml", CompareStatus.Modified),
+                Row(@"PLC_1\ProgramBlocks\SaucePump.scl", CompareStatus.OnlyInRight)
             });
 
             Assert.Equal("Apply: 2 changed, 1 new" + NL + NL
-                + "Changed: Axis, Conveyor2" + NL
-                + "New: Valve", msg);
+                + "Changed: Dosing, Station2" + NL
+                + "New: SaucePump", msg);
         }
 
         [Fact]

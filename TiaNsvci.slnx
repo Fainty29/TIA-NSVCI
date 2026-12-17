@@ -1,6 +1,5 @@
 <Solution>
   <Project Path="TiaNsvci.Cli/TiaNsvci.Cli.csproj" />
-  <Project Path="TiaNsvci.CliLauncher/TiaNsvci.CliLauncher.csproj" />
   <Project Path="TiaNsvci.Core/TiaNsvci.Core.csproj" />
   <Project Path="TiaNsvci.Core.Tests/TiaNsvci.Core.Tests.csproj" />
   <Project Path="TiaNsvci.Launcher/TiaNsvci.Launcher.csproj" />

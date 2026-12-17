@@ -104,13 +104,13 @@ namespace TiaNsvci.Core.Tests
         // The block name in the XML decides what TIA overwrites, so a renamed
         // file must not slip past the check.
         [Theory]
-        [InlineData("DB_Para.xml")]
+        [InlineData("DB_RemPara.xml")]
         [InlineData("Renamed.xml")]
         public void UdtDb_InProject_IsRefused_AndCannotBeForced(string fileName)
         {
-            string f = Put(@"PLC_1\ProgramBlocks\" + fileName, InstanceDbXml("DB_Para", "UDT"));
+            string f = Put(@"PLC_1\ProgramBlocks\" + fileName, InstanceDbXml("DB_RemPara", "UDT"));
             ImportService service = Service(new ImportGuardOptions { ForceOrigin = true });
-            service.BlockExists = name => name == "DB_Para";
+            service.BlockExists = name => name == "DB_RemPara";
             ImportItem item = service.Plan(new[] { f }).Items.Single();
             Assert.True(item.Refused);
             Assert.False(item.CanForce);
@@ -120,7 +120,7 @@ namespace TiaNsvci.Core.Tests
         [Fact]
         public void UdtDb_ProjectLookupFails_IsRefused()
         {
-            string f = Put(@"PLC_1\ProgramBlocks\DB_Para.xml", InstanceDbXml("DB_Para", "UDT"));
+            string f = Put(@"PLC_1\ProgramBlocks\DB_RemPara.xml", InstanceDbXml("DB_RemPara", "UDT"));
             ImportService service = Service();
             service.BlockExists = name => { throw new InvalidOperationException("TIA busy"); };
             ImportItem item = service.Plan(new[] { f }).Items.Single();
@@ -163,14 +163,14 @@ namespace TiaNsvci.Core.Tests
         public void SclFallback_DependentListedFirst_ImportsBoth()
         {
             var done = new List<string>();
-            var failed = BlockImporter.ImportInPasses(new[] { "Main", "CallSystem", "CallRestore" }, f =>
+            var failed = BlockImporter.ImportInPasses(new[] { "Main", "SystemMain", "RetainRestore" }, f =>
             {
-                if (f == "Main" && !done.Contains("CallSystem")) throw new InvalidOperationException("CallSystem unknown");
-                if (f == "CallSystem" && !done.Contains("CallRestore")) throw new InvalidOperationException("CallRestore unknown");
+                if (f == "Main" && !done.Contains("SystemMain")) throw new InvalidOperationException("SystemMain unknown");
+                if (f == "SystemMain" && !done.Contains("RetainRestore")) throw new InvalidOperationException("RetainRestore unknown");
                 done.Add(f);
             });
             Assert.Empty(failed);
-            Assert.Equal(new[] { "CallRestore", "CallSystem", "Main" }, done);
+            Assert.Equal(new[] { "RetainRestore", "SystemMain", "Main" }, done);
         }
 
         [Fact]
@@ -189,9 +189,8 @@ namespace TiaNsvci.Core.Tests
         [Fact]
         public void DenyList_IsRefused_CaseInsensitive()
         {
-            string f = Put(@"PLC_1\ProgramBlocks\_Retain\db_retain.xml", BlockXml("SW.Blocks.GlobalDB", "DB"));
-            var options = new ImportGuardOptions { DenyList = new[] { "DB_Retain" } };
-            ImportItem item = Service(options).Plan(new[] { f }).Items.Single();
+            string f = Put(@"PLC_1\ProgramBlocks\_Remanent\db_remtrace.xml", BlockXml("SW.Blocks.GlobalDB", "DB"));
+            ImportItem item = Service().Plan(new[] { f }).Items.Single();
             Assert.True(item.Refused);
             Assert.False(item.CanForce);
         }
@@ -209,7 +208,7 @@ namespace TiaNsvci.Core.Tests
         public void Order_Tags_Udts_Blocks_Scl_GlobalDbs_Hmi()
         {
             string db = Put(@"PLC_1\ProgramBlocks\DB_Loc.xml", BlockXml("SW.Blocks.GlobalDB", "DB"));
-            string scl = Put(@"PLC_1\ProgramBlocks\Conveyor.scl", "FUNCTION_BLOCK \"Conveyor\"\nEND_FUNCTION_BLOCK\n");
+            string scl = Put(@"PLC_1\ProgramBlocks\Belt.scl", "FUNCTION_BLOCK \"Belt\"\nEND_FUNCTION_BLOCK\n");
             string lad = Put(@"PLC_1\ProgramBlocks\Lad.xml", BlockXml("SW.Blocks.FC", "LAD"));
             string udt = Put(@"PLC_1\PlcDataTypes\UDT_A.xml", "<Document><SW.Types.PlcStruct ID=\"0\"/></Document>");
             string tags = Put(@"PLC_1\PlcTags\STATES.xml", "<Document><SW.Tags.PlcTagTable ID=\"0\"/></Document>");
@@ -219,14 +218,14 @@ namespace TiaNsvci.Core.Tests
             var order = plan.Items.OrderBy(i => i.Step).Select(i => Path.GetFileName(i.File)).ToList();
 
             Assert.True(plan.Items.All(i => !i.Refused));
-            Assert.Equal(new[] { "STATES.xml", "UDT_A.xml", "Lad.xml", "Conveyor.scl", "DB_Loc.xml", "States.xml" }, order);
+            Assert.Equal(new[] { "STATES.xml", "UDT_A.xml", "Lad.xml", "Belt.scl", "DB_Loc.xml", "States.xml" }, order);
             Assert.Equal(ImportKind.HmiTextList, plan.Items.Single(i => i.File == hmi).Kind);
         }
 
         [Fact]
         public void Origin_Project_IsRefused_ButForceable()
         {
-            string f = Put(@"PLC_1\ProgramBlocks\Conveyor.scl", "FUNCTION_BLOCK \"Conveyor\"\nEND_FUNCTION_BLOCK\n");
+            string f = Put(@"PLC_1\ProgramBlocks\Belt.scl", "FUNCTION_BLOCK \"Belt\"\nEND_FUNCTION_BLOCK\n");
             var origins = new Dictionary<string, ChangeOrigin>(StringComparer.OrdinalIgnoreCase) { { f, ChangeOrigin.Project } };
 
             ImportItem refused = Service().Plan(new[] { f }, origins).Items.Single();
@@ -240,7 +239,7 @@ namespace TiaNsvci.Core.Tests
         [Fact]
         public void Origin_Master_IsAccepted()
         {
-            string f = Put(@"PLC_1\ProgramBlocks\Conveyor.scl", "FUNCTION_BLOCK \"Conveyor\"\nEND_FUNCTION_BLOCK\n");
+            string f = Put(@"PLC_1\ProgramBlocks\Belt.scl", "FUNCTION_BLOCK \"Belt\"\nEND_FUNCTION_BLOCK\n");
             var origins = new Dictionary<string, ChangeOrigin>(StringComparer.OrdinalIgnoreCase) { { f, ChangeOrigin.Master } };
             Assert.False(Service().Plan(new[] { f }, origins).Items.Single().Refused);
         }
@@ -248,8 +247,8 @@ namespace TiaNsvci.Core.Tests
         [Fact]
         public void S7resAlone_IsRoutedToItsS7dcl()
         {
-            string dcl = Put(@"PLC_1\ProgramBlocks\Motor.s7dcl", "FUNCTION_BLOCK \"Motor\"\n");
-            string res = Put(@"PLC_1\ProgramBlocks\Motor.s7res", "res");
+            string dcl = Put(@"PLC_1\ProgramBlocks\Freezer.s7dcl", "FUNCTION_BLOCK \"Freezer\"\n");
+            string res = Put(@"PLC_1\ProgramBlocks\Freezer.s7res", "res");
             var plan = Service().Plan(new[] { res });
             Assert.Equal(dcl, plan.Items.Single().File);
         }
@@ -326,7 +325,7 @@ namespace TiaNsvci.Core.Tests
         [Fact]
         public void VersionHistoryLine_Detection()
         {
-            Assert.True(CompareService.IsVersionHistoryLine("//   v0.2  01.01.2026  AB  move"));
+            Assert.True(CompareService.IsVersionHistoryLine("//   v0.22  19.11.2026  AI  move"));
             Assert.False(CompareService.IsVersionHistoryLine("// version note"));
             Assert.False(CompareService.IsVersionHistoryLine("x := 1;"));
         }

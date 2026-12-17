@@ -92,7 +92,7 @@ namespace TiaNsvci
 
         // ---- export -----------------------------------------------------
 
-        // Optional, for long runs: checked between two
+        // Optional, for long runs (audit F-18 Teil 2): checked between two
         // exported objects, never inside one Openness call. A cancel throws
         // OperationCanceledException. Defaults change nothing.
         public CancellationToken Cancellation { get; set; }

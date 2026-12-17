@@ -25,7 +25,8 @@ namespace TiaNsvci
         // re-point the global master path when switching between machines.
         public string MasterRootPath { get; set; }
 
-        // PLC used for this machine when the project holds several. Null = not chosen yet; a project with one PLC never needs it.
+        // PLC used for this machine when the project holds several (audit
+        // F-14). Null = not chosen yet; a project with one PLC never needs it.
         public string PlcName { get; set; }
     }
 

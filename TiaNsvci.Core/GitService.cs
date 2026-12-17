@@ -111,7 +111,7 @@ namespace TiaNsvci
     // Thin wrapper around the installed git.exe command line.
     // The master folder IS the repository root.
     //
-    // Failure handling:
+    // Failure handling (audit F-07):
     //   - Queries whose result drives decisions (branch, pending files,
     //     history, ...) throw GitException instead of returning error text.
     //   - Actions (commit, checkout, merge, reset, push, ...) return git's
@@ -668,7 +668,7 @@ namespace TiaNsvci
         // console). Internal for tests (fileName other than git).
         // git gets core.quotePath=false: with git's default (true) paths with
         // umlauts come back as "B\303\274hne.scl" and never match a master
-        // path - the export guard missed uncommitted edits.
+        // path - the export guard missed uncommitted edits (audit F-16).
         // Output is read as UTF-8 (below), which is what git then writes.
         internal static GitResult RunProcess(string fileName, string arguments,
             string workingDir, TimeSpan timeout)

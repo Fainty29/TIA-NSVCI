@@ -4,8 +4,8 @@ using Xunit;
 
 namespace TiaNsvci.Core.Tests
 {
-    // TiaConnection holds the GUI's one TIA connection.
-    // Attach/Reattach need a running TIA; these
+    // TiaConnection holds the GUI's one TIA connection (audit F-08 Stufe 2,
+    // F-18 Teil 2, Schritt 1). Attach/Reattach need a running TIA; these
     // tests pin the state rules that run without it.
     public class TiaConnectionTests
     {
@@ -106,7 +106,7 @@ namespace TiaNsvci.Core.Tests
             Assert.Null(TiaConnection.PathOf(null));
         }
 
-        // ---- thread guard -------------------------------------
+        // ---- thread guard (Schritt 6) -------------------------------------
 
         [Fact]
         public void WithWorkerOwner_TiaObjects_OnlyOnTheWorkerThread()
@@ -142,7 +142,7 @@ namespace TiaNsvci.Core.Tests
             }
         }
 
-        // ---- Connection loss ------------------------------------
+        // ---- Connection loss (Schritt 10) ------------------------------------
 
         // The Siemens type has no public constructor; an uninitialized
         // instance is enough for a type check.

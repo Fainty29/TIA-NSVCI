@@ -97,7 +97,6 @@ Projects:
 | `TiaNsvci` | `TiaNsvci.exe` | WPF GUI |
 | `TiaNsvci.Core` | library | All logic |
 | `TiaNsvci.Cli` | `nsvci.exe` | Command line, JSON output |
-| `TiaNsvci.Launcher`, `TiaNsvci.CliLauncher` | `TiaNsvci.exe`, `nsvci.exe` in the app folder | Start the V20 or V21 build |
 | `TiaNsvci.Core.Tests` | tests | xUnit, no TIA needed at run time |
 
 ### Release build
@@ -118,7 +117,6 @@ File: `TiaNsvci.settings.json` in `%AppData%\TIA NSVCI\`. In portable mode (a `p
 |---|---|---|---|
 | `Language` | `auto`, `de`, `en` | `auto` (follows Windows) | Restart required |
 | `TiaVersion` | `auto`, `V20`, `V21` | `auto` (running portal, else newest installed) | Restart required |
-| `ImportDenyList` | list of block names | empty | Import always refuses these blocks, for example DBs that may only be changed in TIA |
 
 The file holds more keys (master folder, archive folder, theme and others). The GUI writes them.
 

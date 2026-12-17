@@ -55,7 +55,7 @@ namespace TiaNsvci.Core.Tests
             Assert.Equal(content, File.ReadAllText(JsonPath + ".broken"));
         }
 
-        // The TiaOnWorkerThread pilot setting was removed: a file
+        // Schritt 11 removed the TiaOnWorkerThread pilot setting: a file
         // written before must still load without warning.
         [Fact]
         public void removed_pilot_setting_in_old_file_is_ignored()

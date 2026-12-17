@@ -48,7 +48,7 @@ namespace TiaNsvci
     // comparing their INTERFACES (the part dependents actually rely on), not by
     // counting changed lines.
     //
-    // Assumption baked in: blocks are almost all
+    // Assumption baked in (confirmed for this shop): blocks are almost all
     // optimized, so adding a member is safe (Additive) while removing / renaming
     // / retyping breaks callers (Breaking). The optimized flag is still checked
     // per object; a non-optimized block escalates an add to Breaking because of
@@ -132,7 +132,7 @@ namespace TiaNsvci
 
             if (added.Count > 0)
             {
-                bool optimized = isOptimized ?? true;   // default: optimized
+                bool optimized = isOptimized ?? true;   // shop default: optimized
                 foreach (var k in added) result.Reasons.Add(string.Format(Strings.Severity_MemberAdded, k)
                     + (newByName[k].HmiVisible ? " " + Strings.Severity_HmiVisibleSuffix : ""));
 
@@ -364,7 +364,7 @@ namespace TiaNsvci
         }
 
         // Mirrors MainWindow.IsVersionHistoryLine: a "//  vX.Y ..." header line
-        // written by a post-commit hook. Duplicated here to keep
+        // written by the master repo's post-commit hook. Duplicated here to keep
         // the engine standalone/testable; the two must agree.
         private static bool IsVersionHistoryLine(string line)
         {

@@ -53,14 +53,14 @@ namespace TiaNsvci
     }
 
     // The GUI's one TIA connection: portal, PLC, project file and PLC name in
-    // one owner instead of four MainWindow fields.
+    // one owner instead of four MainWindow fields (audit F-08, Stufe 2).
     // Generation increases with every attach, so later steps can tell
-    // results of an old connection apart.
+    // results of an old connection apart (F-18, Teil 2).
     //
     // Not thread-safe; Openness objects are used on the creating thread only.
     // With an owner (TiaWorker), Portal and Plc may only be read on its
     // thread - anything else throws instead of silently calling Openness
-    // across threads. Readers elsewhere use
+    // across threads (F-18 Teil 2, Schritt 6). Readers elsewhere use
     // Snapshot. The UI-free selection rules stay in TiaSession (shared with
     // the CLI).
     public sealed class TiaConnection
@@ -69,8 +69,8 @@ namespace TiaNsvci
         private TiaPortal _portal;
         private PlcSoftware _plc;
 
-        // Set when TIA disposed the attached portal (TIA closed or crashed).
-        // The event may arrive on another
+        // Set when TIA disposed the attached portal (TIA closed or crashed;
+        // audit F-18 Teil 2, Schritt 10). The event may arrive on another
         // thread (Siemens readme), so it only sets this flag; readable from
         // any thread. Cleared by the next attach.
         private volatile bool _lost;
@@ -105,10 +105,11 @@ namespace TiaNsvci
 
         // Project file of the last successful load. A stale connection may
         // only be re-attached to this exact project, never to whatever TIA
-        // instance happens to be first.
+        // instance happens to be first (audit F-01).
         public string ProjectFile { get; private set; }
 
-        // PLC of the current connection; a reconnect must find the same one.
+        // PLC of the current connection; a reconnect must find the same one
+        // (audit F-14).
         public string PlcName { get; private set; }
 
         public int Generation { get; private set; }
@@ -249,7 +250,7 @@ namespace TiaNsvci
                 }
 
                 // Same PLC as before the connection died - never silently
-                // the first one of a multi-PLC project.
+                // the first one of a multi-PLC project (audit F-14).
                 string plcError;
                 PlcSoftware plc = TiaSession.SelectPlc(
                     TiaSession.FindAllPlcSoftware(project), PlcName, out plcError);

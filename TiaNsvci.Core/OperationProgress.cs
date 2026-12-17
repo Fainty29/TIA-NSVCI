@@ -2,7 +2,7 @@
 
 namespace TiaNsvci
 {
-    // Progress of a long TIA operation:
+    // Progress of a long TIA operation (audit F-18 Teil 2, Schritt 3):
     // "<Phase>: Done of Total". Total is 0 when the count is not known in
     // advance (HMI objects are found while walking the devices). Reported by
     // the Core services only when the caller passes an IProgress; without

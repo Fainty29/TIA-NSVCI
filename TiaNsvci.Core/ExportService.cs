@@ -10,7 +10,7 @@ namespace TiaNsvci
     // the GUI and the nsvci CLI. Logs go to ActionLog like before.
     public static class ExportService
     {
-        // Identity of an incremental-export cache. Reused block
+        // Identity of an incremental-export cache (audit F-13). Reused block
         // files are only valid for the same project file, the same PLC and the
         // same graphical-block format: the cache key has no file extension, so
         // after an SD on/off switch unchanged blocks would otherwise be copied
@@ -26,7 +26,7 @@ namespace TiaNsvci
         // Export PLC software (+ alarm text lists) and the HMI kinds in scope.
         // incrementalFrom/modifiedCache: previous temp export + its
         // ModifiedDate cache for the incremental compare (both may be null).
-        // cancel/progress (optional): a cancel between two
+        // cancel/progress (optional, audit F-18 Teil 2): a cancel between two
         // objects logs what was done so far and throws
         // OperationCanceledException - the export is then incomplete and must
         // not be compared or treated as a full master.

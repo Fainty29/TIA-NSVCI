@@ -20,7 +20,7 @@ namespace TiaNsvci
     }
 
     // The version stamp after a commit and the manual "write version DB"
-    // action, without UI: the decision is testable, the write
+    // action, without UI (audit F-08): the decision is testable, the write
     // is one shared step so both paths cannot drift apart.
     public static class VersionStampService
     {

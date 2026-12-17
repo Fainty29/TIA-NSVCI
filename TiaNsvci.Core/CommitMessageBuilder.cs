@@ -6,15 +6,15 @@ using System.Text;
 namespace TiaNsvci
 {
     // Commit message for a "-> Master" take-over: summary line plus the
-    // changed and new block names. Moved out of MainWindow.
+    // changed and new block names. Moved out of MainWindow (audit F-08).
     public static class CommitMessageBuilder
     {
         // Build a readable commit message from a set of taken-over files,
         // grouped by what happened. Produces e.g.:
         //   "Übernahme: 3 geändert, 1 neu"
         //   ""
-        //   "Geändert: Conveyor2, Motor, AxisArray"
-        //   "Neu: Valve"
+        //   "Geändert: Station2, Dosing, FillingCheckArray"
+        //   "Neu: SaucePump"
         // The block name is the file name without extension, so SCL/XML/SD
         // all read naturally.
         public static string Build(IEnumerable<CompareResult> takenOver)

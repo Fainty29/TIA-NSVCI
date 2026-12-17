@@ -1,6 +1,8 @@
 # TiaNsvci — Code-Standards (C#, .NET Framework 4.8)
 
-Gilt für jeden **neuen oder geänderten** Code.
+**Stand:** 2026-12-03 · vom Nutzer bestätigt 03.12. Grundlage: Aufbau und Stil von `TiaNsvci.Core`, `TiaNsvci.Cli`, `TiaNsvci.Core.Tests` und `HANDOFF.md` (Stand `dcd37b6`).
+
+Gilt für jeden **neuen oder geänderten** Code. Bei Konflikt gilt `HANDOFF.md` vor diesem Dokument.
 
 **Bestand:** Abweichungen in bestehendem Code nur beheben, wenn die Datei ohnehin geändert wird. Keine eigenen Aufräumrunden.
 
@@ -48,7 +50,7 @@ Gilt für jeden **neuen oder geänderten** Code.
 
 ## 5. Kommentare
 
-- **MUSS:** Kommentare erklären das **Warum**, nicht das Was. Vorbild: `OpennessWriteLock`, `ExportGuard`.
+- **MUSS:** Kommentare erklären das **Warum**, nicht das Was. Vorbild: `OpennessWriteLock`, `ExportGuard` (Anlass mit konkretem Vorfall).
 - **SOLL:** Über jeder öffentlichen Klasse ein kurzer Block: wozu, und welche Falle sie verhindert.
 - **SOLL:** Keine auskommentierten Code-Reste. Git hat den Verlauf.
 
@@ -56,13 +58,14 @@ Gilt für jeden **neuen oder geänderten** Code.
 
 - **MUSS:** Logik ohne TIA (Reihenfolge, Routing, Guard-Entscheidung, Formatierung, Ergebnis-Modelle) bekommt xUnit-Tests in `TiaNsvci.Core.Tests`. `dotnet test` im Testordner muss grün sein.
 - **MUSS:** Ein Fehler, der echte Daten gefährdet hat (Überschreiben, Löschen), bekommt einen Test, der ihn nachstellt.
-- **SOLL:** Openness-Teile live gegen ein TIA-Projekt prüfen und im Commit-Text festhalten, was geprüft ist und was nicht.
+- **SOLL:** Openness-Teile live gegen das Projekt prüfen und im HANDOFF unter „Geprüft“ / „Nicht geprüft“ festhalten.
 - Bauen in einen Scratch-Ordner, wenn die laufende App `bin\Debug` sperrt.
 
 ## 7. Git und Doku
 
 - **MUSS:** Commit-Präfix wie im Verlauf: `feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `chore:`. Text auf Englisch.
-- **MUSS:** Sichtbares Verhalten geändert → README nachziehen.
+- **MUSS:** Nach jedem Commit `git push` (Branch `master`, GitHub privat).
+- **MUSS:** Sichtbares Verhalten geändert → `HANDOFF.md` neuer Abschnitt „Neu (Datum)“: was, warum, geprüft, nicht geprüft.
 - **SOLL:** Ein Commit je Thema.
 
 ## 8. Prüfliste für Reviews
@@ -74,4 +77,4 @@ Gilt für jeden **neuen oder geänderten** Code.
 5. CLI: JSON nur auf stdout, Exit-Codes unverändert, Probelauf ohne `--apply`, README (Command line) nachgezogen?
 6. Werden Ausnahmen gemeldet statt geschluckt?
 7. Gibt es Tests für die TIA-freie Logik, und sind sie grün?
-8. README nachgezogen?
+8. HANDOFF nachgezogen?

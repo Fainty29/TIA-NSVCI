@@ -6,7 +6,7 @@ namespace TiaNsvci.Core.Tests
 {
     // The first PLC found in project.Devices used to be taken silently: in a
     // multi-PLC project the "wrong" PLC was exported/imported, PLCs in device
-    // groups were not found at all. Selection is now explicit.
+    // groups were not found at all (audit F-14). Selection is now explicit.
     public class PlcSelectionTests : IDisposable
     {
         static PlcSelectionTests()

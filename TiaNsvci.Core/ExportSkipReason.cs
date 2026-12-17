@@ -8,7 +8,7 @@ namespace TiaNsvci
     // export program blocks because a licence is missing, Openness reports e.g.
     // "...Necessary license 'STEP 7 Professional' is missing." The status line
     // used to summarise every skip vaguely as "(inconsistent?)", which hid this
-    // actionable cause (e.g. no STEP 7 Professional licence). Surface
+    // actionable cause (seen on a V21 VM without STEP 7 Professional). Surface
     // the real licence instead.
     public static class ExportSkipReason
     {

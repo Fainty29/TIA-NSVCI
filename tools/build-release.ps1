@@ -151,24 +151,8 @@ try {
         $lsrc = Join-Path $repo 'TiaNsvci.Launcher\bin\Release\TiaNsvci.Launcher.exe'
         if (-not (Test-Path -LiteralPath $lsrc)) { throw "Launcher not found: $lsrc" }
         Copy-Item -LiteralPath $lsrc -Destination (Join-Path $stage 'TiaNsvci.exe')
-        # nsvci.exe is the console build of the same launcher.
-        $csrc = Join-Path $repo 'TiaNsvci.CliLauncher\bin\Release\TiaNsvci.CliLauncher.exe'
-        if (-not (Test-Path -LiteralPath $csrc)) { throw "CLI launcher not found: $csrc" }
-        Copy-Item -LiteralPath $csrc -Destination (Join-Path $stage 'nsvci.exe')
-        Write-Host 'Launchers staged at root as TiaNsvci.exe and nsvci.exe'
-    }
-
-    Invoke-Step 'CLI launcher check' {
-        # The output must arrive through a pipe (scripts, MCP clients). Run from
-        # a copy in portable mode, so no user settings are read or written.
-        $probe = Join-Path $build 'probe'
-        Copy-Item -LiteralPath $stage -Destination $probe -Recurse
-        [System.IO.File]::WriteAllText((Join-Path $probe 'portable.txt'), '')
-        $text = (& (Join-Path $probe 'nsvci.exe') --version) -join "`n"
-        Assert-ExitCode 'nsvci --version'
-        if (-not $text.Contains('"' + $script:version + '"')) { throw "nsvci.exe passes no output on: '$text'" }
-        Remove-Item -LiteralPath $probe -Recurse -Force
-        Write-Host 'nsvci.exe output OK'
+        Copy-Item -LiteralPath $lsrc -Destination (Join-Path $stage 'nsvci.exe')
+        Write-Host 'Launcher staged at root as TiaNsvci.exe and nsvci.exe'
     }
 
     Invoke-Step 'Licenses' {

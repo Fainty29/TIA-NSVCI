@@ -164,7 +164,7 @@ namespace TiaNsvci
         // device groups; on each device the whole device-item tree (a CPU or
         // a software unit may sit below the top-level item). It used to
         // return only the FIRST PLC found among project.Devices and their
-        // direct items.
+        // direct items (audit F-14).
         public static List<PlcSoftware> FindAllPlcSoftware(Project project)
         {
             var result = new List<PlcSoftware>();

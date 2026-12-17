@@ -73,7 +73,7 @@ namespace TiaNsvci
 
         // Resolve a referenced name to an indexed symbol, or null if the name is
         // not a file-backed object here (a primitive like Bool, a library type
-        // like LIB_Timer with no exported source, or a constant). This null is
+        // like TimerOn_ms with no exported source, or a constant). This null is
         // exactly what keeps the dependency graph free of non-nodes.
         public SymbolInfo Resolve(string name)
         {

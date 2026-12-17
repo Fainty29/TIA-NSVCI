@@ -152,9 +152,10 @@
                         ItemContainerStyle="{DynamicResource SidebarTabItem}"
                         SelectionChanged="MainTabs_SelectionChanged">
 
-                <!-- Tab: compare (home). Layout follows frequency of use:
-                     compare on top, diff via double-click, take-over both ways
-                     right under the list. Rarely used commands sit in "Weitere". -->
+                <!-- Tab: compare (home). Layout follows UsageStats.json:
+                     compare (798) on top, diff via double-click (1726),
+                     take-over both ways (690 / 417) right under the list.
+                     Everything clicked fewer than ~10 times sits in "Weitere". -->
                 <TabItem Tag="Vergleich" AutomationProperties.Name="{x:Static loc:Strings.Main_TabCompare}">
                     <TabItem.Header>
                         <StackPanel Orientation="Horizontal">
@@ -462,7 +463,7 @@
                 </TabItem>
 
                 <!-- Tab: Git. Daily buttons in front; set-up and branch admin
-                     behind "Verwaltung". -->
+                     (each clicked 0-5 times) behind "Verwaltung". -->
                 <TabItem Tag="Git" AutomationProperties.Name="Git">
                     <TabItem.Header>
                         <StackPanel Orientation="Horizontal">

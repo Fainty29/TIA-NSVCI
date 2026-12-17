@@ -65,6 +65,60 @@ namespace TiaNsvci.Core.Tests
             Assert.Equal(new[] { V21Compat, V21, V20 }, r.ToArray());
         }
 
+        // ---- launcher build selection: a pinned version must win -----------
+        // Regression: once V21 is installed the launcher started the V21 build
+        // even for a user who pinned V20, whose V21 assemblies then could not
+        // load from the V20 API ("Could not load Siemens.Engineering.Base").
+
+        [Fact]
+        public void Build_pinned_v20_wins_over_a_running_v21_portal()
+        {
+            Assert.Equal("V20",
+                TiaApiLocator.ChooseBuildVariant("V20", V21Exe, Root, BothInstalled, true));
+        }
+
+        [Fact]
+        public void Build_pinned_v21_wins_over_a_running_v20_portal()
+        {
+            Assert.Equal("V21",
+                TiaApiLocator.ChooseBuildVariant("V21", V20Exe, Root, BothInstalled, true));
+        }
+
+        [Fact]
+        public void Build_auto_follows_the_running_portal()
+        {
+            Assert.Equal("V21",
+                TiaApiLocator.ChooseBuildVariant("auto", V21Exe, Root, BothInstalled, true));
+            Assert.Equal("V20",
+                TiaApiLocator.ChooseBuildVariant("auto", V20Exe, Root, BothInstalled, true));
+        }
+
+        [Fact]
+        public void Build_auto_nothing_running_uses_the_installed_portal()
+        {
+            Assert.Equal("V21",
+                TiaApiLocator.ChooseBuildVariant("auto", null, Root, BothInstalled, true));
+            Assert.Equal("V20",
+                TiaApiLocator.ChooseBuildVariant("auto", null, Root, OnlyV20, true));
+        }
+
+        [Fact]
+        public void Build_auto_nothing_detected_prefers_present_v21_build_else_v20()
+        {
+            System.Func<string, bool> none = d => false;
+            Assert.Equal("V21",
+                TiaApiLocator.ChooseBuildVariant("auto", null, Root, none, true));
+            Assert.Equal("V20",
+                TiaApiLocator.ChooseBuildVariant("auto", null, Root, none, false));
+        }
+
+        [Fact]
+        public void Build_unknown_pin_is_treated_as_auto()
+        {
+            Assert.Equal("V21",
+                TiaApiLocator.ChooseBuildVariant("bogus", V21Exe, Root, OnlyV20, true));
+        }
+
         [Theory]
         [InlineData(@"D:\Siemens\Automation\Portal V21\Bin\Siemens.Automation.Portal.exe", @"D:\Siemens\Automation")]
         [InlineData(@"c:\program files\siemens\automation\PORTAL v20\Bin\x.exe", @"c:\program files\siemens\automation")]
@@ -166,7 +220,7 @@ namespace TiaNsvci.Core.Tests
             Assert.False(TiaApiLocator.IsSplitApiFolder(null, f => true));
         }
 
-        // ---- the build's own API version comes first ----------
+        // ---- audit F-09: the build's own API version comes first ----------
 
         [Fact]
         public void V21_build_uses_v21_api_and_falls_back_to_v20_on_a_v20_portal()

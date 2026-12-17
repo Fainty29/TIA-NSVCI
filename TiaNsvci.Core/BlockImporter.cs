@@ -12,7 +12,7 @@ using Siemens.Engineering.SW.ExternalSources;
 
 namespace TiaNsvci
 {
-    // Imports blocks FROM the master INTO the live TIA project.
+    // Imports blocks FROM the master INTO the live TIA project (Schritt 2).
     // XML files  -> direct block import (overwrites existing).
     // SCL files  -> via external source, then generate blocks.
     // SD pairs   -> documents import (.s7dcl + .s7res, overwrites existing).

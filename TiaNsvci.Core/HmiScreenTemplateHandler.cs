@@ -21,7 +21,7 @@ namespace TiaNsvci
     //            .ScreenTemplates (ScreenTemplateComposition) + .Folders
     //
     // Shared flow (log, counters, staged export, single-file import) lives
-    // in HmiClassicHandler; only the typed composition access is
+    // in HmiClassicHandler (audit F-17); only the typed composition access is
     // here, because the compositions share no base carrying Export/Import.
     //
     // Import caveats match screens: referenced tags/graphic-lists/text-lists

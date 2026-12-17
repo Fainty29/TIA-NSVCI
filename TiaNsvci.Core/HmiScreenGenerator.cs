@@ -30,7 +30,7 @@ namespace TiaNsvci
         public List<string> Log { get; } = new List<string>();
 
         // A find→replace rule applied to element text and attribute values.
-        // 'Find' can be a literal ("DB_Hmi_Old") or a token ("{{BASE}}").
+        // 'Find' can be a literal ("DB_Hmi_Ofc") or a token ("{{BASE}}").
         public struct Rule
         {
             public string Find;

@@ -17,7 +17,7 @@ namespace TiaNsvci
         public IProgress<OperationProgress> Progress { get; private set; }
     }
 
-    // One TIA action at a time: busy state,
+    // One TIA action at a time (audit F-18 Teil 2, Schritt 5): busy state,
     // progress for the status line, cancel, and at most one deferred request
     // (the save watcher) that runs once the current action has ended.
     //
@@ -78,7 +78,7 @@ namespace TiaNsvci
             return true;
         }
 
-        // Asynchronous action (TiaWorker phases). False = busy.
+        // Asynchronous action (TiaWorker phases, from Schritt 6). False = busy.
         // cancellable: offers Cancel; the body checks context.Token at safe
         // points. Exceptions (also OperationCanceledException) pass through.
         public async Task<bool> TryRunAsync(string name, bool cancellable,

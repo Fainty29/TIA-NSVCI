@@ -4,7 +4,7 @@ namespace TiaNsvci.Core.Tests
 {
     // The incremental compare cache was identified by the PLC name only
     // ("PLC_1" nearly everywhere) and survived an SD on/off switch, so
-    // unchanged graphical blocks were copied in the old format.
+    // unchanged graphical blocks were copied in the old format (audit F-13).
     public class IncrementalCacheContextTests
     {
         static IncrementalCacheContextTests()

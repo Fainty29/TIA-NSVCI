@@ -7,7 +7,7 @@ using Xunit;
 
 namespace TiaNsvci.Core.Tests
 {
-    // TiaWorker: serial queue on one STA
+    // TiaWorker (audit F-18 Teil 2, Schritt 4): serial queue on one STA
     // thread, or inline on the creating thread. No TIA needed.
     public class TiaWorkerTests
     {
@@ -200,7 +200,7 @@ namespace TiaNsvci.Core.Tests
             }
         }
 
-        // ---- Watchdog -------------------------------------------
+        // ---- Watchdog (Schritt 10) -------------------------------------------
 
         [Fact]
         public void RunningSince_IsSetOnlyWhileWorkRuns()

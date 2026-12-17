@@ -11,7 +11,7 @@ namespace TiaNsvci
 {
     public class CompileMessage
     {
-        public string Path { get; set; }          // e.g. "PLC_1 > Program blocks > Modules > Motor"
+        public string Path { get; set; }          // e.g. "PLC_1 > Program blocks > 30_Module > SealV2"
         public string State { get; set; }         // Success / Information / Warning / Error
         public string Description { get; set; }
     }

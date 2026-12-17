@@ -7,7 +7,8 @@ using System.Threading.Tasks;
 
 namespace TiaNsvci
 {
-    // Reads many file versions through ONE "git cat-file --batch" process. The change-origin check used to start a git process for
+    // Reads many file versions through ONE "git cat-file --batch" process
+    // (audit F-18). The change-origin check used to start a git process for
     // HEAD and for each of up to 15 older versions of every modified file.
     //
     // Same result as GitService.GetFileContentAtCommit (raw blob, decoded

@@ -8,13 +8,13 @@ namespace TiaNsvci
     // Runs all TIA (Openness) work on ONE thread, one item at a time.
     //
     // Siemens does not document which thread may call Openness; the only
-    // safe assumption is "create and use on the same thread". Attach,
-    // read, export, import and compile were tested with V20 on a dedicated
-    // STA thread. The worker keeps that property and frees the UI
+    // safe assumption is "create and use on the same thread". Prototype P1
+    // (07.12.2026) showed V20 attach, read, export, import and compile on a
+    // dedicated STA thread. The worker keeps that property and frees the UI
     // thread; it does NOT make Openness thread-safe - the serial queue makes
     // sure two calls never overlap.
     //
-    // This is the only mode: the former "inline" fallback
+    // Since Schritt 11 this is the only mode: the former "inline" fallback
     // (TIA work on the UI thread) and its pilot setting are gone.
     //
     // Results always come as a Task: cancelled before start -> Canceled,
@@ -30,8 +30,8 @@ namespace TiaNsvci
         private readonly int _ownerThreadId;
         private int _disposed;
 
-        // UTC ticks when the running work item started, 0 = idle
-        // (for the watchdog). Written on the worker, read anywhere.
+        // UTC ticks when the running work item started, 0 = idle (audit F-18
+        // Teil 2, Schritt 10: watchdog). Written on the worker, read anywhere.
         private long _runningSinceTicks;
 
         public TiaWorker()

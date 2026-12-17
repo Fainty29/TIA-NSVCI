@@ -11,7 +11,8 @@ namespace TiaNsvci
     {
         private static readonly StringBuilder _log = new StringBuilder();
 
-        // Written from the UI thread and, since the TIA thread, from the Core services running there; a section stays in
+        // Written from the UI thread and, since the TIA thread (audit F-18
+        // Teil 2), from the Core services running there; a section stays in
         // one piece.
         private static readonly object _gate = new object();
 

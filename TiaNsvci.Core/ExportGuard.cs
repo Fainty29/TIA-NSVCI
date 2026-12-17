@@ -26,12 +26,14 @@ namespace TiaNsvci
     }
 
     // Round-trip guard: a project -> master export overwrites master edits
-    // that were not imported into TIA yet. Check() exports the project to a temp folder, classifies every difference with the same
+    // that were not imported into TIA yet (happened with DB_Hmi/RecipeManager
+    // three times, Saucepump v0.16, DB_Stat.Station). Check() exports the
+    // project to a temp folder, classifies every difference with the same
     // 3-way origin as the compare (git history vs master vs project) and
     // reports the files where the master side changed.
     public static class ExportGuard
     {
-        // cancel/progress: optional; a cancel here leaves
+        // cancel/progress: optional (audit F-18 Teil 2); a cancel here leaves
         // the master untouched and no temp folder behind.
         public static ExportGuardResult Check(PlcSoftware plc, Project project,
             string masterRoot, AppSettings settings, CompareScope scope,

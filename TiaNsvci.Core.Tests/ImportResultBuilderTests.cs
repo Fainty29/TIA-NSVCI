@@ -41,7 +41,7 @@ namespace TiaNsvci
         public void Build_CompileError_IsErrorHeadlineAndListsErrors()
         {
             var c = new CompileOutcome { State = "Error", ErrorCount = 1, WarningCount = 21 };
-            c.Messages.Add(Err("PLC_1 > Line > 810", "Tag X not defined."));
+            c.Messages.Add(Err("KF > 50_Line > 810", "Tag X not defined."));
             var v = ImportResultBuilder.Build(ImportReportStub.Imported(0, 0), 0, c);
             Assert.Equal(ResultSeverity.Error, v.Severity);
             Assert.Equal(UiCultureScope.Text("en", "ImportResult_HeadlineCompileError"), v.Headline);
@@ -82,7 +82,7 @@ namespace TiaNsvci
         public void Build_ManyErrors_CapsWithOverflowLine()
         {
             var c = new CompileOutcome { State = "Error", ErrorCount = 7, WarningCount = 0 };
-            for (int i = 0; i < 7; i++) c.Messages.Add(Err("PLC_1 > B > " + i, "e" + i));
+            for (int i = 0; i < 7; i++) c.Messages.Add(Err("KF > B > " + i, "e" + i));
             var v = ImportResultBuilder.Build(ImportReportStub.Imported(0, 0), 0, c);
             Assert.Equal(6, v.ErrorLines.Count);           // 5 + overflow line
             Assert.Equal(UiCultureScope.Text("en", "ImportResult_MoreErrors", 2), v.ErrorLines[5]);

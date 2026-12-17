@@ -9,7 +9,7 @@ namespace TiaNsvci
     // NOT a single-instance tool: the nsvci CLI runs next to the GUI, and a
     // second GUI may be open. Their temp folders (compare exports, the GUI's
     // kept export, merge staging) can be in use right now, so folders are
-    // only removed once they are older than FolderMaxAge.
+    // only removed once they are older than FolderMaxAge (audit F-12).
     // TiaNsvci_RootBackup_* is never touched: it is kept on purpose after a
     // failed restore (see BlockImporter).
     public static class TempCleaner

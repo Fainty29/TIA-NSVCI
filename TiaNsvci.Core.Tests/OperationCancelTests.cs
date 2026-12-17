@@ -8,7 +8,8 @@ using Xunit;
 
 namespace TiaNsvci.Core.Tests
 {
-    // Optional cancel/progress of the Core services. Pins the parts that run without TIA: default = old
+    // Optional cancel/progress of the Core services (audit F-18 Teil 2,
+    // Schritt 3). Pins the parts that run without TIA: default = old
     // behaviour, cancel only between two objects, cancel is never swallowed
     // as an HMI error, import reports instead of throwing.
     public class OperationCancelTests : IDisposable
@@ -202,8 +203,8 @@ namespace TiaNsvci.Core.Tests
             }
         }
 
-        // ---- Rollback lines (transaction mode) ----------------
-        // The transaction itself needs TIA; pinned here is what
+        // ---- Rollback lines (Schritt 9, transaction mode) ----------------
+        // The transaction itself needs TIA (prototype P2); pinned here is what
         // the report says about it.
 
         [Fact]

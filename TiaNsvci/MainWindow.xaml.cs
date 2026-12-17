@@ -23,16 +23,17 @@ namespace TiaNsvci
 {
     public partial class MainWindow : Window
     {
-        // All TIA (Openness) work runs on one dedicated STA thread.
+        // All TIA (Openness) work runs on one dedicated STA thread (audit
+        // F-18 Teil 2; pilot from Schritt 6, the only mode since Schritt 11).
         private readonly TiaWorker _tiaWorker;
 
         // Portal, PLC, project file and PLC name of the TIA connection, in
-        // one owner. Portal/Plc only on the worker's
+        // one owner (audit F-08, Stufe 2). Portal/Plc only on the worker's
         // thread; elsewhere read _tia.Snapshot.
         private readonly TiaConnection _tia;
 
         // One TIA action at a time: busy state, progress and cancel in the
-        // status banner. See RunTiaAction.
+        // status banner (audit F-18 Teil 2, Schritt 5). See RunTiaAction.
         private readonly OperationRunner _ops;
 
         private readonly ObservableCollection<BlockInfo> _blocks
@@ -110,7 +111,7 @@ namespace TiaNsvci
         {
             _tiaWorker = new TiaWorker();
             _tia = new TiaConnection(_tiaWorker);
-            // Release the portal and end the TIA thread.
+            // Release the portal and end the TIA thread (Schritt 10).
             this.Closed += (s, e) => ReleaseTia();
 
             InitializeComponent();
@@ -132,7 +133,7 @@ namespace TiaNsvci
             this.Closed += (s, e) => _watchdog.Stop();
 
             // Settings that could not be read or saved are reported, not
-            // swallowed. Subscribed before the first Save below.
+            // swallowed (audit F-06). Subscribed before the first Save below.
             AppSettings.SaveFailed += OnSettingsSaveFailed;
             this.Closed += (s, e) => AppSettings.SaveFailed -= OnSettingsSaveFailed;
             this.Loaded += (s, e) => ReportSettingsProblemsAtStartup();
@@ -266,7 +267,7 @@ namespace TiaNsvci
         }
 
         // ===================================================================
-        // One TIA action at a time
+        // One TIA action at a time (audit F-18 Teil 2, Schritte 5-9)
         // ===================================================================
         // Every entry point of a TIA action (button, timer, diff window) runs
         // through here; while one runs, another is refused with a note in the
@@ -309,7 +310,7 @@ namespace TiaNsvci
             }
         }
 
-        // Connection lost during an action:
+        // Connection lost during an action (audit F-18 Teil 2, Schritt 10):
         // the action ended; what it finished before is in the log. No
         // automatic restart - the next action re-attaches to the same
         // project (EnsureConnectionAsync).
@@ -415,7 +416,7 @@ namespace TiaNsvci
         }
 
         // ===================================================================
-        // Settings load/save problems
+        // Settings load/save problems (audit F-06)
         // ===================================================================
         private bool _settingsSaveErrorShown;
 
@@ -798,7 +799,8 @@ namespace TiaNsvci
         // is usable afterwards. Call at the start of every action that
         // touches the project.
         //
-        // Liveness check, re-attach and block list on the TIA thread; the result is shown here. No Siemens types
+        // Liveness check, re-attach and block list on the TIA thread (audit
+        // F-18 Teil 2, Schritt 7); the result is shown here. No Siemens types
         // in this method (see ConnectToTia).
         private Task<bool> EnsureConnectionAsync()
         {
@@ -960,7 +962,7 @@ namespace TiaNsvci
             RunTiaActionAsync(Strings.Op_Export, BtnExportCore, cancellable: true);
         }
 
-        // Phases: check on the TIA thread
+        // Phases (audit F-18 Teil 2, Schritt 8): check on the TIA thread
         // (temp export + origin) -> question on the UI thread -> export on the
         // TIA thread. Cancel during the check: master unchanged; during the
         // export: between two files, master partly updated.
@@ -2285,7 +2287,7 @@ namespace TiaNsvci
         }
 
         // -------------------------------------------------------------------
-        // Take selected files from PROJECT into MASTER
+        // Take selected files from PROJECT into MASTER (Schritt 1)
         // Only copies files on disk - no TIA project is modified.
         // -------------------------------------------------------------------
         private void BtnTakeToMaster_Click(object sender, RoutedEventArgs e)
@@ -2527,7 +2529,7 @@ namespace TiaNsvci
         }
 
         // -------------------------------------------------------------------
-        // Take selected files from MASTER into PROJECT
+        // Take selected files from MASTER into PROJECT (Schritt 2)
         // This WRITES into the live TIA project - with safety backup first.
         // -------------------------------------------------------------------
         private void BtnTakeToProject_Click(object sender, RoutedEventArgs e)
@@ -2535,10 +2537,10 @@ namespace TiaNsvci
             RunTiaActionAsync(Strings.Op_ApplyToProject, BtnTakeToProjectCore, cancellable: true);
         }
 
-        // Phases: questions on the UI thread,
+        // Phases (audit F-18 Teil 2, Schritt 9): questions on the UI thread,
         // archive, plan, import and compile on the TIA thread. The PLC
         // part is one transaction: cancel or an unexpected
-        // error rolls it back completely.
+        // error rolls it back completely (prototype P2).
         private async Task BtnTakeToProjectCore(OperationContext op)
         {
             if (!await EnsureConnectionAsync())
@@ -2996,7 +2998,7 @@ namespace TiaNsvci
         // used by the manual menu entry and the after-commit stamp. Throws on
         // failure; each caller decides how to report it (menu: status,
         // commit: note).
-        // Write + compile on the TIA thread;
+        // Write + compile on the TIA thread (audit F-18 Teil 2, Schritt 9);
         // not cancellable (one write, then the compile).
         private async Task<VersionStampResult> WriteVersionDbAndCompileAsync(
             string hash, string branch)
@@ -3199,7 +3201,7 @@ namespace TiaNsvci
         // The DiffWindow is not modal: it may call while another TIA action
         // shows a dialog. Refused then, with a dialog in front of the diff
         // window; false tells the DiffWindow that nothing was imported.
-        // Asynchronous: the DiffWindow awaits it. An error the
+        // Since Schritt 9 asynchronous: the DiffWindow awaits it. An error the
         // flow does not handle itself is reported like any TIA action.
         public async Task<bool> ImportMergedBlockAsync(string relativePath, string ext,
             string mergedText, int hunkCount,
@@ -4289,7 +4291,7 @@ namespace TiaNsvci
             RunTiaActionAsync(Strings.Op_HmiExport, BtnHmiExportCore, cancellable: true);
         }
 
-        // TIA thread; cancel between two text
+        // TIA thread (audit F-18 Teil 2, Schritt 8); cancel between two text
         // lists, every file written is complete.
         private async Task BtnHmiExportCore(OperationContext op)
         {
@@ -4343,7 +4345,7 @@ namespace TiaNsvci
             RunTiaActionAsync(Strings.Op_HmiExport, BtnHmiScreenExportCore, cancellable: true);
         }
 
-        // TIA thread; same order of kinds as
+        // TIA thread (audit F-18 Teil 2, Schritt 8); same order of kinds as
         // before, cancel between two objects. Kinds already done stay done.
         private async Task BtnHmiScreenExportCore(OperationContext op)
         {
@@ -4421,7 +4423,7 @@ namespace TiaNsvci
             RunTiaActionAsync(Strings.Op_HmiImport, op => BtnHmiImportCore());
         }
 
-        // TIA thread; HMI import is not
+        // TIA thread (audit F-18 Teil 2, Schritt 9); HMI import is not
         // cancellable (its rollback is not proven, see P2).
         private async Task BtnHmiImportCore()
         {
@@ -4657,7 +4659,7 @@ namespace TiaNsvci
         // -------------------------------------------------------------------
         // Backup setup and push are git only (no Openness) and may wait on a
         // slow network share for minutes: they run off the UI thread so the
-        // window stays responsive. One at a time.
+        // window stays responsive (audit F-18). One at a time.
         private bool _backupBusy;
 
         private async void BtnBackupSetup_Click(object sender, RoutedEventArgs e)
@@ -5216,7 +5218,7 @@ namespace TiaNsvci
             _settings.Save();
 
             // The cached temp export holds graphical blocks in the old format;
-            // the next compare must export them again.
+            // the next compare must export them again (audit F-13).
             _exportModifiedCache = null;
             _exportCacheContext = null;
 
@@ -5605,7 +5607,7 @@ namespace TiaNsvci
         }
 
         // All PLCs of the project, also in device groups and nested device
-        // items. One PLC: used directly. Several: the PLC stored
+        // items (audit F-14). One PLC: used directly. Several: the PLC stored
         // for this machine, else the user chooses (stored if the machine is
         // known). Returns null with the status text set if none is usable.
         // Works on the PLC names only (read on the TIA thread); returns the

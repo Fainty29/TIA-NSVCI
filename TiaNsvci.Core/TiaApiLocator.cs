@@ -21,7 +21,7 @@ namespace TiaNsvci
         // (V20: PublicAPI\V17..V20; registry Openness\20.0\PublicAPI\<ver>),
         // so a build always loads its own API version from the chosen portal
         // first; the portal's own, newer API is only the last resort (types
-        // or signatures may differ).
+        // or signatures may differ - see audit F-09).
         public static IReadOnlyList<string> CandidateFolders(
             string tiaVersion, string automationRoot,
             Func<string, bool> dirExists, string runningPortalExePath,
@@ -57,6 +57,34 @@ namespace TiaNsvci
                 return both;
             }
             return v20;
+        }
+
+        // Which installed build ("V20"/"V21") the launcher should start.
+        // A pinned TiaVersion ("V20"/"V21") wins outright: the user chose it,
+        // and the build must match it - a V21 build cannot load the V20
+        // monolithic API, and a V20 build cannot load the V21 split assemblies.
+        // So the running/installed probe (which can also misread a running
+        // portal) must never override an explicit pin. "auto" (and any other
+        // value) follows the portal: running first, then installed, and finally
+        // prefers the V21 build when one is present.
+        public static string ChooseBuildVariant(
+            string pinnedVersion, string runningPortalExePath,
+            string installRoot, Func<string, bool> dirExists, bool v21BuildPresent)
+        {
+            if (string.Equals(pinnedVersion, "V20", StringComparison.OrdinalIgnoreCase))
+                return "V20";
+            if (string.Equals(pinnedVersion, "V21", StringComparison.OrdinalIgnoreCase))
+                return "V21";
+
+            if (Contains(runningPortalExePath, @"\Portal V21\")) return "V21";
+            if (Contains(runningPortalExePath, @"\Portal V20\")) return "V20";
+
+            string root = AutomationRootFromPath(runningPortalExePath)
+                ?? (string.IsNullOrEmpty(installRoot) ? DefaultAutomationRoot : installRoot);
+            if (dirExists != null && dirExists(root + @"\Portal V21")) return "V21";
+            if (dirExists != null && dirExists(root + @"\Portal V20")) return "V20";
+
+            return v21BuildPresent ? "V21" : "V20";
         }
 
         // The build's own API folder first, then the portal's own API.

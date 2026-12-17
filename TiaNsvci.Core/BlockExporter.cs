@@ -80,7 +80,7 @@ namespace TiaNsvci
             _prevModified = previousModified;
         }
 
-        // Optional, for long runs: checked between two
+        // Optional, for long runs (audit F-18 Teil 2): checked between two
         // objects of ExportPlc, never inside one Openness call. A cancel
         // throws OperationCanceledException; files written so far stay
         // (each one complete, see StagedFile). Defaults change nothing.

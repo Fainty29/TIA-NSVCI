@@ -7,7 +7,7 @@ using Xunit;
 namespace TiaNsvci.Core.Tests
 {
     // Routing used to look for "HMI" + "<Kind>" or "Faceplates" as a segment
-    // ANYWHERE in the full path, master root included. A PLC
+    // ANYWHERE in the full path, master root included (audit F-10). A PLC
     // group "Faceplates" was not imported, a PLC group "HMI/Tags" went to the
     // HMI importer past the F-block guard, a screen folder "Tags" routed as a
     // tag table. Now: master-relative, fixed positions (MasterLayout).

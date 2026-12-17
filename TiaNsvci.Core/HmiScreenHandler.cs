@@ -24,7 +24,8 @@ namespace TiaNsvci
     // referenced tags/graphic-lists/text-lists must already exist in the target
     // project, and not every object round-trips losslessly - verify per screen.
     //
-    // WinCC Unified screens use a different API and are out of scope here.
+    // WinCC Unified screens use a different API and are out of scope here (the
+    // target project is classic Advanced).
     public class HmiScreenHandler : HmiClassicHandler
     {
         private const string ScreensFolder = "Screens";

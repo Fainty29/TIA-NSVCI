@@ -6,7 +6,7 @@ using Xunit;
 
 namespace TiaNsvci.Core.Tests
 {
-    // OperationRunner: one TIA action at a
+    // OperationRunner (audit F-18 Teil 2, Schritt 5): one TIA action at a
     // time, progress, cancel, one deferred request. Pure logic, no UI.
     public class OperationRunnerTests
     {

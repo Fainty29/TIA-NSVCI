@@ -4,15 +4,13 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Win32;
 using TiaNsvci; // TiaApiLocator (linked, Siemens-free)
 
 namespace TiaNsvci.Launcher
 {
     // Siemens-free bootstrapper shipped at {app} as TiaNsvci.exe AND nsvci.exe.
-    // nsvci.exe must be the console build (TiaNsvci.CliLauncher): a GUI-subsystem
-    // parent does not pass its stdin/stdout pipes on to the child, so scripts and
-    // MCP clients would get no output.
     // It picks the V20 or V21 build (sub-folders {app}\V20, {app}\V21) from the
     // running / installed TIA Portal and re-launches the SAME exe name from
     // there, forwarding the command line. This is what lets one installer carry
@@ -42,10 +40,9 @@ namespace TiaNsvci.Launcher
             var psi = new ProcessStartInfo(target)
             {
                 UseShellExecute = false,                   // inherit stdio (CLI/MCP pipes)
+                WorkingDirectory = Path.GetDirectoryName(target),
                 Arguments = Quote(rawArgs),
             };
-            // CLI: keep the caller's directory, relative file arguments depend on it.
-            if (!isCli) psi.WorkingDirectory = Path.GetDirectoryName(target);
 
             Process child;
             try { child = Process.Start(psi); }
@@ -79,23 +76,51 @@ namespace TiaNsvci.Launcher
             return name;
         }
 
-        // Running portal wins; else the installed portal (registry); else the
-        // newest build we actually shipped. Never loads a Siemens assembly.
+        // A pinned TiaVersion wins; else the running portal; else the installed
+        // portal (registry); else the newest build we actually shipped. Never
+        // loads a Siemens assembly. The pin matters: with V20 AND V21 installed,
+        // the running/installed probe alone would start the V21 build for a user
+        // who works in V20 - and the V21 build cannot load the V20 API
+        // ("Could not load Siemens.Engineering.Base"). The matching build's own
+        // resolver then honors the same setting for the API folder.
         private static string ChooseVariant(string baseDir)
         {
-            string portal = FindRunningPortalExe();
-            if (Contains(portal, @"\Portal V21\")) return "V21";
-            if (Contains(portal, @"\Portal V20\")) return "V20";
+            return TiaApiLocator.ChooseBuildVariant(
+                PinnedTiaVersion(),
+                FindRunningPortalExe(),
+                RegistryAutomationRoot(),
+                Directory.Exists,
+                Directory.Exists(Path.Combine(baseDir, "V21")));
+        }
 
-            string root = TiaApiLocator.AutomationRootFromPath(portal)
-                ?? RegistryAutomationRoot()
-                ?? TiaApiLocator.DefaultAutomationRoot;
-            if (Directory.Exists(Path.Combine(root, "Portal V21"))) return "V21";
-            if (Directory.Exists(Path.Combine(root, "Portal V20"))) return "V20";
+        // The TIA version the user pinned in settings ("V20"/"V21"), or "auto"
+        // when unset or unreadable. Read-only and Siemens-free: the launcher
+        // runs before any Openness assembly is chosen, so it reads the one value
+        // straight from the settings file (the same per-user location the builds
+        // use) rather than the full AppSettings loader, which also migrates and
+        // rewrites the file.
+        private static string PinnedTiaVersion()
+        {
+            try
+            {
+                string dir = AppPaths.ResolveDataDir(
+                    AppDomain.CurrentDomain.BaseDirectory,
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                    File.Exists);
+                // Keep this file name in sync with AppSettings' JSON file.
+                string path = Path.Combine(dir, "TiaNsvci.settings.json");
+                if (!File.Exists(path)) return "auto";
 
-            // No TIA detected: start whatever build is present (prefer V21).
-            // The started build's own system check explains a missing portal.
-            return Directory.Exists(Path.Combine(baseDir, "V21")) ? "V21" : "V20";
+                Match m = Regex.Match(File.ReadAllText(path),
+                    "\"TiaVersion\"\\s*:\\s*\"(?<v>[^\"]*)\"",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+                if (!m.Success) return "auto";
+                string v = m.Groups["v"].Value;
+                if (string.Equals(v, "V20", StringComparison.OrdinalIgnoreCase)) return "V20";
+                if (string.Equals(v, "V21", StringComparison.OrdinalIgnoreCase)) return "V21";
+                return "auto";
+            }
+            catch { return "auto"; }
         }
 
         // Chosen variant's exe, falling back to the other variant if that build

@@ -1,7 +1,7 @@
-# Used by build-release.ps1.
+# Shared by export-public.ps1 and build-release.ps1.
 # Generic checks: Siemens.Engineering*.dll files and absolute user paths
-# (user profile folders on drive C). Additional patterns can be put in forbidden-names.txt next to
-# this module (one regex alternative per line).
+# (user profile folders on drive C). Additional patterns come from forbidden-names.txt next to
+# this module when that file exists (one regex alternative per line).
 
 function Get-ForbiddenPattern {
     # Written as a character class so this file does not match itself.

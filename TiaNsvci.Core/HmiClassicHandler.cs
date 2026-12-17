@@ -9,7 +9,7 @@ using Siemens.Engineering.HmiUnified;
 namespace TiaNsvci
 {
     // Shared flow of the classic WinCC handlers for screens, pop-ups,
-    // templates, slide-ins and tag tables: counters and log,
+    // templates, slide-ins and tag tables (audit F-17): counters and log,
     // export per device with staged writes, and the single-file import with
     // its connection-lost handling. Openness has no common base type that
     // carries Export/Import for these objects, so each subclass keeps its
@@ -26,7 +26,7 @@ namespace TiaNsvci
         // instead of hammering a dead session.
         public bool ConnectionLost { get; private set; }
 
-        // Optional, for long runs: checked between two
+        // Optional, for long runs (audit F-18 Teil 2): checked between two
         // exported objects, never inside one Openness call. A cancel throws
         // OperationCanceledException. Defaults change nothing.
         public CancellationToken Cancellation { get; set; }

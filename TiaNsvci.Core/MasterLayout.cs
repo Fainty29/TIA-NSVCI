@@ -15,7 +15,7 @@ namespace TiaNsvci
     // in the full path - which also matched the master root folder and PLC
     // block groups (e.g. a group "Faceplates" or "HMI/Tags"), sent PLC blocks
     // past the F-block guard to the HMI importers, and let a screen folder
-    // called "Tags" route as a tag table.
+    // called "Tags" route as a tag table (audit F-10).
     public static class MasterLayout
     {
         public const string HmiRoot = "HMI";

@@ -367,6 +367,3 @@ build/
 # Copy <TIA V21>\PublicAPI\V21\net48 contents here to build the V21 variant.
 refs/v21net48/*.dll
 refs/v21net48/*.xml
-
-# Local patterns for the forbidden-text scan
-tools/forbidden-names.txt

@@ -85,7 +85,7 @@ namespace TiaNsvci.Cli
         }
 
         // Settings that could not be read run on defaults and the file is
-        // left alone. Say so on stderr - stdout stays JSON only
+        // left alone (audit F-06). Say so on stderr - stdout stays JSON only
         // (CODE_STANDARDS §3), exit codes are unchanged.
         private static AppSettings LoadSettings()
         {
@@ -98,7 +98,7 @@ namespace TiaNsvci.Cli
         }
 
         // --plc picks the PLC in a multi-PLC project; without it the PLC
-        // stored for this project in the machine registry is used.
+        // stored for this project in the machine registry is used (audit F-14).
         private static TiaSession AttachSession(Args a, out string error)
         {
             return TiaSession.Attach(a.Opt("project"), a.Opt("plc"), PlcFromRegistry, out error);

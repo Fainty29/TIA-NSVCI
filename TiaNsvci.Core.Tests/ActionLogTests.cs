@@ -8,7 +8,7 @@ using Xunit;
 namespace TiaNsvci.Core.Tests
 {
     // ActionLog is written from the UI thread and the TIA thread at the same
-    // time. The log is global, so the test
+    // time (audit F-18 Teil 2, Schritt 7). The log is global, so the test
     // only checks its own, uniquely marked sections and never clears.
     public class ActionLogTests
     {

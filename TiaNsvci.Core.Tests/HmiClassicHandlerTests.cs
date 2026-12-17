@@ -6,7 +6,8 @@ using Xunit;
 
 namespace TiaNsvci.Core.Tests
 {
-    // The five classic HMI handlers share one flow in HmiClassicHandler. These tests pin the shared parts that run without TIA:
+    // The five classic HMI handlers share one flow in HmiClassicHandler
+    // (audit F-17). These tests pin the shared parts that run without TIA:
     // path check per kind, staged export of one object, logging/counting.
     public class HmiClassicHandlerTests : IDisposable
     {

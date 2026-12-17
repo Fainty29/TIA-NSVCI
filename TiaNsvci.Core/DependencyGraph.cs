@@ -20,7 +20,7 @@ namespace TiaNsvci
     //
     // Only names that resolve to a file-backed symbol in the index become nodes.
     // Primitives (Bool, Int, Struct, Array), library types with no exported
-    // source (e.g. LIB_Timer), and constants (MAX_*) do not resolve
+    // source (e.g. TimerOn_ms), and constants (MODULE_ID_*, MAX_*) do not resolve
     // and are silently dropped, so the graph stays free of non-nodes instead of
     // guessing.
     public class DependencyGraph

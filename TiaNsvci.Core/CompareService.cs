@@ -157,7 +157,7 @@ namespace TiaNsvci
         }
 
         // Same, reading file versions through a shared GitBlobReader (one git
-        // process for all reads instead of one per version).
+        // process for all reads instead of one per version, audit F-18).
         public static void ClassifyChangeOrigin(GitService git, GitBlobReader blobs,
             CompareResult r)
         {

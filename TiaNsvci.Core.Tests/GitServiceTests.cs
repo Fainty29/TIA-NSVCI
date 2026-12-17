@@ -191,7 +191,7 @@ namespace TiaNsvci.Core.Tests
             Assert.Contains("anlage-c", git.GetBranches());
         }
 
-        // Git's default core.quotePath=true writes umlaut paths
+        // Audit F-16: git's default core.quotePath=true writes umlaut paths
         // octal-escaped in quotes; they never matched a master path, so the
         // export guard missed uncommitted edits of such blocks.
         private GitService RepoWithUmlautFiles()

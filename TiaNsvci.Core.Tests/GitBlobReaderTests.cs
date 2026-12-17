@@ -7,7 +7,7 @@ using Xunit;
 namespace TiaNsvci.Core.Tests
 {
     // The change-origin check read every file version with its own git
-    // process (HEAD + log + up to 15 x show per modified file).
+    // process (HEAD + log + up to 15 x show per modified file, audit F-18).
     // GitBlobReader reads them through one "git cat-file --batch"; it must
     // return exactly what GetFileContentAtCommit returns.
     // Needs git.exe on PATH (like the tool itself).

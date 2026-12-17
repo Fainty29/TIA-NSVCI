@@ -17,8 +17,8 @@ namespace TiaNsvci
     // there was no versioned master copy to diff against or restore from. Versioning
     // the tag tables makes such changes visible in git; whether Openness exports the
     // limits losslessly (so an Override-import truly restores them, rather than only
-    // surfacing the loss as a diff) is a known classic-WinCC question; check it
-    // against an export of your own project.
+    // surfacing the loss as a diff) is a known classic-WinCC question that is verified
+    // against a real export - see the module docs / hand-over notes.
     //
     // Verified against the V20 DLL (namespace Siemens.Engineering.Hmi.Tag):
     //   export : TagTable.Export(FileInfo, ExportOptions)              (per table, XML)
@@ -28,7 +28,7 @@ namespace TiaNsvci
     //            TagUserFolder has its own .TagTables + .Folders (nested groups)
     //
     // WinCC Unified tags use a different API (HmiSoftware.HmiTags) and are out of
-    // scope here.
+    // scope here (the target project is classic Advanced).
     public class HmiTagTableHandler : HmiClassicHandler
     {
         private const string TagsFolder = "Tags";

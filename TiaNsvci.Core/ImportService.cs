@@ -51,9 +51,8 @@ namespace TiaNsvci
 
         public static List<string> DefaultDenyList()
         {
-            // Project-specific, so empty: add names under ImportDenyList in the
-            // settings file.
-            return new List<string>();
+            // Memory reserve active: extend in TIA only.
+            return new List<string> { "DB_RemTrace", "DB_RemStat" };
         }
     }
 
@@ -81,13 +80,14 @@ namespace TiaNsvci
             new Dictionary<ImportKind, ImportKindResult>();
         public bool LockBusy { get; set; }
 
-        // Stopped by the user between two files. What
+        // Stopped by the user between two files (audit F-18 Teil 2). What
         // was imported before is counted and logged as usual; NotImported
         // accepted files were not touched.
         public bool Cancelled { get; set; }
         public int NotImported { get; set; }
 
-        // PLC part ran in a TIA transaction and was NOT committed: every PLC change of
+        // PLC part ran in a TIA transaction (audit F-18 Teil 2, Schritt 9;
+        // proven in prototype P2) and was NOT committed: every PLC change of
         // this run is undone, the project is as before. RollbackError is null
         // for a user cancel, else the error that caused the rollback.
         public bool RolledBack { get; set; }
@@ -243,7 +243,7 @@ namespace TiaNsvci
                 || HmiFaceplateHandler.IsFaceplateFile(path);
         }
 
-        // Routes on the path relative to masterRoot: HMI and
+        // Routes on the path relative to masterRoot (audit F-10): HMI and
         // faceplate folders count only at their fixed positions, never as a
         // segment of the master root or a PLC block group. A file outside
         // masterRoot is no HMI file; it routes by extension as before.
@@ -496,7 +496,7 @@ namespace TiaNsvci
         }
 
         // Whole file: the block-level <ProgrammingLanguage> follows the
-        // interface section (tens of KB into a safety block export), so a
+        // interface section (in the real Safety.xml export at ~34 KB), so a
         // head-only read misses it. PLC exports are at most a few MB.
         private static string ReadHead(string file)
         {
@@ -617,16 +617,16 @@ namespace TiaNsvci
 
         // ---- Execute (writes into the project) ----------------------------
 
-        // cancel/progress (optional): a cancel is honoured
+        // cancel/progress (optional, audit F-18 Teil 2): a cancel is honoured
         // only between two files (the SCL batch is one unit) - never inside an
         // Openness call. It does not throw: the report says what was imported
         // (Cancelled, NotImported), because those changes are in the project.
         //
-        // portal (optional): the PLC part (XML,
+        // portal (optional, audit F-18 Teil 2, Schritt 9): the PLC part (XML,
         // SCL sources, global DBs) runs in ExclusiveAccess + ONE transaction on
         // the project. Cancel or an unexpected error rolls ALL of it back
         // (report.RolledBack) - TIA V20 undoes import, generate-from-source and
-        // the sources then. Per-file failures that the importer
+        // the sources then (prototype P2). Per-file failures that the importer
         // catches are reported as before and do not roll back. Alarm texts and
         // HMI run after the commit, outside a transaction (their rollback is
         // not proven): once they write, a cancel is ignored (CancelTooLate).

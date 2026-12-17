@@ -3,7 +3,8 @@ using Xunit;
 
 namespace TiaNsvci.Core.Tests
 {
-    // The after-commit version stamp decision lived untestable in MainWindow. Behavior is unchanged, now pinned by tests.
+    // The after-commit version stamp decision lived untestable in MainWindow
+    // (audit F-08). Behavior is unchanged, now pinned by tests.
     public class VersionStampServiceTests
     {
         static VersionStampServiceTests()

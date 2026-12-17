@@ -58,7 +58,7 @@ namespace TiaNsvci
         // wrong instance is worse than one extra click.
         public bool ShowTiaSelectionDialog { get; set; } = true;
 
-        // Watchdog: after this many seconds
+        // Watchdog (audit F-18 Teil 2, Schritt 10): after this many seconds
         // without an answer from TIA the status banner says so. 0 = off.
         // Nothing is aborted - Openness calls cannot be.
         public int TiaWatchdogSeconds { get; set; } = 60;
@@ -137,8 +137,8 @@ namespace TiaNsvci
         }
 
         // Blocks that import (GUI and nsvci CLI) refuses outright: objects that
-        // may only be changed in TIA (e.g. a retentive DB with the memory
-        // reserve active). File stem, case-insensitive. Missing in an
+        // may only be changed in TIA (e.g. DB_RemTrace/DB_RemStat with the
+        // memory reserve active). File stem, case-insensitive. Missing in an
         // old settings file -> the default list (see Normalize).
         public List<string> ImportDenyList { get; set; }
             = ImportGuardOptions.DefaultDenyList();
