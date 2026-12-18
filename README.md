@@ -1,6 +1,13 @@
-# TIA NSVCI — Version Control Interface for Siemens TIA Portal
+<p align="center">
+  <img src="docs/media/logo.svg" width="88" height="88" alt="TIA NSVCI logo">
+</p>
 
-**Git-based version control for Siemens TIA Portal (V20 & V21) via TIA Openness.**
+<h1 align="center">TIA NSVCI</h1>
+
+<p align="center"><strong>Git-based version control for Siemens TIA Portal (V20 &amp; V21) via TIA Openness.</strong></p>
+
+<p align="center"><em>NSVCI = &quot;No Shit Version Control Interface&quot; — version control for TIA Portal that just works.</em></p>
+
 TIA NSVCI pulls your PLC blocks and HMI out of a TIA Portal project as text in
 one step — instead of clicking through the integrated TIA VCI export every time —
 and keeps the project and a Git working folder (the "master") in sync: compare
@@ -8,7 +15,14 @@ project against master, apply changes in both directions, commit to Git. It runs
 on the TIA Openness API and ships a WPF GUI (`TiaNsvci.exe`) and a command-line
 tool (`nsvci.exe`) that writes JSON to stdout.
 
-> *NSVCI = "No Shit Version Control Interface" — version control for TIA Portal that just works.*
+<p align="center">
+  <img src="docs/media/flow.svg" width="820" alt="Workflow: TIA Portal project to Master folder to Git">
+</p>
+
+<p align="center">
+  <img src="docs/media/screenshot-compare.png" width="760" alt="TIA NSVCI Compare view">
+  <br><sub>The Compare view — status and diff per file, apply in either direction.</sub>
+</p>
 
 ## Why
 
@@ -30,6 +44,13 @@ copies.
 - Shows a dependency graph and explains the effect of a change ("where used").
 
 Faceplate export is export-only. Faceplates cannot be re-imported.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/media/screenshot-git.png" width="760" alt="TIA NSVCI Git view">
+  <br><sub>The Git view — commit the master folder and browse history.</sub>
+</p>
 
 ## Requirements
 

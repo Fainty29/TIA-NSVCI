@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="TIA NSVCI logo">
+  <rect width="32" height="32" rx="7" fill="#0d1013"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" fill="none" stroke="#2a3139"/>
+  <g fill="none" stroke="#4c9bec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.5 22 V10 L13.5 22 V10"/>
+    <path d="M23.8 12.8 Q23.8 10.3 20.1 10.3 Q16.4 10.3 16.4 13.6 Q16.4 16.4 20.1 16.6 Q23.8 16.8 23.8 19.7 Q23.8 22.3 20.1 22.3 Q16.4 22.3 16.4 19.6"/>
+  </g>
+</svg>
