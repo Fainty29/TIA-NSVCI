@@ -24,6 +24,11 @@ tool (`nsvci.exe`) that writes JSON to stdout.
   <br><sub>The Compare view — status and diff per file, apply in either direction.</sub>
 </p>
 
+<p align="center">
+  <strong>HMI support currently covers WinCC Advanced only.</strong>
+  <br><sub>Only WinCC Advanced has been tested. The other WinCC editions (Comfort, Professional, Unified) are not supported yet.</sub>
+</p>
+
 ## Why
 
 TIA Portal ships an integrated Version Control Interface (TIA VCI), but getting
@@ -61,6 +66,8 @@ Faceplate export is export-only. Faceplates cannot be re-imported.
 - Git for Windows (also found when it is not on `PATH`; setup can download it).
 
 TIA Portal V20 and V21 are both tested, including export, compare, import and compile. Exporting program blocks needs a STEP 7 Professional license in TIA Portal.
+
+HMI support currently covers **WinCC Advanced only**, and only WinCC Advanced has been tested. The other WinCC editions (Comfort, Professional, Unified) are not supported yet (see the note at the top).
 
 V21 split the Openness API into several assemblies, so the setup and the ZIP contain two builds, one for V20 and one for V21. A small launcher starts the one that matches your TIA Portal.
 
