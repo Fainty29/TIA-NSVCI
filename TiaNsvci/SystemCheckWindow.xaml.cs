@@ -213,7 +213,7 @@ namespace TiaNsvci
 
             if (result == GroupAddResult.Failed)
             {
-                MessageBox.Show(this, Strings.SysCheck_GroupAddFailed, Strings.SysCheck_Title,
+                ThemedMessageBox.Show(this, Strings.SysCheck_GroupAddFailed, Strings.SysCheck_Title,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (result == GroupAddResult.Added)
@@ -310,7 +310,7 @@ namespace TiaNsvci
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, string.Format(Strings.SysCheck_DataDirFailed, ex.Message),
+                ThemedMessageBox.Show(this, string.Format(Strings.SysCheck_DataDirFailed, ex.Message),
                     Strings.SysCheck_Title, MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -318,12 +318,12 @@ namespace TiaNsvci
             int count = LegacyFileMigration.CountImportable(folder, dataDir);
             if (count == 0)
             {
-                MessageBox.Show(this, Strings.SysCheck_Import_None, Strings.SysCheck_Title,
+                ThemedMessageBox.Show(this, Strings.SysCheck_Import_None, Strings.SysCheck_Title,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            var answer = MessageBox.Show(this,
+            var answer = ThemedMessageBox.Show(this,
                 string.Format(Strings.SysCheck_Import_Confirm, folder, count),
                 Strings.SysCheck_Title, MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (answer != MessageBoxResult.Yes) return;
@@ -343,7 +343,7 @@ namespace TiaNsvci
             catch (Exception ex)
             {
                 ActionLog.AddLine(ex.Message);
-                MessageBox.Show(this, Strings.SysCheck_Import_RestartManually, Strings.SysCheck_Title,
+                ThemedMessageBox.Show(this, Strings.SysCheck_Import_RestartManually, Strings.SysCheck_Title,
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
             Application.Current.Shutdown();

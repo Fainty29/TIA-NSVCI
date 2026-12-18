@@ -17,7 +17,7 @@
         </DataTemplate>
     </Window.Resources>
 
-    <Grid Margin="14">
+    <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -26,7 +26,7 @@
 
         <!-- Header: file + severity badge + kind -->
         <StackPanel Grid.Row="0" Margin="0,0,0,10">
-            <TextBlock x:Name="TxtFile" FontSize="15" FontWeight="Bold"
+            <TextBlock x:Name="TxtFile" FontSize="14" FontWeight="SemiBold"
                        TextWrapping="Wrap"
                        Foreground="{DynamicResource TextBrush}"/>
             <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
@@ -36,7 +36,7 @@
                                FontSize="11" FontWeight="SemiBold"/>
                 </Border>
                 <TextBlock x:Name="TxtKind" Margin="10,0,0,0"
-                           VerticalAlignment="Center" Foreground="#FF999999"/>
+                           VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"/>
             </StackPanel>
         </StackPanel>
 
@@ -44,40 +44,40 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel>
 
-                <TextBlock Text="{x:Static loc:Strings.Explain_WhatChanged}" FontWeight="Bold" Margin="0,4,0,4"
+                <TextBlock Text="{x:Static loc:Strings.Explain_WhatChanged}" FontWeight="SemiBold" Margin="0,4,0,4"
                            Foreground="{DynamicResource TextBrush}"/>
                 <ItemsControl x:Name="IcReasons"
                               ItemTemplate="{StaticResource LineTemplate}"/>
                 <TextBlock x:Name="TxtChangeBlocks" Margin="12,2,0,0"
-                           Foreground="#FF999999"/>
+                           Foreground="{DynamicResource TextSecondaryBrush}"/>
 
-                <TextBlock x:Name="TxtDirectHeader" FontWeight="Bold"
+                <TextBlock x:Name="TxtDirectHeader" FontWeight="SemiBold"
                            Margin="0,14,0,4"
                            Foreground="{DynamicResource TextBrush}"/>
                 <ItemsControl x:Name="IcDirect"
                               ItemTemplate="{StaticResource LineTemplate}"/>
 
-                <TextBlock x:Name="TxtIndirectHeader" FontWeight="Bold"
+                <TextBlock x:Name="TxtIndirectHeader" FontWeight="SemiBold"
                            Margin="0,14,0,4"
                            Foreground="{DynamicResource TextBrush}"/>
                 <ItemsControl x:Name="IcIndirect"
                               ItemTemplate="{StaticResource LineTemplate}"/>
 
-                <TextBlock Text="{x:Static loc:Strings.Explain_Coverage}" FontWeight="Bold" Margin="0,16,0,4"
+                <TextBlock Text="{x:Static loc:Strings.Explain_Coverage}" FontWeight="SemiBold" Margin="0,16,0,4"
                            Foreground="{DynamicResource TextBrush}"/>
                 <Border Background="{DynamicResource BgPanelBrush}" CornerRadius="4"
                         Padding="10,8">
                     <TextBlock x:Name="TxtCoverage" TextWrapping="Wrap"
-                               Foreground="#FF999999"/>
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
                 </Border>
 
             </StackPanel>
         </ScrollViewer>
 
         <!-- Footer -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal"
-                    HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button x:Name="BtnClose" Content="{x:Static loc:Strings.Common_Close}" Width="120" Height="30"
+        <StackPanel Grid.Row="2" Style="{DynamicResource ToolFooter}"
+                    HorizontalAlignment="Right">
+            <Button x:Name="BtnClose" Content="{x:Static loc:Strings.Common_Close}" MinWidth="88"
                     Click="BtnClose_Click"/>
         </StackPanel>
     </Grid>

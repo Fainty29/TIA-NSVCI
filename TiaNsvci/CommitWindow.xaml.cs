@@ -155,7 +155,7 @@ namespace TiaNsvci
             var file = LstFiles.SelectedItem as GitChangedFile;
             if (file == null) return;
 
-            var answer = MessageBox.Show(
+            var answer = ThemedMessageBox.Show(
                 string.Format(Strings.Commit_RestoreFileConfirm,
                     file.Path, _commit.Hash),
                 Strings.Commit_RestoreFileTitle,
@@ -169,7 +169,7 @@ namespace TiaNsvci
                     _commit.Hash, file.Path);
                 if (!git.LastSucceeded)
                 {
-                    MessageBox.Show(
+                    ThemedMessageBox.Show(
                         string.Format(Strings.Commit_RestoreFileError, output),
                         Strings.Common_Error,
                         MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -185,7 +185,7 @@ namespace TiaNsvci
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Commit_RestoreFileError, ex.Message),
                     Strings.Common_Error,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -195,14 +195,14 @@ namespace TiaNsvci
         // Hard-reset the WHOLE master tree to this commit. Destructive.
         private void BtnRestoreAll_Click(object sender, RoutedEventArgs e)
         {
-            var answer = MessageBox.Show(
+            var answer = ThemedMessageBox.Show(
                 string.Format(Strings.Commit_RestoreAllConfirm, _commit.Hash),
                 Strings.Commit_RestoreAllTitle,
                 MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (answer != MessageBoxResult.Yes) return;
 
             // Second confirmation for a destructive, repo-wide action.
-            var confirm = MessageBox.Show(
+            var confirm = ThemedMessageBox.Show(
                 string.Format(Strings.Commit_ResetFinalConfirm, _commit.Hash),
                 Strings.Commit_ResetFinalTitle,
                 MessageBoxButton.YesNo, MessageBoxImage.Warning);
@@ -214,7 +214,7 @@ namespace TiaNsvci
                 string output = git.HardResetToCommit(_commit.Hash);
                 if (!git.LastSucceeded)
                 {
-                    MessageBox.Show(
+                    ThemedMessageBox.Show(
                         string.Format(Strings.Commit_ResetError, output),
                         Strings.Common_Error,
                         MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -228,14 +228,14 @@ namespace TiaNsvci
                 TxtRestoreInfo.Text = string.Format(Strings.Commit_InfoReset,
                     _commit.Hash);
 
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Commit_ResetDone, _commit.Hash),
                     Strings.Commit_ResetDoneTitle,
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Commit_ResetError, ex.Message),
                     Strings.Common_Error,
                     MessageBoxButton.OK, MessageBoxImage.Warning);

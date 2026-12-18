@@ -7,30 +7,23 @@
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
         ShowInTaskbar="False"
         Background="{DynamicResource BgBrush}">
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <StackPanel Margin="24,20,24,20">
+            <!-- Glyph colour carries the severity (set in code). -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="BannerGlyph" FontFamily="{DynamicResource IconFont}"
+                           FontSize="20" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                <TextBlock Grid.Column="1" x:Name="BannerHeadline"
+                           Style="{DynamicResource DialogHeadline}"/>
+            </Grid>
 
-        <!-- Status banner; background colour is set in code per severity. -->
-        <Border x:Name="Banner" Grid.Row="0" Padding="20,16">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock x:Name="BannerGlyph" FontSize="22"
-                           VerticalAlignment="Center"
-                           Margin="0,0,12,0"/>
-                <TextBlock x:Name="BannerHeadline" FontSize="16"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap" VerticalAlignment="Center"
-                           MaxWidth="440"/>
-            </StackPanel>
-        </Border>
-
-        <StackPanel Grid.Row="1" Margin="20">
-            <StackPanel x:Name="SignalsPanel"/>
+            <StackPanel x:Name="SignalsPanel" Margin="32,0,0,0"/>
 
             <Border x:Name="ErrorsCard" Style="{DynamicResource CardBorder}"
-                    Margin="0,8,0,0" Visibility="Collapsed">
+                    CornerRadius="8" Margin="0,8,0,0" Visibility="Collapsed">
                 <StackPanel>
                     <TextBlock Text="{x:Static loc:Strings.Result_Errors}" Style="{DynamicResource SectionHeader}"
                                Margin="0,0,0,6"/>
@@ -43,15 +36,13 @@
                        Foreground="{DynamicResource TextSecondaryBrush}"
                        Text="{x:Static loc:Strings.Result_FooterNote}"/>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
-                        Margin="0,16,0,0">
+            <StackPanel Style="{DynamicResource DialogFooter}">
                 <Button x:Name="BtnOpenLog" Content="{x:Static loc:Strings.Result_OpenLog}"
                         Click="BtnOpenLog_Click"/>
-                <Button x:Name="BtnOk" Content="OK" IsDefault="True"
+                <Button x:Name="BtnOk" Content="{x:Static loc:Strings.Common_Ok}" IsDefault="True"
                         Style="{DynamicResource PrimaryButton}"
                         MinWidth="80" Margin="8,0,0,0"
                         Click="BtnOk_Click"/>
             </StackPanel>
-        </StackPanel>
-    </Grid>
+    </StackPanel>
 </Window>

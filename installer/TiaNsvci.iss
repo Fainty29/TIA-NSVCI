@@ -29,6 +29,7 @@ PrivilegesRequired=admin
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir={#OutputDir}
 OutputBaseFilename=TiaNsvci-Setup-{#AppVersion}
+SetupIconFile=..\TiaNsvci\TiaNsvci.ico
 UninstallDisplayIcon={app}\TiaNsvci.exe
 Compression=lzma2
 SolidCompression=yes

@@ -251,7 +251,7 @@ namespace TiaNsvci
             FollowGitRepoToMaster(master);
             if (_gitIsRepo) return true;
 
-            var answer = MessageBox.Show(owner,
+            var answer = ThemedMessageBox.Show(owner,
                 string.Format(Strings.SysCheck_Master_CreateRepo, master),
                 Strings.SysCheck_Title, MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (answer != MessageBoxResult.Yes) return true;
@@ -259,7 +259,7 @@ namespace TiaNsvci
             BtnGitInit_Click(this, null);
             if (!_gitIsRepo)
             {
-                MessageBox.Show(owner,
+                ThemedMessageBox.Show(owner,
                     string.Format(Strings.SysCheck_Master_InitFailed, TxtGitOutput.Text),
                     Strings.SysCheck_Title, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
@@ -429,7 +429,7 @@ namespace TiaNsvci
             {
                 ActionLog.AddLine(_settings.LoadWarning);
                 TxtStatus.Text = _settings.LoadWarning;
-                MessageBox.Show(this, _settings.LoadWarning, Strings.Settings_Title,
+                ThemedMessageBox.Show(this, _settings.LoadWarning, Strings.Settings_Title,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             if (_settings.LastSaveError != null)
@@ -454,7 +454,7 @@ namespace TiaNsvci
             TxtStatus.Text = message;
             if (_settingsSaveErrorShown) return;
             _settingsSaveErrorShown = true;
-            MessageBox.Show(this, message, Strings.Settings_Title,
+            ThemedMessageBox.Show(this, message, Strings.Settings_Title,
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
@@ -497,7 +497,7 @@ namespace TiaNsvci
             ActionLog.AddSection(Strings.Main_Log_ConnectFailedDiag, diag.Split('\n'));
             if (interactive)
             {
-                MessageBox.Show(diag, Strings.Tia_NoApiTitle,
+                ThemedMessageBox.Show(diag, Strings.Tia_NoApiTitle,
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
             return false;
@@ -527,7 +527,7 @@ namespace TiaNsvci
                         ActionLog.AddSection(
                             Strings.Main_Log_ConnectFailedDiag,
                             diag.Split('\n'));
-                        MessageBox.Show(diag,
+                        ThemedMessageBox.Show(diag,
                             Strings.Main_Msg_NoTiaTitle,
                             MessageBoxButton.OK, MessageBoxImage.Warning);
                     }
@@ -591,7 +591,7 @@ namespace TiaNsvci
                     new[] { detail, "", TiaSession.BuildConnectionDiagnostics() });
                 if (interactive)
                 {
-                    MessageBox.Show(detail + "\n\n" + TiaSession.BuildConnectionDiagnostics(),
+                    ThemedMessageBox.Show(detail + "\n\n" + TiaSession.BuildConnectionDiagnostics(),
                         Strings.Main_Msg_ConnectErrorTitle,
                         MessageBoxButton.OK, MessageBoxImage.Error);
                 }
@@ -869,7 +869,7 @@ namespace TiaNsvci
             string text = string.Format(Strings.Main_Msg_ReconnectRefused, detail);
             TxtStatus.Text = text;
             ActionLog.AddLine(text);
-            MessageBox.Show(text, Strings.Main_Msg_ConnectErrorTitle,
+            ThemedMessageBox.Show(text, Strings.Main_Msg_ConnectErrorTitle,
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
@@ -1096,7 +1096,7 @@ namespace TiaNsvci
             sb.AppendLine();
             sb.AppendLine(Strings.Main_Msg_ExportAnyway);
 
-            return MessageBox.Show(this, sb.ToString(), Strings.Main_Msg_ExportOverwriteTitle,
+            return ThemedMessageBox.Show(this, sb.ToString(), Strings.Main_Msg_ExportOverwriteTitle,
                 MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No)
                 == MessageBoxResult.Yes;
         }
@@ -1702,14 +1702,14 @@ namespace TiaNsvci
             var row = LstCompare.SelectedItem as CompareResult;
             if (row == null)
             {
-                MessageBox.Show(this, Strings.Main_Msg_NoRowSelected,
+                ThemedMessageBox.Show(this, Strings.Main_Msg_NoRowSelected,
                     Strings.Main_Msg_ExplainTitle,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             if (row.Status != CompareStatus.Modified)
             {
-                MessageBox.Show(this,
+                ThemedMessageBox.Show(this,
                     string.Format(Strings.Main_Msg_ExplainOnlyModified,
                         row.StatusText), Strings.Main_Msg_ExplainTitle,
                     MessageBoxButton.OK, MessageBoxImage.Information);
@@ -1717,7 +1717,7 @@ namespace TiaNsvci
             }
             if (!EnsureDepGraph())
             {
-                MessageBox.Show(this,
+                ThemedMessageBox.Show(this,
                     Strings.Main_Msg_NoMasterForAnalysis,
                     Strings.Main_Msg_ExplainTitle,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -1732,7 +1732,7 @@ namespace TiaNsvci
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this,
+                ThemedMessageBox.Show(this,
                     string.Format(Strings.Main_Msg_AnalysisFailed, ex.Message),
                     Strings.Main_Msg_ExplainTitle, MessageBoxButton.OK,
                     MessageBoxImage.Error);
@@ -2362,7 +2362,7 @@ namespace TiaNsvci
             sb.AppendLine();
             sb.AppendLine(Strings.Main_Msg_Proceed);
 
-            var answer = MessageBox.Show(sb.ToString(),
+            var answer = ThemedMessageBox.Show(sb.ToString(),
                 Strings.Main_Msg_ConfirmToMasterTitle,
                 MessageBoxButton.YesNo, MessageBoxImage.Warning);
 
@@ -2559,7 +2559,7 @@ namespace TiaNsvci
             // project. The button is normally disabled then, but guard anyway.
             if (!_compareRightIsLiveProject)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     Strings.Main_Msg_LastCompareTwoFolders,
                     Strings.Main_Msg_ToProjectBlockedTitle,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -2878,7 +2878,7 @@ namespace TiaNsvci
                 sb.AppendLine(Strings.Main_Msg_ForceYes);
                 sb.AppendLine(Strings.Main_Msg_ForceNo);
                 sb.AppendLine(Strings.Main_Msg_ChoiceCancel);
-                var answer = MessageBox.Show(sb.ToString(), title,
+                var answer = ThemedMessageBox.Show(sb.ToString(), title,
                     MessageBoxButton.YesNoCancel, MessageBoxImage.Warning);
                 if (answer == MessageBoxResult.Cancel) return null;
                 if (answer == MessageBoxResult.Yes)
@@ -2898,7 +2898,7 @@ namespace TiaNsvci
                     sb.AppendLine("   " + Path.GetFileName(i.File) + "  - "
                         + i.Reason);
                 }
-                MessageBox.Show(sb.ToString(), title, MessageBoxButton.OK,
+                ThemedMessageBox.Show(sb.ToString(), title, MessageBoxButton.OK,
                     MessageBoxImage.Information);
                 return null;
             }
@@ -2951,7 +2951,7 @@ namespace TiaNsvci
             }
             if (report.LockBusy)
             {
-                MessageBox.Show(string.Join("\n", report.Log), title,
+                ThemedMessageBox.Show(string.Join("\n", report.Log), title,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtStatus.Text = Strings.Main_Status_TakeoverCancelledLocked;
                 return null;
@@ -2963,7 +2963,7 @@ namespace TiaNsvci
                 string line = report.RollbackLine();
                 TxtStatus.Text = line;
                 PlayDoneSound(true);
-                MessageBox.Show(line, title, MessageBoxButton.OK,
+                ThemedMessageBox.Show(line, title, MessageBoxButton.OK,
                     report.RollbackError == null
                         ? MessageBoxImage.Information : MessageBoxImage.Warning);
                 return null;
@@ -3131,7 +3131,7 @@ namespace TiaNsvci
             }
             if (_gitRepoRoot == null)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     Strings.Main_Msg_NoGitRepoVersionDb,
                     Strings.Main_Msg_VersionDbTitle, MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -3158,7 +3158,7 @@ namespace TiaNsvci
                 return;
             }
 
-            var confirm = MessageBox.Show(
+            var confirm = ThemedMessageBox.Show(
                 string.Format(Strings.Main_Msg_VersionDbConfirm,
                     VersionInfoDb.BlockName, hash, branch),
                 Strings.Main_Msg_VersionDbWriteTitle,
@@ -3222,7 +3222,7 @@ namespace TiaNsvci
                 return true;
             }
             if (accepted) return true;
-            MessageBox.Show(string.Format(Strings.Op_Busy, _ops.CurrentName),
+            ThemedMessageBox.Show(string.Format(Strings.Op_Busy, _ops.CurrentName),
                 Strings.Op_MergeImport, MessageBoxButton.OK, MessageBoxImage.Information);
             return false;
         }
@@ -3274,7 +3274,7 @@ namespace TiaNsvci
                 var hard = plan.Refusals.FirstOrDefault(i => !i.CanForce);
                 if (hard != null)
                 {
-                    MessageBox.Show(Path.GetFileName(hard.File) + "\n\n"
+                    ThemedMessageBox.Show(Path.GetFileName(hard.File) + "\n\n"
                         + hard.Reason,
                         string.Format(Strings.Main_Msg_ActionBlocked, actionLabel),
                         MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -3348,7 +3348,7 @@ namespace TiaNsvci
                 ActionLog.AddSection(actionLabel + ": "
                     + relativePath, importLog);
 
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Main_Msg_MergeResult,
                         report.TotalImported, report.TotalFailed,
                         compileSummary),
@@ -3543,7 +3543,7 @@ namespace TiaNsvci
             {
                 // Unknown project (or known but without a branch yet): offer
                 // to remember the current mapping.
-                var ask = MessageBox.Show(
+                var ask = ThemedMessageBox.Show(
                     string.Format(Strings.Main_Msg_ProjectNoBranch,
                         projName, currentBranch),
                     Strings.Main_Msg_AssignTitle,
@@ -3580,7 +3580,7 @@ namespace TiaNsvci
             string projectFile = _tia.Snapshot.ProjectFile;
             if (projectFile == null)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     Strings.Main_Msg_NoProjectAssign,
                     Strings.Main_Msg_ChangeAssignTitle, MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -3606,7 +3606,7 @@ namespace TiaNsvci
                 && !string.IsNullOrWhiteSpace(entry.Branch))
                 ? entry.Branch : Strings.Main_NoneF;
 
-            var confirm = MessageBox.Show(
+            var confirm = ThemedMessageBox.Show(
                 string.Format(Strings.Main_Msg_AssignConfirm, projName,
                     currentBranch, oldBranch),
                 Strings.Main_Msg_ChangeAssignTitle,
@@ -3803,7 +3803,7 @@ namespace TiaNsvci
             // Dirty tree? Warn and revert the selection.
             if (dirty)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     Strings.Main_Msg_UncommittedMaster,
                     Strings.Main_Msg_SwitchImpossible,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -3862,7 +3862,7 @@ namespace TiaNsvci
             }
             if (dirty)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     Strings.Main_Msg_UncommittedNewBranch,
                     Strings.Main_Msg_NotPossible,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -3918,7 +3918,7 @@ namespace TiaNsvci
 
                 if (others.Count == 0)
                 {
-                    MessageBox.Show(
+                    ThemedMessageBox.Show(
                         Strings.Main_Msg_NoOtherBranches,
                         Strings.Main_Msg_Note, MessageBoxButton.OK,
                         MessageBoxImage.Information);
@@ -3954,7 +3954,7 @@ namespace TiaNsvci
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Main_Msg_ConflictPreviewFailed,
                         ex.Message),
                     Strings.Main_Msg_CheckError,
@@ -3978,14 +3978,14 @@ namespace TiaNsvci
                 sb.AppendLine();
                 sb.AppendLine(Strings.Main_Msg_MergeAnyway);
 
-                var warnResult = MessageBox.Show(sb.ToString(),
+                var warnResult = ThemedMessageBox.Show(sb.ToString(),
                     Strings.Main_Msg_ConflictsTitle,
                     MessageBoxButton.YesNo, MessageBoxImage.Warning);
                 proceed = warnResult == MessageBoxResult.Yes;
             }
             else
             {
-                var confirm = MessageBox.Show(
+                var confirm = ThemedMessageBox.Show(
                     string.Format(Strings.Main_Msg_MergeConfirm,
                         sourceBranch, targetBranch),
                     string.Format(Strings.Main_Msg_MergeConfirmTitle,
@@ -4437,7 +4437,7 @@ namespace TiaNsvci
                 Strings.Main_Pick_MasterWithHmiTextLists);
             if (masterRoot == null) return;
 
-            var confirm = MessageBox.Show(
+            var confirm = ThemedMessageBox.Show(
                 Strings.Main_Msg_HmiImportConfirm,
                 Strings.Main_Title_HmiTextListsToProject,
                 MessageBoxButton.YesNo, MessageBoxImage.Warning);
@@ -4460,7 +4460,7 @@ namespace TiaNsvci
                 }
                 ActionLog.AddSection(Strings.Main_Title_HmiTextListsToProject,
                     handler.Log);
-                MessageBox.Show(string.Join(Environment.NewLine, handler.Log),
+                ThemedMessageBox.Show(string.Join(Environment.NewLine, handler.Log),
                     Strings.Main_Msg_HmiImportResultTitle,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 TxtStatus.Text = info;
@@ -4770,7 +4770,7 @@ namespace TiaNsvci
         {
             if (_gitRepoRoot == null)
             {
-                MessageBox.Show(this,
+                ThemedMessageBox.Show(this,
                     "Kein Git-Repo (Master) gewählt – es gibt noch kein Import-Protokoll.",
                     Strings.Common_Error, MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
@@ -5413,7 +5413,7 @@ namespace TiaNsvci
             string projectFile = _tia.Snapshot.ProjectFile;
             if (projectFile == null)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     Strings.Main_Msg_NoProjectAssignMaster,
                     Strings.Main_Msg_AssignMasterTitle, MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -5430,7 +5430,7 @@ namespace TiaNsvci
                 string.Format(Strings.Main_Pick_MasterForProject, projName));
             if (chosen == null) return;
 
-            var confirm = MessageBox.Show(
+            var confirm = ThemedMessageBox.Show(
                 string.Format(Strings.Main_Msg_AssignMasterConfirm,
                     projName, oldPath, chosen),
                 Strings.Main_Msg_AssignMasterTitle,
@@ -5585,7 +5585,7 @@ namespace TiaNsvci
 
             if (projName != null)
             {
-                var remember = MessageBox.Show(
+                var remember = ThemedMessageBox.Show(
                     string.Format(Strings.Main_Msg_RememberMaster, projName,
                         chosen),
                     Strings.Main_Msg_RememberMasterTitle,

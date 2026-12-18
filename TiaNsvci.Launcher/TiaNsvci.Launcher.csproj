@@ -12,6 +12,7 @@
     <TargetFramework>net48</TargetFramework>
     <RootNamespace>TiaNsvci.Launcher</RootNamespace>
     <AssemblyName>TiaNsvci.Launcher</AssemblyName>
+    <ApplicationIcon>..\TiaNsvci\TiaNsvci.ico</ApplicationIcon>
     <UseWindowsForms>true</UseWindowsForms>
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

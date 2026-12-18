@@ -4,7 +4,7 @@
         xmlns:loc="clr-namespace:TiaNsvci;assembly=TiaNsvci.Core"
         Title="{x:Static loc:Strings.Main_PendingChanges}" Height="700" Width="1050"
         Background="{DynamicResource BgBrush}">
-    <Grid Margin="8" Background="{DynamicResource BgBrush}">
+    <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -13,8 +13,8 @@
 
         <!-- Header -->
         <TextBlock Grid.Row="0" x:Name="TxtHeader"
-                   FontWeight="Bold" TextWrapping="Wrap"
-                   Margin="0,0,0,8"
+                   FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"
+                   Margin="0,0,0,12"
                    Foreground="{DynamicResource TextBrush}"/>
 
         <!-- Files list (left) + diff (right) -->
@@ -55,18 +55,18 @@
         </Grid>
 
         <!-- Footer -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,0">
+        <StackPanel Grid.Row="2" Style="{DynamicResource ToolFooter}">
             <Button x:Name="BtnRefresh"
                     Content="{x:Static loc:Strings.Pending_Refresh}"
-                    Width="140" Height="30"
+                    MinWidth="88"
                     Click="BtnRefresh_Click"
                     ToolTip="{x:Static loc:Strings.Pending_RefreshTip}"/>
             <Button x:Name="BtnClose"
                     Content="{x:Static loc:Strings.Common_Close}"
-                    Width="120" Height="30" Margin="8,0,0,0"
+                    MinWidth="88" Margin="8,0,0,0"
                     Click="BtnClose_Click"/>
             <TextBlock x:Name="TxtInfo" VerticalAlignment="Center"
-                       Margin="16,0,0,0" Foreground="#FF999999"/>
+                       Margin="16,0,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
         </StackPanel>
     </Grid>
 </Window>

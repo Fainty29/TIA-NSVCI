@@ -6,14 +6,13 @@
         Width="680" SizeToContent="Height"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
         ShowInTaskbar="False"
-        FontFamily="Segoe UI" FontSize="13"
         Background="{DynamicResource BgBrush}">
     <!-- First-start / on-demand system check: one row per check with a
          status glyph, the message and (if any) a fix button. Rows are built
          in code; every brush is a resource reference, so both themes work. -->
     <StackPanel Margin="24,20,24,20">
-        <TextBlock Text="{x:Static loc:Strings.SysCheck_Title}" FontSize="16"
-                   FontWeight="SemiBold"/>
+        <TextBlock Text="{x:Static loc:Strings.SysCheck_Title}"
+                   Style="{DynamicResource DialogHeadline}"/>
         <TextBlock x:Name="TxtIntro" Style="{DynamicResource SecondaryText}"
                    Margin="0,4,0,16"/>
 
@@ -63,8 +62,7 @@
             </StackPanel>
         </Border>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
-                    Margin="0,24,0,0">
+        <StackPanel Style="{DynamicResource DialogFooter}">
             <Button x:Name="BtnRecheck" MinWidth="110"
                     Content="{x:Static loc:Strings.SysCheck_Recheck}"
                     Click="BtnRecheck_Click"/>

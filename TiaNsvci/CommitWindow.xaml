@@ -4,7 +4,7 @@
         xmlns:loc="clr-namespace:TiaNsvci;assembly=TiaNsvci.Core"
         Title="{x:Static loc:Strings.Commit_Title}" Height="700" Width="1050"
         Background="{DynamicResource BgBrush}">
-    <Grid Margin="8" Background="{DynamicResource BgBrush}">
+    <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -13,8 +13,8 @@
 
         <!-- Commit header -->
         <TextBlock Grid.Row="0" x:Name="TxtCommitHeader"
-                   FontWeight="Bold" TextWrapping="Wrap"
-                   Margin="0,0,0,8"
+                   FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"
+                   Margin="0,0,0,12"
                    Foreground="{DynamicResource TextBrush}"/>
 
         <!-- Files list (left) + diff (right) -->
@@ -57,22 +57,22 @@
         </Grid>
 
         <!-- Restore actions -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,0">
+        <StackPanel Grid.Row="2" Style="{DynamicResource ToolFooter}">
             <TextBlock Text="{x:Static loc:Strings.Commit_RestoreLabel}" VerticalAlignment="Center"
                        Margin="0,0,8,0"
                        Foreground="{DynamicResource TextBrush}"/>
             <Button x:Name="BtnRestoreFile"
                     Content="{x:Static loc:Strings.Commit_RestoreFile}"
-                    Width="220" Height="30"
+                    MinWidth="88"
                     Click="BtnRestoreFile_Click" IsEnabled="False"
                     ToolTip="{x:Static loc:Strings.Commit_RestoreFileTip}"/>
             <Button x:Name="BtnRestoreAll"
                     Content="{x:Static loc:Strings.Commit_RestoreAll}"
-                    Width="240" Height="30" Margin="8,0,0,0"
+                    MinWidth="88" Margin="8,0,0,0"
                     Click="BtnRestoreAll_Click"
                     ToolTip="{x:Static loc:Strings.Commit_RestoreAllTip}"/>
             <TextBlock x:Name="TxtRestoreInfo" VerticalAlignment="Center"
-                       Margin="16,0,0,0" Foreground="#FF999999"/>
+                       Margin="16,0,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
         </StackPanel>
     </Grid>
 </Window>

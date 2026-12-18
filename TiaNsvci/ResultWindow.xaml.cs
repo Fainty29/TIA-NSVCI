@@ -16,17 +16,8 @@ namespace TiaNsvci
             InitializeComponent();
             this.SourceInitialized += (s, e) => DarkTitleBar.Apply(this, ThemeManager.IsDark);
 
-            Banner.Background = BrushFor(view.Severity);
-            // White reads on the red Error banner, but not on the light amber
-            // Warning or green Success backgrounds (especially in dark theme),
-            // so those get a near-black ink. Keeps the headline legible in both
-            // themes and all severities.
-            Brush bannerInk = view.Severity == ResultSeverity.Error
-                ? Brushes.White
-                : new SolidColorBrush(Color.FromRgb(0x16, 0x18, 0x1D));
-            BannerGlyph.Foreground = bannerInk;
-            BannerHeadline.Foreground = bannerInk;
             BannerGlyph.Text = GlyphFor(view.Severity);
+            BannerGlyph.Foreground = BrushFor(view.Severity);
             BannerHeadline.Text = view.Headline;
 
             foreach (ResultSignal signal in view.Signals)
@@ -68,10 +59,11 @@ namespace TiaNsvci
             row.Children.Add(new TextBlock
             {
                 Text = GlyphFor(signal.Severity),
-                FontSize = 16,
+                FontFamily = (FontFamily)TryFindResource("IconFont"),
+                FontSize = 14,
                 Foreground = BrushFor(signal.Severity),
                 VerticalAlignment = VerticalAlignment.Top,
-                Margin = new Thickness(0, 0, 10, 0)
+                Margin = new Thickness(0, 2, 10, 0)
             });
 
             var texts = new StackPanel();
@@ -106,9 +98,10 @@ namespace TiaNsvci
 
         private static string GlyphFor(ResultSeverity severity)
         {
-            return severity == ResultSeverity.Ok ? "✓"
-                : severity == ResultSeverity.Warning ? "⚠"
-                : "⛔";
+            // Segoe Fluent Icons: CheckMark / Warning / ErrorBadge
+            return severity == ResultSeverity.Ok ? "\uE73E"
+                : severity == ResultSeverity.Warning ? "\uE7BA"
+                : "\uE783";
         }
 
         private void BtnOpenLog_Click(object sender, RoutedEventArgs e)

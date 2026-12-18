@@ -20,11 +20,6 @@ tool (`nsvci.exe`) that writes JSON to stdout.
 </p>
 
 <p align="center">
-  <img src="docs/media/screenshot-compare.png" width="760" alt="TIA NSVCI Compare view">
-  <br><sub>The Compare view — status and diff per file, apply in either direction.</sub>
-</p>
-
-<p align="center">
   <strong>HMI support currently covers WinCC Advanced only.</strong>
   <br><sub>Only WinCC Advanced has been tested. The other WinCC editions (Comfort, Professional, Unified) are not supported yet.</sub>
 </p>
@@ -55,6 +50,11 @@ Faceplate export is export-only. Faceplates cannot be re-imported.
 <p align="center">
   <img src="docs/media/demo.gif" width="760" alt="TIA NSVCI in action">
   <br><sub>TIA NSVCI in action.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/media/screenshot-compare.png" width="760" alt="TIA NSVCI Compare view">
+  <br><sub>The Compare view — status and diff per file, apply in either direction.</sub>
 </p>
 
 <p align="center">
@@ -109,6 +109,8 @@ By default the portable build also stores settings in `%AppData%\TIA NSVCI\`. To
 ### First start
 
 On the first start the tool opens a system check. It lists what the tool needs on this PC: TIA Portal, the Openness interface, membership in the group "Siemens TIA Openness", .NET Framework 4.8, Git, your Git name and e-mail, a writable data folder and a master folder. Rows with a problem have a fix button, for example "Add me to the group" (Windows asks for administrator rights) or "Download Git". Settings from an earlier version can be imported from its folder (the folder with `TiaNsvci.exe` or `TiaMasterTool.exe`); this row stays available in every later check. The check opens again by itself when a blocking problem is found (Openness or Git). You can run it any time from the Settings tab ("Run system check"), which also shows the version.
+
+After the system check, connect to your TIA project and choose the master folder. A new master is empty, so start with **Write to the master → Export whole project to master** once. This writes every block and HMI object as text. After that, compare, commit and import have a complete master to work against.
 
 ## Build from source
 

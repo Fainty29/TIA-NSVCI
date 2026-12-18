@@ -34,7 +34,7 @@ namespace TiaNsvci
             {
                 if (!File.Exists(row.Transcript))
                 {
-                    MessageBox.Show(this, "Transkript nicht gefunden:\n" + row.Transcript,
+                    ThemedMessageBox.Show(this, Strings.ImportLog_TranscriptMissing + "\n" + row.Transcript,
                         Strings.Common_Error, MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
@@ -42,7 +42,7 @@ namespace TiaNsvci
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, Strings.Common_Error,
+                ThemedMessageBox.Show(this, ex.Message, Strings.Common_Error,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
@@ -63,7 +63,7 @@ namespace TiaNsvci
                 return new Row
                 {
                     Time = e.Ts.ToString("yyyy-MM-dd HH:mm"),
-                    Actor = (e.Actor == "ai" ? "KI" : "Bediener")
+                    Actor = (e.Actor == "ai" ? Strings.ImportLog_ActorAi : Strings.ImportLog_ActorUser)
                         + (string.IsNullOrEmpty(e.ActorName) ? "" : " (" + e.ActorName + ")"),
                     Origin = e.Origin,
                     Scope = string.Join(" / ", new[] { e.Project, e.Plc }

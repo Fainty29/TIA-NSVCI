@@ -827,6 +827,23 @@ Dann wird er beim nächsten Mal automatisch verwendet.</value></data>
   <data name="Main_Msg_RememberMasterTitle" xml:space="preserve"><value>Master-Ordner merken</value></data>
   <data name="Common_Error" xml:space="preserve"><value>Fehler</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Schliessen</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Common_No" xml:space="preserve"><value>Nein</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="ImportLog_Title" xml:space="preserve"><value>Import-Protokoll</value></data>
+  <data name="ImportLog_Subtitle" xml:space="preserve"><value>Neueste zuerst – wer hat was aus welchem Chat nach TIA importiert.</value></data>
+  <data name="ImportLog_ColTime" xml:space="preserve"><value>Zeit</value></data>
+  <data name="ImportLog_ColActor" xml:space="preserve"><value>Akteur</value></data>
+  <data name="ImportLog_ColOrigin" xml:space="preserve"><value>Ursprung</value></data>
+  <data name="ImportLog_ColScope" xml:space="preserve"><value>Projekt / PLC</value></data>
+  <data name="ImportLog_ColFiles" xml:space="preserve"><value>Dateien</value></data>
+  <data name="ImportLog_ColCompile" xml:space="preserve"><value>Übersetzen</value></data>
+  <data name="ImportLog_ColChat" xml:space="preserve"><value>Chat</value></data>
+  <data name="ImportLog_Transcript" xml:space="preserve"><value>Transkript</value></data>
+  <data name="ImportLog_Empty" xml:space="preserve"><value>Noch keine Importe protokolliert.</value></data>
+  <data name="ImportLog_TranscriptMissing" xml:space="preserve"><value>Transkript nicht gefunden:</value></data>
+  <data name="ImportLog_ActorAi" xml:space="preserve"><value>KI</value></data>
+  <data name="ImportLog_ActorUser" xml:space="preserve"><value>Bediener</value></data>
   <data name="Commit_Title" xml:space="preserve"><value>Commit-Details</value></data>
   <data name="Commit_RestoreLabel" xml:space="preserve"><value>Zurückgehen:</value></data>
   <data name="Commit_RestoreFile" xml:space="preserve"><value>Diese Datei wiederherstellen</value></data>
@@ -988,7 +1005,7 @@ Backup + Compile laufen wie bei der Block-Übernahme.</value></data>
   <data name="Main_ReconnectTip" xml:space="preserve"><value>Neu verbinden oder anderes TIA-Projekt wählen</value></data>
   <data name="Empty_NotConnectedTitle" xml:space="preserve"><value>Nicht mit TIA verbunden</value></data>
   <data name="Empty_ReadyTitle" xml:space="preserve"><value>Bereit zum Vergleich</value></data>
-  <data name="Empty_ReadyBody" xml:space="preserve"><value>Der Vergleich exportiert das Projekt und listet jede Datei, die vom Master abweicht.</value></data>
+  <data name="Empty_ReadyBody" xml:space="preserve"><value>Der Vergleich exportiert das Projekt und listet jede Datei, die vom Master abweicht. Bei einem neuen, leeren Master zuerst &quot;Ganzes Projekt in Master exportieren&quot; (In den Master schreiben) ausführen.</value></data>
   <data name="Empty_IdenticalTitle" xml:space="preserve"><value>Projekt und Master sind identisch</value></data>
   <data name="Empty_IdenticalBody" xml:space="preserve"><value>{0} Dateien verglichen. Identische Dateien sind ausgeblendet.</value></data>
   <data name="Empty_ShowIdentical" xml:space="preserve"><value>Identische Dateien anzeigen</value></data>

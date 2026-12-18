@@ -567,7 +567,7 @@ namespace TiaNsvci
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Diff_MasterWriteError, ex.Message),
                     Strings.Common_Error,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -581,7 +581,7 @@ namespace TiaNsvci
         {
             if (_main == null)
             {
-                MessageBox.Show(Strings.Diff_NoProjectContext,
+                ThemedMessageBox.Show(Strings.Diff_NoProjectContext,
                     Strings.Main_Msg_Note,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
@@ -618,13 +618,13 @@ namespace TiaNsvci
         {
             if (_rightPath == null || !File.Exists(_rightPath))
             {
-                MessageBox.Show(Strings.Diff_NoProjectVersion,
+                ThemedMessageBox.Show(Strings.Diff_NoProjectVersion,
                     Strings.Main_Msg_Note,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            var answer = MessageBox.Show(
+            var answer = ThemedMessageBox.Show(
                 string.Format(Strings.Diff_WholeToMasterConfirm, _relativePath),
                 Strings.Diff_WholeToMasterTitle,
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -652,7 +652,7 @@ namespace TiaNsvci
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Diff_MasterWriteError, ex.Message),
                     Strings.Common_Error,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -667,20 +667,20 @@ namespace TiaNsvci
         {
             if (_main == null)
             {
-                MessageBox.Show(Strings.Diff_NoProjectContext,
+                ThemedMessageBox.Show(Strings.Diff_NoProjectContext,
                     Strings.Main_Msg_Note,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             if (_leftPath == null || !File.Exists(_leftPath))
             {
-                MessageBox.Show(Strings.Diff_NoMasterVersion,
+                ThemedMessageBox.Show(Strings.Diff_NoMasterVersion,
                     Strings.Main_Msg_Note,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            var answer = MessageBox.Show(
+            var answer = ThemedMessageBox.Show(
                 string.Format(Strings.Diff_WholeToProjectConfirm, _relativePath),
                 Strings.Diff_WholeToProjectTitle,
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -838,7 +838,7 @@ namespace TiaNsvci
         {
             if (string.IsNullOrEmpty(path) || !File.Exists(path))
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Diff_FileNotFound,
                         path ?? Strings.Diff_PathEmpty),
                     Strings.Common_Error,
@@ -868,7 +868,7 @@ namespace TiaNsvci
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Diff_OpenFileError, ex.Message),
                     Strings.Common_Error,
                     MessageBoxButton.OK, MessageBoxImage.Warning);

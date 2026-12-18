@@ -41,7 +41,7 @@ namespace TiaNsvci
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
+                ThemedMessageBox.Show(
                     string.Format(Strings.Log_EditorError, ex.Message),
                     Strings.Common_Error,
                     MessageBoxButton.OK, MessageBoxImage.Warning);

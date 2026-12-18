@@ -37,7 +37,7 @@ namespace TiaNsvci
 
             string text = string.Format(Strings.Tia_ApiLoadFailed, e.Exception.Message)
                 + "\n\n" + TiaApiResolver.DescribeSelection();
-            MessageBox.Show(text, Strings.Tia_NoApiTitle,
+            ThemedMessageBox.Show(text, Strings.Tia_NoApiTitle,
                 MessageBoxButton.OK, MessageBoxImage.Error);
             e.Handled = true;
         }

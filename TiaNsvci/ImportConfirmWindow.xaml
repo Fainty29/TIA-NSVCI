@@ -6,7 +6,6 @@
         Width="560" SizeToContent="Height"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
         ShowInTaskbar="False"
-        FontFamily="Segoe UI" FontSize="13"
         Background="{DynamicResource BgBrush}">
     <!-- Confirmation before "Master → Project". Replaces a Yes/No/Cancel
          MessageBox whose buttons had been given other meanings ("No" =
@@ -21,8 +20,8 @@
             <TextBlock Text="&#xE7BA;" FontFamily="{DynamicResource IconFont}"
                        FontSize="20" Margin="0,1,12,0" VerticalAlignment="Top"
                        Foreground="{DynamicResource WarningBrush}"/>
-            <TextBlock Grid.Column="1" x:Name="TxtHeadline" FontSize="16"
-                       FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock Grid.Column="1" x:Name="TxtHeadline"
+                       Style="{DynamicResource DialogHeadline}"/>
         </Grid>
 
         <TextBlock x:Name="TxtBody"
@@ -53,8 +52,7 @@
                    TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
                    Foreground="{DynamicResource TextSecondaryBrush}"/>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
-                    Margin="0,24,0,0">
+        <StackPanel Style="{DynamicResource DialogFooter}">
             <Button x:Name="BtnCancel" IsCancel="True" MinWidth="88"
                     Content="{x:Static loc:Strings.Main_Cancel}"/>
             <Button x:Name="BtnImport" Style="{DynamicResource PrimaryButton}"
