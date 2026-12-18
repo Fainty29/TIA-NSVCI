@@ -53,6 +53,11 @@ Faceplate export is export-only. Faceplates cannot be re-imported.
 ## Screenshots
 
 <p align="center">
+  <img src="docs/media/demo.gif" width="760" alt="TIA NSVCI in action">
+  <br><sub>TIA NSVCI in action.</sub>
+</p>
+
+<p align="center">
   <img src="docs/media/screenshot-git.png" width="760" alt="TIA NSVCI Git view">
   <br><sub>The Git view — commit the master folder and browse history.</sub>
 </p>
